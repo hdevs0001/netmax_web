@@ -16,6 +16,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [megaTop, setMegaTop] = useState(80)
   const header = useRef<HTMLElement>(null)
   const lastY = useRef(0)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -58,6 +59,8 @@ export function SiteHeader() {
 
   const openMega = () => {
     window.clearTimeout(closeTimer.current)
+    const bar = header.current?.firstElementChild as HTMLElement | null
+    if (bar) setMegaTop(Math.round(bar.getBoundingClientRect().bottom))
     setMegaOpen(true)
   }
   const closeMega = () => {
@@ -161,12 +164,18 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <AnimatePresence>
-          {megaOpen && (
-            <MegaMenu onEnter={openMega} onLeave={closeMega} onNavigate={() => setMegaOpen(false)} />
-          )}
-        </AnimatePresence>
       </header>
+
+      <AnimatePresence>
+        {megaOpen && (
+          <MegaMenu
+            top={megaTop}
+            onEnter={openMega}
+            onLeave={closeMega}
+            onNavigate={() => setMegaOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>

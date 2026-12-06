@@ -32,9 +32,12 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           animate={{ clipPath: 'circle(150% at calc(100% - 36px) 40px)' }}
           exit={{ clipPath: 'circle(0% at calc(100% - 36px) 40px)' }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[55] overflow-y-auto bg-forest-900 px-5 pb-10 pt-24 lg:hidden"
-          data-lenis-prevent
+          className="fixed inset-0 z-[55] h-dvh overflow-hidden bg-forest-900 lg:hidden"
         >
+          <div
+            data-lenis-prevent
+            className="h-full overflow-y-auto overscroll-contain px-5 pb-10 pt-24"
+          >
           <ul className="flex flex-col gap-1">
             {navLinks.map((link, i) => {
               const { Icon, tone } = icons[link.label]
@@ -131,6 +134,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </a>
             <SocialLinks className="mt-2" />
           </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
