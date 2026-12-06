@@ -3,7 +3,6 @@ import { HeroMockup } from '@/components/sections/hero-mockup'
 import { ScrollBadge } from '@/components/sections/scroll-badge'
 import { Eyebrow } from '@/components/ui/eyebrow'
 import { RollingButton } from '@/components/ui/rolling-button'
-import { SplitHeading } from '@/components/ui/split-heading'
 import { site } from '@/data/site'
 
 export function Hero() {
@@ -17,15 +16,12 @@ export function Hero() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
         <div className="relative z-10">
           <Eyebrow>ISO-certified · Since 2001 · Sector 34A, Chandigarh</Eyebrow>
-          <SplitHeading
-            as="h1"
+          <h1
             id="hero-heading"
-            trigger="intro"
-            byWord
             className="font-display text-[length:var(--text-h1)] font-extrabold leading-[0.98] tracking-[-0.03em] text-balance text-white"
           >
             <span className="text-leaf-500">Future-ready</span> industrial training &amp; AI automation.
-          </SplitHeading>
+          </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
             Job-ready skills in AI, Data Analytics and Cloud/DevOps — taught by the team that also designs and
             deploys real industrial automation, from motor monitoring to smart manufacturing.

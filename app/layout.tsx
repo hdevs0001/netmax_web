@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Inter } from 'next/font/google'
 import { SmoothScrollProvider } from '@/components/providers/smooth-scroll-provider'
-import { IntroLoader } from '@/components/intro-loader'
 import { CustomCursor } from '@/components/custom-cursor'
 import { JsonLd } from '@/components/json-ld'
 import './globals.css'
@@ -44,15 +43,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-// Runs before hydration so returning visitors never see the intro overlay.
-const introScript = `try{if(localStorage.getItem('netmax_intro_seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='seen'}}catch(e){}`
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable} bg-forest-900`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      </head>
       <body>
         <a
           href="#main"
@@ -62,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <JsonLd />
         <SmoothScrollProvider>
-          <IntroLoader />
           <CustomCursor />
           {children}
         </SmoothScrollProvider>
