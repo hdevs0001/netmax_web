@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Brand palette */
+  --color-forest-900: #05201a;
+  --color-forest-800: #093028;
+  --color-forest-700: #0f4236;
+  --color-leaf-500: #65b176;
+  --color-leaf-300: #a8d9b3;
+  --color-ember-500: #f7790e;
+  --color-ember-400: #ff9a3d;
+  --color-mist-100: #ebeefb;
+  --color-paper: #f7f8fc;
+  --color-ink: #0b1512;
+
+  /* Semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --text-h1: clamp(2.75rem, 7vw, 6.5rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 4.5vw, 4rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+
+  --shadow-card: 0 20px 60px -30px rgba(9, 48, 40, 0.35);
+}
+
+:root {
+  color-scheme: light;
+  --background: #05201a;
+  --foreground: #0b1512;
+  --border: rgba(9, 48, 40, 0.08);
+  --ring: #65b176;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--color-forest-900);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--color-ink);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-leaf-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-leaf-500);
+  color: var(--color-forest-900);
+}
+
+/* ---------- Layout helpers ---------- */
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 6rem;
+  @media (min-width: 768px) {
+    padding-block: 8rem;
+  }
+  @media (min-width: 1024px) {
+    padding-block: 10rem;
+  }
+}
+
+/* Sections overlap slightly with rounded tops for a layered "scene change" feel */
+@utility section-layer {
+  position: relative;
+  margin-top: -2.5rem;
+  border-top-left-radius: 2.5rem;
+  border-top-right-radius: 2.5rem;
+}
+
+/* ---------- Noise / grain on dark sections ---------- */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Reveal states (only hidden when JS motion is on) ---------- */
+html:not([data-motion='off']) [data-split] {
+  visibility: hidden;
+}
+html:not([data-motion='off']) [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+html:not([data-motion='off']) [data-clip] {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* ---------- Intro loader ---------- */
+html[data-intro='seen'] .intro-overlay {
+  display: none !important;
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee-reverse .marquee-track {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes autoProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Rotating scroll badge ---------- */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+/* ---------- Bento spotlight ---------- */
+.spotlight {
+  position: relative;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(101, 177, 118, 0.22),
+    transparent 60%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Misc ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.outline-text {
+  -webkit-text-stroke: 1.5px rgba(168, 217, 179, 0.55);
+  color: transparent;
+}
+
+.split-mask {
+  overflow-clip-margin: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-layer {
+    display: none !important;
+  }
+}

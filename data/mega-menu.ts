@@ -1,0 +1,44 @@
+export type MegaItem = { title: string; desc: string }
+export type MegaColumn = { heading: string; items: MegaItem[] }
+
+export const megaColumns: MegaColumn[] = [
+  {
+    heading: 'Software / AI',
+    items: [
+      { title: 'Machine Learning', desc: 'Build predictive models end to end.' },
+      { title: 'Data Science', desc: '20 projects across 120 days.' },
+      { title: 'Generative AI', desc: 'LLM apps, RAG and fine-tuning.' },
+      { title: 'AI Prompt Engineering', desc: 'Get reliable output from models.' },
+      { title: 'Agentic AI', desc: 'Design tool-using AI agents.' },
+      { title: 'Data Analytics', desc: 'Python, SQL and BI dashboards.' },
+      { title: 'Business Analytics', desc: 'Turn numbers into decisions.' },
+      { title: 'Data Structure', desc: 'Core problem solving for interviews.' },
+      { title: 'MySQL', desc: 'Design and query relational data.' },
+      { title: 'C & C++', desc: 'Programming fundamentals that last.' },
+      { title: '6 Weeks & 6 Months Industrial Training', desc: 'Summer and semester programs.' },
+    ],
+  },
+  {
+    heading: 'Web',
+    items: [
+      { title: 'Python', desc: 'From syntax to real automation.' },
+      { title: 'MERN & MEAN', desc: 'JavaScript stacks, front to back.' },
+      { title: 'Full Stack', desc: 'Ship complete web products.' },
+      { title: 'Java', desc: 'Core, advanced and Spring basics.' },
+      { title: 'PHP Web Development', desc: 'Dynamic sites and CMS builds.' },
+      { title: 'Digital Marketing', desc: 'SEO, ads, social and analytics.' },
+      { title: 'Web Designing', desc: 'HTML, CSS and responsive UI.' },
+    ],
+  },
+  {
+    heading: 'Network / Cloud',
+    items: [
+      { title: 'Amazon Web Services', desc: 'Core AWS with certification prep.' },
+      { title: 'Cloud Computing', desc: 'Cloud models, services and costs.' },
+      { title: 'DevOps', desc: 'CI/CD, Docker and Kubernetes.' },
+      { title: 'CCNA', desc: 'Routing, switching and networks.' },
+      { title: 'Cybersecurity', desc: 'Ethical hacking and defence.' },
+      { title: 'Linux', desc: 'Administration and shell scripting.' },
+    ],
+  },
+]

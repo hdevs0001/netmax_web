@@ -1,0 +1,19 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
+
+export function useMediaQuery(query: string, serverValue = false) {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(query)
+      mq.addEventListener('change', notify)
+      return () => mq.removeEventListener('change', notify)
+    },
+    () => window.matchMedia(query).matches,
+    () => serverValue,
+  )
+}
+
+export const useReducedMotion = () =>
+  useMediaQuery('(prefers-reduced-motion: reduce)')
+export const useIsDesktop = () => useMediaQuery('(min-width: 1024px)')
