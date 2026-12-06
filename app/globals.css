@@ -192,11 +192,6 @@ html.scroll-locked {
   animation: draw-check 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* ---------- Intro loader ---------- */
-html[data-intro='seen'] .intro-overlay {
-  display: none !important;
-}
-
 /* ---------- Marquee ---------- */
 @keyframes marquee {
   to {
