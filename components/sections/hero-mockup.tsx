@@ -76,7 +76,7 @@ export function HeroMockup() {
       </div>
 
       <div ref={card}>
-        <div className="relative rounded-3xl border border-white/10 bg-forest-700/60 p-6 backdrop-blur-xl md:p-8">
+        <div className="relative rounded-3xl border border-white/10 bg-forest-700 p-6 md:p-8">
           <div className="flex items-center justify-between">
             <p className="font-display text-lg font-bold text-white">Your learning path</p>
             <span className="rounded-full bg-leaf-500/15 px-3 py-1 text-xs font-semibold text-leaf-300">

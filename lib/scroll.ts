@@ -12,16 +12,28 @@ export function setLenis(instance: Lenis | null) {
   if (instance && locked) instance.stop()
 }
 
+/**
+ * Lenis adds `.lenis-stopped` (overflow: clip) to <html> itself, so we never touch
+ * documentElement.style.overflow (which would hide the layout scrollbar and shift the page).
+ * Without Lenis (reduced motion) we fall back to our own `scroll-locked` class.
+ */
 export function lockScroll() {
   locked = true
-  lenis?.stop()
-  document.documentElement.style.overflow = 'hidden'
+  if (lenis) lenis.stop()
+  else document.documentElement.classList.add('scroll-locked')
 }
 
 export function unlockScroll() {
   locked = false
   lenis?.start()
-  document.documentElement.style.overflow = ''
+  document.documentElement.classList.remove('scroll-locked')
+}
+
+/** Debounced ScrollTrigger-safe refresh for layout changes (filters, fonts, images). */
+let refreshTimer: number | undefined
+export function scheduleRefresh(refresh: () => void, delay = 120) {
+  window.clearTimeout(refreshTimer)
+  refreshTimer = window.setTimeout(refresh, delay)
 }
 
 export function scrollToTop() {

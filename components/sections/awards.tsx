@@ -30,9 +30,9 @@ export function Awards() {
               <ClipImage
                 src={a.image}
                 alt={a.alt}
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 parallax
-                className={`aspect-[4/3] rounded-3xl ${i % 2 ? 'lg:order-2' : ''}`}
+                className={`aspect-[4/3] rounded-3xl md:aspect-[16/10] ${i % 2 ? 'lg:order-2' : ''}`}
               />
               <div>
                 <span className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-ember-500 text-forest-900">
