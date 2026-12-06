@@ -10,18 +10,29 @@ import { scrollToTop } from '@/lib/scroll'
 
 export function SiteFooter() {
   const root = useRef<HTMLElement>(null)
-  const fill = useRef<HTMLSpanElement>(null)
+  const wordmark = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
-      if (!fill.current || prefersReducedMotion()) return
+      const el = wordmark.current
+      if (!el) return
+      if (prefersReducedMotion()) {
+        gsap.set(el, { autoAlpha: 1, yPercent: 0 })
+        return
+      }
       gsap.fromTo(
-        fill.current,
-        { clipPath: 'inset(0 100% 0 0)' },
+        el,
+        { autoAlpha: 0, yPercent: 35 },
         {
-          clipPath: 'inset(0 0% 0 0)',
-          ease: 'none',
-          scrollTrigger: { trigger: '[data-wordmark]', start: 'top 95%', end: 'bottom 70%', scrub: true },
+          autoAlpha: 1,
+          yPercent: 0,
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 98%',
+            toggleActions: 'play reverse play reverse',
+          },
         },
       )
     },
@@ -73,9 +84,13 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div data-wordmark aria-hidden="true" className="relative select-none whitespace-nowrap text-center font-display text-[17.5vw] font-extrabold uppercase leading-[0.85] tracking-[-0.04em]">
-        <span className="outline-text">Netmax</span>
-        <span ref={fill} className="absolute inset-0 text-leaf-500">Netmax</span>
+      <div
+        ref={wordmark}
+        data-wordmark
+        aria-hidden="true"
+        className="invisible select-none whitespace-nowrap text-center font-display text-[17.5vw] font-extrabold uppercase leading-[0.85] tracking-[-0.04em] text-leaf-500 will-change-transform"
+      >
+        Netmax
       </div>
 
       <div className="container-x mt-10 flex flex-col items-center justify-between gap-4 text-sm text-white/65 md:flex-row">
