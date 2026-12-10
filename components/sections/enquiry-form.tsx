@@ -22,14 +22,14 @@ const field =
 const label =
   'pointer-events-none absolute left-4 top-4 origin-left text-sm text-ink/65 transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:text-forest-700 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs'
 
-export function EnquiryForm() {
+export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'automation' }) {
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { course: '' } })
+  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { course: variant === 'automation' ? 'Industrial automation' : '' } })
 
   const onSubmit = async (values: Values) => {
     setServerError('')
@@ -82,7 +82,7 @@ export function EnquiryForm() {
           <Err id="email-err" msg={errors.email?.message} />
         </div>
       </div>
-      <div className="relative">
+      {variant === 'course' && <div className="relative">
         <select
           id="course"
           aria-invalid={!!errors.course}
@@ -101,7 +101,7 @@ export function EnquiryForm() {
         </select>
         <label htmlFor="course" className="pointer-events-none absolute left-4 top-2 text-xs text-ink/65">Course interested in</label>
         <Err id="course-err" msg={errors.course?.message} />
-      </div>
+      </div>}
       <div className="relative">
         <textarea id="message" rows={3} placeholder="Message" className={cn(field, 'resize-none')} {...register('message')} />
         <label htmlFor="message" className={label}>Message (optional)</label>
@@ -115,11 +115,11 @@ export function EnquiryForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || variant === 'automation'}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember-500 px-8 py-4 font-bold text-forest-900 transition-colors hover:bg-ember-400 disabled:opacity-70"
       >
         {isSubmitting && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
-        {isSubmitting ? 'Sending…' : 'Book my free demo class'}
+        {variant === 'automation' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : 'Book my free demo class'}
       </button>
     </form>
   )

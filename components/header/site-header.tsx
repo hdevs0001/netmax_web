@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { MegaMenu } from '@/components/header/mega-menu'
 import { MobileMenu } from '@/components/header/mobile-menu'
@@ -13,6 +14,7 @@ import { lockScroll, unlockScroll } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 
 export function SiteHeader() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -82,7 +84,7 @@ export function SiteHeader() {
         >
           <nav aria-label="Primary" className="flex h-16 items-center justify-between md:h-20">
             <a
-              href="#home"
+              href="/#home"
               className="flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-500"
               aria-label="Netmax Technologies home"
             >
@@ -125,7 +127,8 @@ export function SiteHeader() {
                   ) : (
                     <a
                       href={link.href}
-                      className="nav-link inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf-500"
+                      aria-current={link.href === '/products' && pathname === '/products' ? 'page' : undefined}
+                      className={cn('nav-link inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf-500', link.href === '/products' && pathname === '/products' && 'underline decoration-leaf-500 decoration-2 underline-offset-8')}
                     >
                       {link.label}
                     </a>

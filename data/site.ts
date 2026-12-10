@@ -23,12 +23,12 @@ export const socials = [
 ] as const
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Courses', href: '#courses', mega: true },
-  { label: 'Automation', href: '#automation' },
-  { label: 'Products', href: '#projects' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Courses', href: '/#courses', mega: true },
+  { label: 'Automation', href: '/#automation' },
+  { label: 'Products', href: '/products' },
   { label: 'Blogs', href: 'https://netmaxtech.com/blogs' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/#contact' },
 ] as const
 
 export const placementCompanies = [
@@ -50,19 +50,19 @@ export const footerColumns = [
   {
     title: 'Popular courses',
     links: [
-      { label: 'Data Science & ML', href: '#courses' },
-      { label: 'Data Analytics', href: '#courses' },
-      { label: 'DevOps', href: '#courses' },
-      { label: 'Full Stack Development', href: '#courses' },
-      { label: 'Cyber Security with CCNA', href: '#courses' },
+      { label: 'Data Science & ML', href: '/#courses' },
+      { label: 'Data Analytics', href: '/#courses' },
+      { label: 'DevOps', href: '/#courses' },
+      { label: 'Full Stack Development', href: '/#courses' },
+      { label: 'Cyber Security with CCNA', href: '/#courses' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'Products', href: '#projects' },
+      { label: 'Products', href: '/products' },
       { label: 'Blogs', href: 'https://netmaxtech.com/blogs' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Contact', href: '/#contact' },
     ],
   },
   {

@@ -50,7 +50,7 @@ export function SiteFooter() {
           <p className="max-w-3xl font-display text-[length:var(--text-h2)] font-extrabold leading-[1.02] tracking-[-0.03em] text-balance">
             Ready to start your career in tech?
           </p>
-          <RollingButton href="#contact" magnetic className="px-8 py-5">
+          <RollingButton href="/#contact" magnetic className="px-8 py-5">
             Book a Free Demo Class
           </RollingButton>
         </div>
