@@ -284,6 +284,16 @@ html.scroll-locked {
   }
 }
 
+.contact-map-grid {
+  background-color: var(--color-forest-700);
+  background-image: linear-gradient(rgba(168, 217, 179, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 217, 179, .1) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+@keyframes contact-ripple { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+.contact-ripple { animation: contact-ripple 2.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .contact-ripple { animation: none; } }
+body:has(#mobile-menu) .sticky-call-bar, body:has(input:focus) .sticky-call-bar, body:has(textarea:focus) .sticky-call-bar, body:has(select:focus) .sticky-call-bar { display: none; }
+
 @media (hover: none), (pointer: coarse) {
   .cursor-layer {
     display: none !important;

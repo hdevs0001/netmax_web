@@ -28,7 +28,7 @@ export const navLinks = [
   { label: 'Automation', href: '/#automation' },
   { label: 'Products', href: '/products' },
   { label: 'Blogs', href: 'https://netmaxtech.com/blogs' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact-us' },
 ] as const
 
 export const placementCompanies = [
@@ -62,7 +62,7 @@ export const footerColumns = [
     links: [
       { label: 'Products', href: '/products' },
       { label: 'Blogs', href: 'https://netmaxtech.com/blogs' },
-      { label: 'Contact', href: '/#contact' },
+      { label: 'Contact', href: '/contact-us' },
     ],
   },
   {

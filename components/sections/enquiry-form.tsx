@@ -6,7 +6,9 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { enquiryCourses } from '@/data/content'
+import { contactPage } from '@/data/contact'
 import { cn } from '@/lib/utils'
+import { getLenis } from '@/lib/scroll'
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Please enter your name'),
@@ -18,11 +20,11 @@ const schema = z.object({
 type Values = z.infer<typeof schema>
 
 const field =
-  'peer w-full rounded-2xl border border-forest-800/15 bg-white px-4 pb-2.5 pt-6 text-base text-ink outline-none transition-colors placeholder-transparent focus:border-leaf-500 aria-[invalid=true]:border-red-600'
+  'field-glow peer w-full rounded-2xl border border-forest-800/15 bg-white px-4 pb-2.5 pt-6 text-base text-ink outline-none transition-colors placeholder-transparent focus:border-leaf-500 aria-[invalid=true]:border-red-600'
 const label =
   'pointer-events-none absolute left-4 top-4 origin-left text-sm text-ink/65 transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:text-forest-700 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs'
 
-export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'automation' }) {
+export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'automation' | 'contact' }) {
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
   const {
@@ -64,7 +66,7 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
     ) : null
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 rounded-3xl bg-white p-6 shadow-card md:p-8">
+    <form onSubmit={handleSubmit(onSubmit)} onFocus={(event) => { if (variant !== 'contact' || window.innerWidth >= 1024) return; const target = event.target as HTMLElement; window.setTimeout(() => { const lenis = getLenis(); if (lenis && !lenis.isStopped) lenis.scrollTo(target, { offset: -120 }); else target.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 250) }} noValidate className="grid gap-4 rounded-3xl bg-white p-6 shadow-card md:p-8">
       <div className="relative">
         <input id="name" placeholder="Name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby="name-err" className={field} {...register('name')} />
         <label htmlFor="name" className={label}>Full name</label>
@@ -82,7 +84,7 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
           <Err id="email-err" msg={errors.email?.message} />
         </div>
       </div>
-      {variant === 'course' && <div className="relative">
+      {variant !== 'automation' && <div className="relative">
         <select
           id="course"
           aria-invalid={!!errors.course}
@@ -93,13 +95,13 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
           <option value="" disabled>
             Select a course
           </option>
-          {enquiryCourses.map((c) => (
+          {(variant === 'contact' ? contactPage.interests : enquiryCourses).map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
           ))}
         </select>
-        <label htmlFor="course" className="pointer-events-none absolute left-4 top-2 text-xs text-ink/65">Course interested in</label>
+        <label htmlFor="course" className="pointer-events-none absolute left-4 top-2 text-xs text-ink/65">{variant === 'contact' ? 'I’m interested in' : 'Course interested in'}</label>
         <Err id="course-err" msg={errors.course?.message} />
       </div>}
       <div className="relative">
@@ -113,13 +115,14 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
         </p>
       )}
 
+      {variant === 'contact' && <p className="text-sm leading-relaxed text-ink/75">Online enquiries are temporarily unavailable. Please call <a href="tel:+918699644644" className="font-semibold underline">+91-8699-644-644</a> or <a href="mailto:mail@netmaxtech.com" className="font-semibold underline">email us</a>.</p>}
       <button
         type="submit"
-        disabled={isSubmitting || variant === 'automation'}
+        disabled={isSubmitting || variant === 'automation' || variant === 'contact'}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember-500 px-8 py-4 font-bold text-forest-900 transition-colors hover:bg-ember-400 disabled:opacity-70"
       >
         {isSubmitting && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
-        {variant === 'automation' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : 'Book my free demo class'}
+        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : 'Book my free demo class'}
       </button>
     </form>
   )
