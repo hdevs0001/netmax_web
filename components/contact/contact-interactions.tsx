@@ -3,7 +3,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, Copy, MapPin, Plus } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { ExpertModal } from '@/components/products/product-video'
 import { RollingButton } from '@/components/ui/rolling-button'
 import { SplitHeading } from '@/components/ui/split-heading'
 import { contactPage } from '@/data/contact'
@@ -42,7 +41,8 @@ export function ContactAboutText() {
 export function ContactFaq() {
   const [open, setOpen] = useState<number | null>(null)
   const reduced = useReducedMotion()
-  return <section data-theme="dark" className="bg-forest-900 py-24 text-white md:py-32 lg:py-40"><div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20"><div><p className={eyebrow}>04 · FAQ</p><SplitHeading className={heading}>Quick answers before you <span className="text-leaf-500">call.</span></SplitHeading></div><div className="border-t border-white/20">{contactPage.faq.map((item, i) => <div key={item.question} className="border-b border-white/20"><h3><button type="button" aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-16 w-full items-center justify-between gap-5 py-5 text-left font-display text-lg font-bold"><span>{item.question}</span><Plus className={`size-6 shrink-0 transition-transform ${open === i ? 'rotate-45' : ''}`}/></button></h3><AnimatePresence initial={false} onExitComplete={() => scheduleRefresh(() => ScrollTrigger.refresh())}>{open === i && <motion.div id={`faq-answer-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : .35 }} onAnimationComplete={() => scheduleRefresh(() => ScrollTrigger.refresh())} className="overflow-hidden"><p className="pb-6 leading-relaxed text-white/75">{item.answer}</p></motion.div>}</AnimatePresence></div>)}</div></div></section>
+  useGSAP(() => { scheduleRefresh(() => ScrollTrigger.refresh()) }, [])
+  return <section data-theme="dark" className="bg-forest-900 py-24 text-white md:py-32"><div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20"><div><p className={eyebrow}>04 · FAQ</p><SplitHeading className={heading}>Quick answers before you <span className="text-leaf-500">call.</span></SplitHeading></div><div className="border-t border-white/20">{contactPage.faq.map((item, i) => <div key={item.question} className="border-b border-white/20"><h3><button type="button" aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-16 w-full items-center justify-between gap-5 py-5 text-left font-display text-lg font-bold"><span>{item.question}</span><Plus className={`size-6 shrink-0 transition-transform ${open === i ? 'rotate-45' : ''}`}/></button></h3><AnimatePresence initial={false} onExitComplete={() => scheduleRefresh(() => ScrollTrigger.refresh())}>{open === i && <motion.div id={`faq-answer-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : .35 }} onAnimationComplete={() => scheduleRefresh(() => ScrollTrigger.refresh())} className="overflow-hidden"><p className="pb-6 leading-relaxed text-white/75">{item.answer}</p></motion.div>}</AnimatePresence></div>)}<p className="mt-6 text-sm leading-relaxed text-white/70 md:text-base">Still have a question? Call us on <a href={site.phoneHref} className="text-leaf-300 underline underline-offset-4">{site.phone}</a> or write to <a href={`mailto:${site.email}`} className="text-leaf-300 underline underline-offset-4">{site.email}</a>. We&apos;re happy to help.</p></div></div></section>
 }
 
 export function ContactProgress() {
@@ -50,5 +50,3 @@ export function ContactProgress() {
   useGSAP(() => { if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; gsap.fromTo(ref.current, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } }) }, { scope: ref })
   return <div ref={ref} aria-hidden="true" className="fixed inset-x-0 top-0 z-[100] h-0.5 origin-left scale-x-0 bg-leaf-500" />
 }
-
-export function DemoModal() { return <ExpertModal variant="contact"/> }
