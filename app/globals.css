@@ -90,8 +90,8 @@ h4 {
 }
 
 ::selection {
-  background: rgba(101, 177, 118, .35);
-  color: inherit;
+  background: var(--color-leaf-500);
+  color: var(--color-forest-900);
 }
 
 /* ---------- Layout helpers ---------- */

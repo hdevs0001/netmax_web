@@ -8,7 +8,7 @@ import { footerColumns, site } from '@/data/site'
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap'
 import { scrollToTop } from '@/lib/scroll'
 
-export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
+export function SiteFooter() {
   const root = useRef<HTMLElement>(null)
   const wordmark = useRef<HTMLDivElement>(null)
 
@@ -43,19 +43,19 @@ export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
     <footer
       ref={root}
       data-theme="dark"
-      className={`grain relative overflow-hidden bg-forest-900 pb-10 text-white ${showCta ? 'section-layer pt-24 md:pt-32' : ''}`}
+      className="grain section-layer relative overflow-hidden bg-forest-900 pb-10 pt-24 text-white md:pt-32"
     >
       <div className="container-x">
-        {showCta && <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-16 lg:flex-row lg:items-end">
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-16 lg:flex-row lg:items-end">
           <p className="max-w-3xl font-display text-[length:var(--text-h2)] font-extrabold leading-[1.02] tracking-[-0.03em] text-balance">
             Ready to start your career in tech?
           </p>
           <RollingButton href="/#contact" magnetic className="px-8 py-5">
             Book a Free Demo Class
           </RollingButton>
-        </div>}
+        </div>
 
-        <div className={`grid gap-12 pb-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] ${showCta ? 'pt-16' : ''}`}>
+        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <p className="font-display text-2xl font-extrabold">{site.name}</p>
             <address className="mt-4 text-sm not-italic leading-relaxed text-white/75">
