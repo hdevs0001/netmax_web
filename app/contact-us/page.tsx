@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/header/site-header'
-import { ContactHero, QuickContacts, ContactDetails, ContactAbout } from '@/components/contact/contact-sections'
+import { ContactHero, QuickContacts, ContactDetails, ContactAbout, ContactClosing } from '@/components/contact/contact-sections'
 import { ContactDepartments, ContactFaq, ContactProgress } from '@/components/contact/contact-interactions'
 import { SiteFooter } from '@/components/sections/site-footer'
 import { StickyCallBar } from '@/components/sticky-call-bar'
@@ -22,5 +22,5 @@ export default function ContactPage() {
       { '@type': 'FAQPage', mainEntity: contactPage.faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
     ],
   }
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><ContactProgress /><SiteHeader /><main id="main"><ContactHero /><QuickContacts /><ContactDetails /><ContactDepartments /><ContactAbout /><ContactFaq /></main><SiteFooter showCta={false} /><StickyCallBar /></>
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><ContactProgress /><SiteHeader /><main id="main"><ContactHero /><QuickContacts /><ContactDetails /><ContactDepartments /><ContactAbout /><ContactFaq /><ContactClosing /></main><SiteFooter /><StickyCallBar /></>
 }
