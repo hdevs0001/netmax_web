@@ -8,6 +8,7 @@ import { setLenis } from '@/lib/scroll'
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const root = document.documentElement
+    ScrollTrigger.config({ ignoreMobileResize: true })
     const reduce = prefersReducedMotion()
     let lenis: Lenis | null = null
     let tick: ((t: number) => void) | null = null

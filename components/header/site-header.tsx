@@ -127,8 +127,8 @@ export function SiteHeader() {
                   ) : (
                     <a
                       href={link.href}
-                      aria-current={link.href === '/products' && pathname === '/products' ? 'page' : undefined}
-                      className={cn('nav-link inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf-500', link.href === '/products' && pathname === '/products' && 'underline decoration-leaf-500 decoration-2 underline-offset-8')}
+                      aria-current={(link.href === '/products' || link.href === '/contact-us') && pathname === link.href ? 'page' : undefined}
+                      className={cn('nav-link inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-leaf-500', (link.href === '/products' || link.href === '/contact-us') && pathname === link.href && 'underline decoration-leaf-500 decoration-2 underline-offset-8')}
                     >
                       {link.label}
                     </a>
