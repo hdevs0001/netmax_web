@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { EnquiryForm } from '@/components/sections/enquiry-form'
 import { CountUp } from '@/components/ui/count-up'
 import { RevealGroup } from '@/components/ui/reveal'
@@ -6,7 +6,7 @@ import { RollingButton } from '@/components/ui/rolling-button'
 import { SplitHeading } from '@/components/ui/split-heading'
 import { contactPage } from '@/data/contact'
 import { site } from '@/data/site'
-import { ContactMap, CopyContact, ContactAboutText, DemoModal } from './contact-interactions'
+import { ContactMap, CopyContact, ContactAboutText } from './contact-interactions'
 
 const heading = 'font-display text-[length:var(--text-h2)] font-bold leading-[1.02] tracking-[-0.03em] text-balance'
 const eyebrow = 'mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-leaf-500'
@@ -31,8 +31,4 @@ export function ContactDetails() {
 export function ContactAbout() {
   const stats = [{ value: 25, suffix: '+', label: 'years since 2001' }, { value: 3, suffix: '', label: 'industries served: defence, automobile, manufacturing' }, { value: 11, suffix: '+', label: 'R&D products' }, { value: 11, suffix: '', label: 'training areas' }]
   return <section data-theme="light" className="bg-mist-100 py-24 md:py-32 lg:py-40"><div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20"><div><p className={eyebrow}>03 · About</p><SplitHeading className={`${heading} text-forest-800`}>About Netmax.</SplitHeading><ContactAboutText/><a href="/" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-forest-800 underline underline-offset-4">Learn more <ArrowUpRight className="size-4"/></a></div><RevealGroup className="grid grid-cols-2 gap-4">{stats.map(stat => <div data-reveal key={stat.label} className="flex min-h-44 flex-col justify-between rounded-3xl border border-forest-800/10 bg-white p-6 shadow-card md:p-8"><p className="font-display text-5xl font-bold tracking-tight text-forest-800"><CountUp value={stat.value} suffix={stat.suffix}/></p><p className="mt-5 text-sm font-medium leading-relaxed text-ink/70">{stat.label}</p></div>)}</RevealGroup></div></section>
-}
-
-export function ContactClosing() {
-  return <section data-theme="dark" className="bg-forest-800 py-24 text-white md:py-32"><div className="container-x flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end"><div><Sparkles className="mb-8 size-9 text-leaf-300" aria-hidden="true"/><SplitHeading className="max-w-4xl font-display text-[clamp(3rem,7vw,6.5rem)] font-bold leading-none tracking-[-0.03em]">Let’s build your <span className="text-leaf-500">future.</span></SplitHeading></div><DemoModal/></div></section>
 }
