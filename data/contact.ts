@@ -15,8 +15,8 @@ export const contactPage = {
   about: 'Netmax Technologies is one of the leading web development and IT training (R&D) companies in Chandigarh. Since 2001, we have developed a number of hardware and software products for the defence, automobile and manufacturing industries. We also run a training division offering job-oriented courses in Python web development, machine learning, data science, Java, full stack, cyber security, cloud computing and other popular technologies.',
   // This FAQ strip is new to the contact page. TODO: Confirm every answer with Netmax before publishing.
   faq: [
-    { question: 'How do I enrol in a course?', answer: 'Call +91-8699-644-644, email mail@netmaxtech.com or fill in the form above and our team will guide you through schedules and enrolment.' },
-    { question: 'Can I attend a demo class first?', answer: 'Yes. Request a free demo using the form and we’ll get back to you.' },
+    { question: 'How do I enrol in a course?', answer: 'Call +91-8699-644-644 or email mail@netmaxtech.com and our team can guide you through schedules and enrolment.' },
+    { question: 'Can I attend a demo class first?', answer: 'Yes. Call or email us to request a free demo.' },
     { question: 'Do you offer online and offline batches?', answer: 'Yes, flexible offline and online batches for students and professionals.' },
     { question: 'Do you provide placement assistance?', answer: 'All our job-oriented courses come with placement assistance and live projects.' },
     { question: 'I’m from an industry and want automation or IoT solutions. Who do I talk to?', answer: 'Use the “Automation & products” tab above or call our experts on 98729 38883.' },
