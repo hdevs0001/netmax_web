@@ -272,7 +272,7 @@ export function ContactClosing() {
   return (
     <section
       data-theme="dark"
-      className="bg-#ebeefb py-24 text-white md:py-32"
+      className="bg-forest-800 py-24 text-white md:py-32"
     >
       <div className="container-x flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
         <div>
