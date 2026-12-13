@@ -22,7 +22,7 @@ export const megaColumns: MegaColumn[] = [
     heading: 'Web',
     items: [
       { title: 'Python', desc: 'From syntax to real automation.', href: '/courses/python-training-in-chandigarh' },
-      { title: 'MERN & MEAN', desc: 'JavaScript stacks, front to back.' },
+      { title: 'MERN & MEAN', desc: 'JavaScript stacks, front to back.', href: '/courses/mern-and-mean-stack-course-in-chandigarh' },
       { title: 'Full Stack', desc: 'Ship complete web products.', href: '/courses/full-stack-web-developer-training-in-chandigarh' },
       { title: 'Java', desc: 'Core, advanced and Spring basics.' },
       { title: 'PHP Web Development', desc: 'Dynamic sites and CMS builds.' },
