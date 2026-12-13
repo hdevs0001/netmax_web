@@ -11,3 +11,8 @@ Until they are added the lead form still succeeds and shows the "we'll send it o
 
 - python-syllabus.pdf
 - python-interview-questions.pdf
+
+These are referenced by `data/courses/mern-mean.ts` but **do not exist yet** (no fake PDFs are committed). Same fallback as above:
+
+- mern-mean-syllabus.pdf
+- mern-mean-interview-questions.pdf
