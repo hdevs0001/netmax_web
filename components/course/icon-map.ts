@@ -1,12 +1,12 @@
 import {
-  AppWindow, Award, BadgeCheck, Briefcase, CalendarDays, ChartLine, Clock, Code2, FileText, GraduationCap, Layers, Radio, RefreshCw,
-  Sparkles, Star, Target, TrendingUp, UserCheck, Video, Wallet, Webhook,
+  AppWindow, Award, BadgeCheck, Briefcase, CalendarDays, ChartLine, Clock, Code2, Compass, Database, FileText, GraduationCap, Layers, Radio,
+  RefreshCw, Sparkles, Star, Target, TrendingUp, UserCheck, Video, Wallet, Webhook,
 } from 'lucide-react'
 import { DiHeroku } from 'react-icons/di'
 import { FaAws, FaCss3Alt } from 'react-icons/fa6'
 import {
-  SiBootstrap, SiDjango, SiExpress, SiFirebase, SiFlask, SiGit, SiGithub, SiHtml5, SiJavascript, SiJupyter, SiMongodb,
-  SiMysql, SiNodedotjs, SiNumpy, SiPandas, SiPycharm, SiPython, SiReact,
+  SiAngular, SiBootstrap, SiDjango, SiExpress, SiFirebase, SiFlask, SiGit, SiGithub, SiHtml5, SiJavascript, SiJupyter, SiMongodb,
+  SiMongoose, SiMysql, SiNodedotjs, SiNpm, SiNumpy, SiPandas, SiPostman, SiPycharm, SiPython, SiReact, SiRedux, SiTailwindcss,
 } from 'react-icons/si'
 
 export const courseIcons = {
@@ -33,6 +33,17 @@ export type CourseIcon = keyof typeof courseIcons
 
 /** Simple Icons has no AWS, Heroku or CSS3 mark, so those come from other react-icons sets. */
 export const toolIcons = {
+  // --- optional extensions: mern-mean ---
+  angular: SiAngular,
+  /** No brand icons exist for MongoDB Compass or MySQL Workbench, so these are neutral lucide fallbacks. */
+  compass: Compass,
+  mongoose: SiMongoose,
+  npm: SiNpm,
+  postman: SiPostman,
+  redux: SiRedux,
+  tailwind: SiTailwindcss,
+  workbench: Database,
+  // --- end optional extensions: mern-mean ---
   api: Webhook,
   aws: FaAws,
   bootstrap: SiBootstrap,

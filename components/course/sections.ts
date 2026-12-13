@@ -5,6 +5,7 @@ export function getSections(c: Course) {
   const all: [string, string, unknown][] = [
     ['overview', 'Overview', c.overview.paragraphs.length],
     ['learn', "What you'll learn", c.whatYouLearn.length || c.includes.length],
+    ['stacks', 'Stacks', c.stackBreakdown?.stacks.length],
     ['syllabus', 'Syllabus', c.syllabus.groups.length],
     ['tools', 'Tools', c.tools.groups.length],
     ['features', 'Features', c.features.length],

@@ -55,6 +55,19 @@ export interface Course {
   careerAssistance?: { heading: string; items: string[]; text?: string }
   certification?: { heading: string; benefits: { title: string; text: string }[]; image?: string }
   description?: { heading: string; paragraphs: string[] }
+  // --- optional extensions: mern-mean ---
+  /** "The stack, piece by piece": a stack toggle whose cards share letters. Only differing cards swap. */
+  stackBreakdown?: {
+    heading: string
+    intro: string
+    stacks: {
+      id: 'mern' | 'mean'
+      label: string
+      tagline?: string
+      cards: { letter: string; name: string; icon: ToolIcon; points: string[] }[]
+    }[]
+  }
+  // --- end optional extensions: mern-mean ---
   /** Lead paragraphs under the FAQ heading. */
   faqIntro?: string[]
   faqs: { category: string; question: string; answer: string }[]

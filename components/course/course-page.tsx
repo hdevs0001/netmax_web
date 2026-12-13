@@ -7,6 +7,7 @@ import { Learn } from '@/components/course/learn'
 import { Overview } from '@/components/course/overview'
 import { SectionNav } from '@/components/course/section-nav'
 import { getSections } from '@/components/course/sections'
+import { StackBreakdown } from '@/components/course/stack-breakdown'
 import { Syllabus } from '@/components/course/syllabus'
 import { Tools } from '@/components/course/tools'
 import { ContactProgress } from '@/components/contact/contact-interactions'
@@ -38,6 +39,7 @@ export function CoursePage({ course }: { course: Course }) {
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
           <Learn items={course.whatYouLearn} includes={course.includes} />
+          <StackBreakdown data={course.stackBreakdown} />
           <Syllabus groups={groups} />
           <Tools tools={course.tools} />
           <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">

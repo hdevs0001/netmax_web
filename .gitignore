@@ -27,3 +27,4 @@ yarn-error.log*
 next-env.d.ts
 /netmax-course-pages.patch
 /python-course.patch 
+/mern-mean-course.patch
