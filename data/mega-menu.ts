@@ -1,4 +1,4 @@
-export type MegaItem = { title: string; desc: string }
+export type MegaItem = { title: string; desc: string; href?: string }
 export type MegaColumn = { heading: string; items: MegaItem[] }
 
 export const megaColumns: MegaColumn[] = [
@@ -23,7 +23,7 @@ export const megaColumns: MegaColumn[] = [
     items: [
       { title: 'Python', desc: 'From syntax to real automation.' },
       { title: 'MERN & MEAN', desc: 'JavaScript stacks, front to back.' },
-      { title: 'Full Stack', desc: 'Ship complete web products.' },
+      { title: 'Full Stack', desc: 'Ship complete web products.', href: '/courses/full-stack-web-developer-training-in-chandigarh' },
       { title: 'Java', desc: 'Core, advanced and Spring basics.' },
       { title: 'PHP Web Development', desc: 'Dynamic sites and CMS builds.' },
       { title: 'Digital Marketing', desc: 'SEO, ads, social and analytics.' },

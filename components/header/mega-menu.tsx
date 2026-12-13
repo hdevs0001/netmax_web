@@ -47,7 +47,7 @@ export function MegaMenu({ top, onEnter, onLeave, onNavigate }: MegaMenuProps) {
                   {col.items.map((item) => (
                     <li key={item.title}>
                       <a
-                        href="/#courses"
+                        href={item.href ?? '/#courses'}
                         onClick={onNavigate}
                         className="group block rounded-xl px-3 py-1.5 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-leaf-500"
                       >

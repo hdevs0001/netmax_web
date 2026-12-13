@@ -3,11 +3,11 @@
 import { ArrowUpRight, Star } from 'lucide-react'
 import Image from 'next/image'
 import { useRef } from 'react'
-import type { Course } from '@/data/courses'
+import type { CourseSummary } from '@/types/course'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
-export function CourseCard({ course, className }: { course: Course; className?: string }) {
+export function CourseCard({ course, className }: { course: CourseSummary; className?: string }) {
   const card = useRef<HTMLElement>(null)
 
   // 3D tilt: fine pointers only, rAF-throttled, composited via quickTo.
@@ -80,7 +80,7 @@ export function CourseCard({ course, className }: { course: Course; className?: 
           alt={`${course.title} classroom`}
           fill
           sizes="(min-width: 1024px) 380px, 80vw"
-          style={{ objectPosition: course.objectPosition }}
+          style={{ objectPosition: course.imagePosition }}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-full bg-forest-900 px-3 py-1 text-xs font-semibold text-leaf-300">
@@ -92,23 +92,23 @@ export function CourseCard({ course, className }: { course: Course; className?: 
           {course.title}
         </h3>
         <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-forest-800">
-          {[course.duration, course.modules, course.mode].map((m) => (
+          {[course.durationLabel, course.modulesLabel, course.modeLabel].map((m) => (
             <li key={m} className="rounded-full bg-mist-100 px-3 py-1.5">
               {m}
             </li>
           ))}
         </ul>
-        <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink/75">{course.description}</p>
+        <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink/75">{course.blurb}</p>
         <div className="mt-auto flex items-center justify-between pt-6">
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-800">
             <Star aria-hidden="true" className="size-4 fill-ember-500 text-ember-500" />
-            4.8 · Top Rated
+            {course.rating} · Top Rated
           </span>
           <a
-            href="#contact"
+            href={course.href}
             className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-forest-800 underline-offset-4 hover:underline"
           >
-            View course
+            View course<span className="sr-only">: {course.title}</span>
             <ArrowUpRight
               aria-hidden="true"
               className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

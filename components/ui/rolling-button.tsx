@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { ArrowUpRight, Phone } from 'lucide-react'
+import { ArrowUpRight, Download, FileQuestion, Phone } from 'lucide-react'
 import type { MouseEventHandler, ReactNode, PointerEvent } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -13,10 +13,11 @@ type RollingButtonProps = {
   onClick?: MouseEventHandler<HTMLElement>
   variant?: Variant
   magnetic?: boolean
-  icon?: 'arrow' | 'phone' | 'none'
+  icon?: 'arrow' | 'phone' | 'download' | 'question' | 'none'
   type?: 'button' | 'submit'
   disabled?: boolean
   className?: string
+  wrapperClassName?: string
   external?: boolean
   'aria-label'?: string
 }
@@ -40,6 +41,7 @@ export function RollingButton({
   type = 'button',
   disabled,
   className,
+  wrapperClassName,
   external,
   ...rest
 }: RollingButtonProps) {
@@ -94,6 +96,8 @@ export function RollingButton({
         />
       )}
       {icon === 'phone' && <Phone aria-hidden="true" className="size-4" />}
+      {icon === 'download' && <Download aria-hidden="true" className="size-4" />}
+      {icon === 'question' && <FileQuestion aria-hidden="true" className="size-4" />}
     </>
   )
 
@@ -101,7 +105,7 @@ export function RollingButton({
     style: { x: sx, y: sy },
     onPointerMove: handleMove,
     onPointerLeave: handleLeave,
-    className: 'inline-block',
+    className: cn('inline-block', wrapperClassName),
   }
 
   return (

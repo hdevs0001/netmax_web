@@ -24,14 +24,25 @@ const field =
 const label =
   'pointer-events-none absolute left-4 top-4 origin-left text-sm text-ink/65 transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:text-forest-700 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs'
 
-export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'automation' | 'contact' }) {
+type EnquiryFormProps = {
+  variant?: 'course' | 'automation' | 'contact'
+  /** Sent with the enquiry on course pages. */
+  courseSlug?: string
+  defaultCourse?: string
+  /** Keeps field ids unique when the form is on a page twice. */
+  idPrefix?: string
+}
+
+export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '' }: EnquiryFormProps) {
+  const fieldId = (name: string) => `${idPrefix}${name}`
+  const options: readonly string[] = variant === 'contact' ? contactPage.interests : enquiryCourses
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { course: variant === 'automation' ? 'Industrial automation' : '' } })
+  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { course: variant === 'automation' ? 'Industrial automation' : defaultCourse } })
 
   const onSubmit = async (values: Values) => {
     setServerError('')
@@ -39,7 +50,7 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(courseSlug ? { ...values, courseSlug } : values),
       })
       if (!res.ok) throw new Error()
       setDone(true)
@@ -68,45 +79,45 @@ export function EnquiryForm({ variant = 'course' }: { variant?: 'course' | 'auto
   return (
     <form onSubmit={handleSubmit(onSubmit)} onFocus={(event) => { if (variant !== 'contact' || window.innerWidth >= 1024) return; const target = event.target as HTMLElement; window.setTimeout(() => { const lenis = getLenis(); if (lenis && !lenis.isStopped) lenis.scrollTo(target, { offset: -120 }); else target.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 250) }} noValidate className="grid gap-4 rounded-3xl bg-white p-6 shadow-card md:p-8">
       <div className="relative">
-        <input id="name" placeholder="Name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby="name-err" className={field} {...register('name')} />
-        <label htmlFor="name" className={label}>Full name</label>
-        <Err id="name-err" msg={errors.name?.message} />
+        <input id={fieldId('name')} placeholder="Name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={fieldId('name-err')} className={field} {...register('name')} />
+        <label htmlFor={fieldId('name')} className={label}>Full name</label>
+        <Err id={fieldId('name-err')} msg={errors.name?.message} />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="relative">
-          <input id="phone" type="tel" placeholder="Phone" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby="phone-err" className={field} {...register('phone')} />
-          <label htmlFor="phone" className={label}>Phone</label>
-          <Err id="phone-err" msg={errors.phone?.message} />
+          <input id={fieldId('phone')} type="tel" placeholder="Phone" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby={fieldId('phone-err')} className={field} {...register('phone')} />
+          <label htmlFor={fieldId('phone')} className={label}>Phone</label>
+          <Err id={fieldId('phone-err')} msg={errors.phone?.message} />
         </div>
         <div className="relative">
-          <input id="email" type="email" placeholder="Email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby="email-err" className={field} {...register('email')} />
-          <label htmlFor="email" className={label}>Email (optional)</label>
-          <Err id="email-err" msg={errors.email?.message} />
+          <input id={fieldId('email')} type="email" placeholder="Email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={fieldId('email-err')} className={field} {...register('email')} />
+          <label htmlFor={fieldId('email')} className={label}>Email (optional)</label>
+          <Err id={fieldId('email-err')} msg={errors.email?.message} />
         </div>
       </div>
       {variant !== 'automation' && <div className="relative">
         <select
-          id="course"
+          id={fieldId('course')}
           aria-invalid={!!errors.course}
-          aria-describedby="course-err"
+          aria-describedby={fieldId('course-err')}
           className={cn(field, 'appearance-none')}
           {...register('course')}
         >
           <option value="" disabled>
             Select a course
           </option>
-          {(variant === 'contact' ? contactPage.interests : enquiryCourses).map((c) => (
+          {(defaultCourse && !options.includes(defaultCourse) ? [defaultCourse, ...options] : options).map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
           ))}
         </select>
-        <label htmlFor="course" className="pointer-events-none absolute left-4 top-2 text-xs text-ink/65">{variant === 'contact' ? 'I’m interested in' : 'Course interested in'}</label>
-        <Err id="course-err" msg={errors.course?.message} />
+        <label htmlFor={fieldId('course')} className="pointer-events-none absolute left-4 top-2 text-xs text-ink/65">{variant === 'contact' ? 'I’m interested in' : 'Course interested in'}</label>
+        <Err id={fieldId('course-err')} msg={errors.course?.message} />
       </div>}
       <div className="relative">
-        <textarea id="message" rows={3} placeholder="Message" className={cn(field, 'resize-none')} {...register('message')} />
-        <label htmlFor="message" className={label}>Message (optional)</label>
+        <textarea id={fieldId('message')} rows={3} placeholder="Message" className={cn(field, 'resize-none')} {...register('message')} />
+        <label htmlFor={fieldId('message')} className={label}>Message (optional)</label>
       </div>
 
       {serverError && (

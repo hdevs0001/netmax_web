@@ -1,0 +1,79 @@
+import { EnrollModal } from '@/components/course/enroll-modal'
+import { CourseHero } from '@/components/course/hero'
+import * as Below from '@/components/course/lazy'
+import { LeadCard } from '@/components/course/lead-card'
+import { LeadDock } from '@/components/course/lead-dock'
+import { Learn } from '@/components/course/learn'
+import { Overview } from '@/components/course/overview'
+import { SectionNav } from '@/components/course/section-nav'
+import { getSections } from '@/components/course/sections'
+import { Syllabus } from '@/components/course/syllabus'
+import { Tools } from '@/components/course/tools'
+import { ContactProgress } from '@/components/contact/contact-interactions'
+import { SiteHeader } from '@/components/header/site-header'
+import { LogoStrip } from '@/components/sections/logo-strip'
+import { Reviews } from '@/components/sections/reviews'
+import { SiteFooter } from '@/components/sections/site-footer'
+import { getRelated, toSummary } from '@/data/courses'
+import type { Course } from '@/types/course'
+
+export function CoursePage({ course }: { course: Course }) {
+  const title = course.card.title
+  const phone = course.contact.phone
+  const lead = { courseSlug: course.slug, downloads: course.downloads, contact: course.contact }
+  // reviewNote is a developer note: strip it so it never reaches the browser.
+  const groups = course.syllabus.groups.map((g) => ({
+    title: g.title,
+    modules: g.modules.map(({ title, topics }) => ({ title, topics })),
+  }))
+
+  return (
+    <>
+      <ContactProgress />
+      <SiteHeader />
+      <SectionNav items={getSections(course)} />
+      <main id="main">
+        {/* The lead card column spans Hero to Tools, then scrolls away with this wrapper. */}
+        <div className="relative lg:[&_[data-shell]]:pr-[440px]">
+          <CourseHero title={title} hero={course.hero} facts={course.facts} />
+          <Overview overview={course.overview} />
+          <Learn items={course.whatYouLearn} includes={course.includes} />
+          <Syllabus groups={groups} />
+          <Tools tools={course.tools} />
+          <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
+            <div className="container-x flex h-full justify-end pt-40">
+              <aside data-lead-sidebar="" aria-label="Course downloads" className="pointer-events-auto sticky top-40 mb-12 h-fit w-[360px] [@media(max-height:759px)]:top-24">
+                <LeadCard {...lead} />
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <div data-theme="dark" className="bg-forest-800 px-5 py-16 md:px-8 lg:hidden">
+          <LeadCard {...lead} className="mx-auto max-w-lg" />
+        </div>
+
+        <Below.Features items={course.features} />
+        <Below.Why why={course.whyChoose} />
+        <Below.Audience who={course.whoIsFor} phone={phone} />
+        <Below.Outcomes outcomes={course.outcomes} career={course.careerAssistance} />
+        <Below.Projects projects={course.projects} />
+        <Below.Mentors mentors={course.mentors} />
+        <Below.Fees fees={course.fees} />
+        <Below.Certification certification={course.certification} />
+        <Reviews />
+        <LogoStrip />
+        <Below.Gallery gallery={course.gallery} />
+        <Below.Description description={course.description} />
+        <Below.Faq faqs={course.faqs} />
+        <Below.Related items={getRelated(course.slug).map(toSummary)} />
+        <Below.CourseEnquiry courseSlug={course.slug} courseTitle={title} phone={phone} />
+      </main>
+      <SiteFooter showCta={false} />
+      {/* Room for the fixed bottom bar. */}
+      <div aria-hidden="true" className="h-[4.75rem] bg-forest-900 lg:hidden" />
+      <LeadDock {...lead} />
+      <EnrollModal courseSlug={course.slug} courseTitle={title} />
+    </>
+  )
+}

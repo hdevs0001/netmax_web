@@ -12,6 +12,7 @@ import { SiteFooter } from '@/components/sections/site-footer'
 import { Statement } from '@/components/sections/statement'
 import { Success } from '@/components/sections/success'
 import { Why } from '@/components/sections/why'
+import { courses, toSummary } from '@/data/courses'
 
 export default function Page() {
   return (
@@ -20,7 +21,7 @@ export default function Page() {
       <main id="main">
         <Hero />
         <LogoStrip />
-        <Courses />
+        <Courses courses={courses.map(toSummary)} />
         <Reviews />
         <Why />
         <Statement />

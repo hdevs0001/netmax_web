@@ -10,7 +10,7 @@ const tilt = [0, -4, 3.5, -2.5, 4]
 
 function Stars() {
   return (
-    <span className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+    <span role="img" className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star key={i} aria-hidden="true" className="size-4 fill-ember-500 text-ember-500" />
       ))}

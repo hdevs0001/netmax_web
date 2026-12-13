@@ -1,3 +1,7 @@
+// Keeps search rankings: the old /<slug>/ URL moves permanently to /courses/<slug>.
+// Only list courses whose status is 'published'.
+const publishedCourseSlugs = ['full-stack-web-developer-training-in-chandigarh']
+
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -14,6 +18,13 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'encrypted-tbn0.gstatic.com' },
     ],
+  },
+  async redirects() {
+    return publishedCourseSlugs.map((slug) => ({
+      source: `/${slug}`,
+      destination: `/courses/${slug}`,
+      permanent: true,
+    }))
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

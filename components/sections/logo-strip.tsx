@@ -8,12 +8,12 @@ function Row({ items }: { items: readonly string[] }) {
   return (
     <>
       {items.map((name) => (
-        <li
+        <div
           key={name}
           className="flex h-16 items-center whitespace-nowrap rounded-full border border-white/10 px-8 font-display text-xl font-bold tracking-tight text-white/45 grayscale transition-colors duration-300 hover:border-leaf-500/60 hover:text-leaf-300 hover:grayscale-0 md:text-2xl"
         >
           {name}
-        </li>
+        </div>
       ))}
     </>
   )

@@ -7,6 +7,7 @@ const schema = z.object({
   email: z.string().trim().email().max(200).optional().or(z.literal('')),
   course: z.string().trim().min(1).max(100),
   message: z.string().trim().max(1000).optional(),
+  courseSlug: z.string().trim().max(120).optional(),
 })
 
 export async function POST(req: Request) {

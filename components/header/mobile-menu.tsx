@@ -97,7 +97,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                                   {col.items.map((item) => (
                                     <li key={item.title}>
                                       <a
-                                        href="/#courses"
+                                        href={item.href ?? '/#courses'}
                                         onClick={onClose}
                                         className="flex min-h-11 items-center text-base text-white/80 focus-visible:outline-2 focus-visible:outline-leaf-500"
                                       >

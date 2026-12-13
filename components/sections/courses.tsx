@@ -9,10 +9,11 @@ import { Doodle } from '@/components/ui/doodle'
 import { Eyebrow } from '@/components/ui/eyebrow'
 import { SplitHeading } from '@/components/ui/split-heading'
 import { UnderlineWord } from '@/components/ui/underline-word'
-import { courseFilters, courses, type CourseFilter } from '@/data/courses'
+import { courseFilters, type CourseFilter } from '@/data/course-filters'
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap'
 import { getLenis } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
+import type { CourseSummary } from '@/types/course'
 
 function EndCard({ className }: { className?: string }) {
   return (
@@ -36,14 +37,14 @@ function EndCard({ className }: { className?: string }) {
 
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 
-export function Courses() {
+export function Courses({ courses }: { courses: CourseSummary[] }) {
   /** `selected` drives the tab UI instantly; `filter` is the list currently rendered. */
   const [selected, setSelected] = useState<CourseFilter>('All')
   const [filter, setFilter] = useState<CourseFilter>('All')
   const [busy, setBusy] = useState(false)
   const [active, setActive] = useState(0)
 
-  const list = useMemo(() => (filter === 'All' ? courses : courses.filter((c) => c.category === filter)), [filter])
+  const list = useMemo(() => (filter === 'All' ? courses : courses.filter((c) => c.category === filter)), [courses, filter])
   const total = list.length + 1
   const totalRef = useRef(total)
   totalRef.current = total

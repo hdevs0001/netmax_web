@@ -28,9 +28,9 @@ export function JsonLd() {
           name: 'Courses',
           itemListElement: courses.map((c) => ({
             '@type': 'Course',
-            name: c.title,
-            description: c.description,
-            timeRequired: c.duration,
+            name: c.card.title,
+            description: c.card.blurb,
+            timeRequired: c.card.durationLabel,
             provider: { '@type': 'EducationalOrganization', name: site.name, url: site.url },
           })),
         },
