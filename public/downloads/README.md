@@ -5,3 +5,9 @@ before the lead form goes live:
 
 - full-stack-syllabus.pdf
 - full-stack-interview-questions.pdf
+
+These are referenced by `data/courses/python.ts` but **do not exist yet** (no fake PDFs are committed).
+Until they are added the lead form still succeeds and shows the "we'll send it on WhatsApp or call you" message:
+
+- python-syllabus.pdf
+- python-interview-questions.pdf
