@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LeadCard, type LeadCardProps } from '@/components/course/lead-card'
 import { useIsDesktop, useReducedMotion } from '@/hooks/use-media'
 import { LEAD_EVENT } from '@/lib/course-events'
+import type { LeadIntent } from '@/lib/lead'
 import { getLenis, lockScroll, unlockScroll } from '@/lib/scroll'
 
 const isField = (el: EventTarget | null) => el instanceof HTMLElement && el.matches('input, textarea, select')
@@ -14,13 +15,15 @@ const isField = (el: EventTarget | null) => el instanceof HTMLElement && el.matc
 export function LeadDock(props: LeadCardProps) {
   const [open, setOpen] = useState(false)
   const [typing, setTyping] = useState(false)
+  const [intent, setIntent] = useState<LeadIntent>('syllabus')
   const reduced = useReducedMotion()
   const desktop = useIsDesktop()
   const drag = useDragControls()
   const sheet = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onLead = () => {
+    const onLead = (e: Event) => {
+      setIntent((e as CustomEvent<{ intent?: LeadIntent }>).detail?.intent ?? 'syllabus')
       if (!window.matchMedia('(min-width: 1024px)').matches) return setOpen(true)
       const card = document.querySelector<HTMLElement>('[data-lead-sidebar] > div')
       if (!card) return
@@ -83,7 +86,7 @@ export function LeadDock(props: LeadCardProps) {
     <>
       {!open && !typing && (
         <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-white/10 bg-forest-900 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
-          <button type="button" onClick={() => setOpen(true)} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ember-500 font-semibold text-forest-900">
+          <button type="button" onClick={() => { setIntent('syllabus'); setOpen(true) }} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ember-500 font-semibold text-forest-900">
             <Download aria-hidden="true" className="size-4" />
             Download Syllabus
           </button>
@@ -128,7 +131,7 @@ export function LeadDock(props: LeadCardProps) {
                 }}
                 className="min-h-0 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]"
               >
-                <LeadCard {...props} className="rounded-none border-0 pt-0 shadow-none" />
+                <LeadCard {...props} initialIntent={intent} className="rounded-none border-0 pt-0 shadow-none" />
               </div>
             </motion.div>
           </div>

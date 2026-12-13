@@ -6,21 +6,34 @@ import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
 /** Optional sections: each renders nothing until a course provides the data. */
-export function Projects({ projects }: { projects?: Course['projects'] }) {
+export function Projects({ projects, heading }: { projects?: Course['projects']; heading?: Course['projectsHeading'] }) {
   if (!projects?.length) return null
   return (
     <Section id="projects" theme="light">
-      <Heading id="projects" eyebrow="Build" title="Projects you will work on" accent="Projects" />
+      <Heading
+        id="projects"
+        eyebrow={heading?.label ?? 'Build'}
+        title={heading?.heading ?? 'Projects you will work on'}
+        accent={heading ? heading.accent : 'Projects'}
+      />
       <Batch className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <article key={p.title} data-batch="" className={cn(lightCard, 'p-6')}>
+        {projects.map((p, i) => (
+          <article key={p.title} data-batch="" className={cn(lightCard, 'p-6', !p.text && !p.stack?.length && 'flex items-center gap-4')}>
+            {/* Name-only projects get a number badge so the card is not just a bare title. */}
+            {!p.text && !p.stack?.length && (
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-mist-100 font-display text-sm font-extrabold text-forest-800">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            )}
             <h3 className="font-display text-xl font-bold text-forest-800">{p.title}</h3>
-            <p className="mt-2 leading-relaxed text-ink/75">{p.text}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <li key={s} className="rounded-full bg-mist-100 px-3 py-1 text-xs font-medium text-forest-800">{s}</li>
-              ))}
-            </ul>
+            {p.text && <p className="mt-2 leading-relaxed text-ink/75">{p.text}</p>}
+            {p.stack?.length ? (
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {p.stack.map((s) => (
+                  <li key={s} className="rounded-full bg-mist-100 px-3 py-1 text-xs font-medium text-forest-800">{s}</li>
+                ))}
+              </ul>
+            ) : null}
           </article>
         ))}
       </Batch>

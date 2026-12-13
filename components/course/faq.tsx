@@ -10,7 +10,7 @@ import { scheduleRefresh } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
-export function Faq({ faqs }: { faqs: Course['faqs'] }) {
+export function Faq({ faqs, intro }: { faqs: Course['faqs']; intro?: Course['faqIntro'] }) {
   const reduced = useReducedMotion()
   const categories = [...new Set(faqs.map((f) => f.category))]
   const [category, setCategory] = useState(categories[0])
@@ -24,6 +24,13 @@ export function Faq({ faqs }: { faqs: Course['faqs'] }) {
   return (
     <Section id="faqs" theme="dark">
       <Heading id="faqs" dark eyebrow="FAQs" title="Questions, answered" accent="answered" />
+      {intro?.length ? (
+        <div className="-mt-4 mb-10 flex max-w-3xl flex-col gap-4 leading-relaxed text-white/75">
+          {intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      ) : null}
       <div role="tablist" aria-label="FAQ categories" className="mb-10 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-white/15 bg-forest-800 p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {categories.map((c, i) => (
           <button

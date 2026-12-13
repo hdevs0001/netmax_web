@@ -141,7 +141,11 @@ export function CourseHero({ title, hero, facts }: { title: string; hero: Course
           {hero.rating.score}
           {hero.rating.count > 0 && <span className="font-normal text-white/65">({hero.rating.count} ratings)</span>}
         </p>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">{hero.intro}</p>
+        {(Array.isArray(hero.intro) ? hero.intro : [hero.intro]).map((paragraph, i) => (
+          <p key={paragraph} className={`${i === 0 ? 'mt-5' : 'mt-4'} max-w-2xl text-base leading-relaxed text-white/75 md:text-lg`}>
+            {paragraph}
+          </p>
+        ))}
         {hero.rotatingRoles?.length ? <RotatingRoles roles={hero.rotatingRoles} /> : null}
 
         <div className="mt-8 flex flex-wrap gap-3">

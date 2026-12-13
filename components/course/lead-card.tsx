@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { RollingButton } from '@/components/ui/rolling-button'
 import { useReducedMotion } from '@/hooks/use-media'
+import { LEAD_EVENT } from '@/lib/course-events'
 import { leadFields, normalisePhone, type LeadIntent } from '@/lib/lead'
 import { cn } from '@/lib/utils'
 
@@ -15,6 +16,8 @@ export type LeadCardProps = {
   courseSlug: string
   downloads: { syllabusPdf?: string; interviewQuestionsPdf?: string }
   contact: { phone: string; callLabel: string }
+  /** Which download is the primary button; set by openLead(intent). */
+  initialIntent?: LeadIntent
 }
 
 const STORE = 'netmax-lead'
@@ -26,12 +29,13 @@ const floating =
 
 const names: Record<LeadIntent, string> = { syllabus: 'syllabus', 'interview-questions': 'interview questions' }
 
-export function LeadCard({ courseSlug, downloads, contact, className }: LeadCardProps & { className?: string }) {
+export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syllabus', className }: LeadCardProps & { className?: string }) {
   const id = useId()
   const reduced = useReducedMotion()
   const [done, setDone] = useState<{ intent: LeadIntent; file: boolean } | null>(null)
   const [pending, setPending] = useState<LeadIntent | null>(null)
   const [error, setError] = useState('')
+  const [preferred, setPreferred] = useState<LeadIntent>(initialIntent)
   const {
     register,
     handleSubmit,
@@ -56,6 +60,13 @@ export function LeadCard({ courseSlug, downloads, contact, className }: LeadCard
     window.addEventListener(SAVED, prefill)
     return () => window.removeEventListener(SAVED, prefill)
   }, [prefill])
+
+  // A CTA such as "Get all questions as a PDF" can ask for a specific download to be the primary one.
+  useEffect(() => {
+    const onLead = (e: Event) => setPreferred((e as CustomEvent<{ intent?: LeadIntent }>).detail?.intent ?? 'syllabus')
+    window.addEventListener(LEAD_EVENT, onLead)
+    return () => window.removeEventListener(LEAD_EVENT, onLead)
+  }, [])
 
   const send = async (values: z.output<typeof leadFields>, intent: LeadIntent) => {
     setPending(intent)
@@ -122,7 +133,7 @@ export function LeadCard({ courseSlug, downloads, contact, className }: LeadCard
           {call}
         </div>
       ) : (
-        <form noValidate onSubmit={submit('syllabus')} className="flex flex-col gap-3">
+        <form noValidate onSubmit={submit(preferred)} className="flex flex-col gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-700">✦ Free resources</p>
             <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-forest-800">Get the syllabus &amp; interview questions.</h2>
@@ -156,10 +167,27 @@ export function LeadCard({ courseSlug, downloads, contact, className }: LeadCard
             {errors.phone && <p id={`${id}phone-err`} role="alert" className="mt-1 text-sm text-red-700">{errors.phone.message}</p>}
           </div>
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" {...register('company')} />
-          <RollingButton type="submit" icon="download" disabled={!!pending} wrapperClassName="w-full" className="w-full px-4 py-3">
+          {/* The preferred download is the primary button and the one Enter submits. */}
+          <RollingButton
+            type={preferred === 'syllabus' ? 'submit' : 'button'}
+            variant={preferred === 'syllabus' ? 'primary' : 'secondary-light'}
+            icon="download"
+            disabled={!!pending}
+            onClick={preferred === 'syllabus' ? undefined : submit('syllabus')}
+            wrapperClassName="w-full"
+            className="w-full px-4 py-3"
+          >
             {pending === 'syllabus' ? 'Sending…' : 'Download Syllabus'}
           </RollingButton>
-          <RollingButton variant="secondary-light" icon="question" disabled={!!pending} onClick={submit('interview-questions')} wrapperClassName="w-full" className="w-full px-4 py-3">
+          <RollingButton
+            type={preferred === 'interview-questions' ? 'submit' : 'button'}
+            variant={preferred === 'interview-questions' ? 'primary' : 'secondary-light'}
+            icon="question"
+            disabled={!!pending}
+            onClick={preferred === 'interview-questions' ? undefined : submit('interview-questions')}
+            wrapperClassName="w-full"
+            className="w-full px-4 py-3"
+          >
             {pending === 'interview-questions' ? 'Sending…' : 'Interview Questions'}
           </RollingButton>
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

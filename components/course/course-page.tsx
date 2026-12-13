@@ -57,7 +57,8 @@ export function CoursePage({ course }: { course: Course }) {
         <Below.Why why={course.whyChoose} />
         <Below.Audience who={course.whoIsFor} phone={phone} />
         <Below.Outcomes outcomes={course.outcomes} career={course.careerAssistance} />
-        <Below.Projects projects={course.projects} />
+        <Below.Projects projects={course.projects} heading={course.projectsHeading} />
+        <Below.UsedBy usedBy={course.usedBy} />
         <Below.Mentors mentors={course.mentors} />
         <Below.Fees fees={course.fees} />
         <Below.Certification certification={course.certification} />
@@ -65,7 +66,8 @@ export function CoursePage({ course }: { course: Course }) {
         <LogoStrip />
         <Below.Gallery gallery={course.gallery} />
         <Below.Description description={course.description} />
-        <Below.Faq faqs={course.faqs} />
+        <Below.Interview questions={course.interviewQuestions} />
+        <Below.Faq faqs={course.faqs} intro={course.faqIntro} />
         <Below.Related items={getRelated(course.slug).map(toSummary)} />
         <Below.CourseEnquiry courseSlug={course.slug} courseTitle={title} phone={phone} />
       </main>

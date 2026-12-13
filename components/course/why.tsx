@@ -43,6 +43,7 @@ export function Why({ why }: { why: Course['whyChoose'] }) {
   return (
     <Section id="why" theme="dark">
       <Heading id="why" dark eyebrow="Why us" title={why.heading} accent="Netmax" />
+      {why.subheading && <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-white/75">{why.subheading}</p>}
       <Batch>
         <ul ref={grid} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {why.items.map((item) => {

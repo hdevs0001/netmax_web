@@ -1,6 +1,6 @@
 // Keeps search rankings: the old /<slug>/ URL moves permanently to /courses/<slug>.
 // Only list courses whose status is 'published'.
-const publishedCourseSlugs = ['full-stack-web-developer-training-in-chandigarh']
+const publishedCourseSlugs = ['full-stack-web-developer-training-in-chandigarh', 'python-training-in-chandigarh']
 
 /** @type {import('next').NextConfig} */
 const securityHeaders = [

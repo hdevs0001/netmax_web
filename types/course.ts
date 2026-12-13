@@ -29,7 +29,7 @@ export interface Course {
     eyebrow: string
     h1: string
     accent?: string
-    intro: string
+    intro: string | string[]
     rating: { score: number; count: number }
     rotatingRoles?: string[]
     floatingChips?: string[]
@@ -45,21 +45,27 @@ export interface Course {
     highlights?: { title: string; text: string }[]
   }
   features: string[]
-  whyChoose: { heading: string; items: { icon: CourseIcon; title: string; text: string }[] }
+  whyChoose: { heading: string; subheading?: string; items: { icon: CourseIcon; title: string; text: string }[] }
   whoIsFor: {
     heading: string
     items: { icon: CourseIcon; label: string; text: string }[]
     trial: { heading: string; text: string }
   }
-  outcomes?: { heading: string; abilities: { title: string; text: string }[]; roles: string[]; rolesNote?: string }
-  careerAssistance?: { heading: string; items: string[] }
+  outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: string[]; rolesNote?: string }
+  careerAssistance?: { heading: string; items: string[]; text?: string }
   certification?: { heading: string; benefits: { title: string; text: string }[]; image?: string }
   description?: { heading: string; paragraphs: string[] }
+  /** Lead paragraphs under the FAQ heading. */
+  faqIntro?: string[]
   faqs: { category: string; question: string; answer: string }[]
   gallery?: { src: string; alt: string }[]
-  projects?: { title: string; text: string; stack: string[] }[]
+  projects?: { title: string; text?: string; stack?: string[] }[]
+  /** Overrides the default Projects heading and eyebrow. */
+  projectsHeading?: { heading: string; label?: string; accent?: string }
   fees?: { label: string; price: string; note?: string }[]
   mentors?: { name: string; role: string; bio: string; photo: string }[]
+  usedBy?: { heading: string; names: string[] }
+  interviewQuestions?: { level: 'Basics' | 'Intermediate'; question: string; answer: string; code?: string }[]
   related: string[]
   downloads: { syllabusPdf?: string; interviewQuestionsPdf?: string }
   contact: { phone: string; callLabel: string }

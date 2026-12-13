@@ -10,12 +10,13 @@ export function getSections(c: Course) {
     ['features', 'Features', c.features.length],
     ['why', 'Why Netmax', c.whyChoose.items.length],
     ['audience', "Who it's for", c.whoIsFor.items.length],
-    ['career', 'Career', c.outcomes?.abilities.length || c.careerAssistance?.items.length],
+    ['career', 'Career', c.outcomes?.abilities?.length || c.outcomes?.roles.length || c.careerAssistance?.items.length || c.careerAssistance?.text],
     ['projects', 'Projects', c.projects?.length],
     ['mentors', 'Mentors', c.mentors?.length],
     ['fees', 'Fees', c.fees?.length],
     ['certification', 'Certification', c.certification?.benefits.length],
     ['reviews', 'Reviews', true],
+    ['interview', 'Interview Qs', c.interviewQuestions?.length],
     ['faqs', 'FAQs', c.faqs.length],
   ]
   return all.filter(([, , has]) => has).map(([id, label]) => ({ id, label }))
