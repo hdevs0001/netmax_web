@@ -26,7 +26,7 @@ export const megaColumns: MegaColumn[] = [
       { title: 'Full Stack', desc: 'Ship complete web products.', href: '/courses/full-stack-web-developer-training-in-chandigarh' },
       { title: 'Java', desc: 'Core, advanced and Spring basics.', href: '/courses/java-training-in-chandigarh' },
       { title: 'PHP Web Development', desc: 'Dynamic sites and CMS builds.', href: '/courses/php-training-in-chandigarh' },
-      { title: 'Digital Marketing', desc: 'SEO, ads, social and analytics.' },
+      { title: 'Digital Marketing', desc: 'SEO, ads, social and analytics.', href: '/courses/digital-marketing-course-chandigarh' },
       { title: 'Web Designing', desc: 'HTML, CSS and responsive UI.' },
     ],
   },

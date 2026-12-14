@@ -16,6 +16,7 @@ export function Projects({ projects, heading }: { projects?: Course['projects'];
         title={heading?.heading ?? 'Projects you will work on'}
         accent={heading ? heading.accent : 'Projects'}
       />
+      {heading?.intro && <p className="-mt-4 mb-8 max-w-3xl leading-relaxed text-ink/75">{heading.intro}</p>}
       <Batch className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
           <article key={p.title} data-batch="" className={cn(lightCard, 'p-6', !p.text && !p.stack?.length && 'flex items-center gap-4')}>
@@ -37,6 +38,7 @@ export function Projects({ projects, heading }: { projects?: Course['projects'];
           </article>
         ))}
       </Batch>
+      {heading?.closing && <p className="mt-8 max-w-3xl leading-relaxed text-ink/75">{heading.closing}</p>}
     </Section>
   )
 }

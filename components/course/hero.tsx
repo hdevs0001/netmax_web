@@ -116,6 +116,7 @@ export function CourseHero({ title, hero, facts }: { title: string; hero: Course
         </nav>
 
         <Eyebrow>{hero.eyebrow}</Eyebrow>
+        {hero.tagline && <p className="mt-3 text-sm font-semibold text-leaf-300">{hero.tagline}</p>}
         <SplitHeading
           as="h1"
           id="course-title"

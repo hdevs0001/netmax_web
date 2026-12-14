@@ -25,3 +25,8 @@ These are referenced by `data/courses/java.ts` but **do not exist yet** (no fake
 These are referenced by `data/courses/php.ts` but **do not exist yet** (no fake PDF is committed). The shared lead form still succeeds and shows the "we'll send it on WhatsApp or call you" message until the real file is added:
 
 - php-syllabus.pdf
+
+The Digital Marketing syllabus PDF is referenced by `data/courses/digital-marketing.ts`; neither PDF exists yet (no fake files are committed). The interview-questions path is intentionally not wired until Netmax supplies it, so the shared LeadCard keeps its missing-PDF WhatsApp/call fallback:
+
+- digital-marketing-syllabus.pdf
+- digital-marketing-interview-questions.pdf

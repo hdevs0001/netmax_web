@@ -14,6 +14,7 @@ export function Audience({ who, phone }: { who: Course['whoIsFor']; phone: strin
   return (
     <Section id="audience" theme="mist">
       <Heading id="audience" eyebrow="Is it for you" title={who.heading} accent="program" />
+      {who.subheading && <p className="-mt-4 mb-10 max-w-3xl leading-relaxed text-ink/75">{who.subheading}</p>}
       <Batch>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {who.items.map((item, i) => {

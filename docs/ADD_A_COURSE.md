@@ -14,6 +14,7 @@
 12. Run `pnpm exec tsc --noEmit && pnpm build`.
 
 Optional fields (each hides or relaxes its section when absent):
+- Digital Marketing extensions: `hero.tagline`, `whoIsFor.subheading`, salary-bearing `outcomes.roles`, `projectsHeading.intro` / `.closing`, and `showReviews: false` to hide the shared reviews strip.
 - `hero.intro` may be a `string[]` (one paragraph each); `whyChoose.subheading`, `faqIntro` (lead paragraphs under the FAQ heading).
 - `outcomes.abilities` may be empty (roles only); `careerAssistance.text` can replace `items`.
 - `projects[].text` / `.stack` are optional (name-only cards); `projectsHeading` overrides the heading and eyebrow.

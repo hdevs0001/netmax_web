@@ -27,6 +27,9 @@ export interface Course {
   }
   hero: {
     eyebrow: string
+    // --- optional extensions: digital-marketing ---
+    tagline?: string
+    // --- end optional extensions: digital-marketing ---
     h1: string
     accent?: string
     intro: string | string[]
@@ -58,10 +61,15 @@ export interface Course {
   whyChoose: { heading: string; subheading?: string; items: { icon: CourseIcon; title: string; text: string }[] }
   whoIsFor: {
     heading: string
+    // --- optional extensions: digital-marketing ---
+    subheading?: string
+    // --- end optional extensions: digital-marketing ---
     items: { icon: CourseIcon; label: string; text: string }[]
     trial: { heading: string; text: string }
   }
-  outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: string[]; rolesNote?: string }
+  // --- optional extensions: digital-marketing ---
+  outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: (string | { title: string; salary?: string })[]; rolesNote?: string }
+  // --- end optional extensions: digital-marketing ---
   careerAssistance?: { heading: string; items: string[]; text?: string }
   certification?: { heading: string; benefits: { title: string; text: string }[]; image?: string }
   description?: { heading: string; paragraphs: string[] }
@@ -82,9 +90,15 @@ export interface Course {
   faqIntro?: string[]
   faqs: { category: string; question: string; answer: string }[]
   gallery?: { src: string; alt: string }[]
+  // --- optional extensions: digital-marketing ---
+  /** Hides the shared, site-wide reviews strip for courses whose source has no real reviews. */
+  showReviews?: boolean
+  // --- end optional extensions: digital-marketing ---
   projects?: { title: string; text?: string; stack?: string[] }[]
   /** Overrides the default Projects heading and eyebrow. */
-  projectsHeading?: { heading: string; label?: string; accent?: string }
+  // --- optional extensions: digital-marketing ---
+  projectsHeading?: { heading: string; label?: string; accent?: string; intro?: string; closing?: string }
+  // --- end optional extensions: digital-marketing ---
   fees?: { label: string; price: string; note?: string }[]
   mentors?: { name: string; role: string; bio: string; photo: string }[]
   usedBy?: { heading: string; names: string[] }

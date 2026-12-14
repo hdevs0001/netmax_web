@@ -33,9 +33,16 @@ export function Outcomes({ outcomes, career }: { outcomes?: Course['outcomes']; 
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-300">Roles you can apply for</h3>
               <ul className="mt-5 flex flex-wrap gap-3">
-                {outcomes.roles.map((role) => (
-                  <li key={role} data-batch="" className="rounded-full border border-leaf-500/40 bg-forest-800 px-5 py-2.5 text-sm font-semibold">{role}</li>
-                ))}
+                {outcomes.roles.map((role) => {
+                  const title = typeof role === 'string' ? role : role.title
+                  const salary = typeof role === 'string' ? undefined : role.salary
+                  return (
+                    <li key={title} data-batch="" className="rounded-2xl border border-leaf-500/40 bg-forest-800 px-5 py-2.5 text-sm">
+                      <span className="block font-semibold">{title}</span>
+                      {salary && <span className="mt-1 block text-xs font-medium text-leaf-300">{salary}</span>}
+                    </li>
+                  )
+                })}
               </ul>
               {outcomes.rolesNote && <p data-batch="" className="mt-8 leading-relaxed text-white/70">{outcomes.rolesNote}</p>}
             </div>
