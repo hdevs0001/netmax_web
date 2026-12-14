@@ -16,3 +16,8 @@ These are referenced by `data/courses/mern-mean.ts` but **do not exist yet** (no
 
 - mern-mean-syllabus.pdf
 - mern-mean-interview-questions.pdf
+
+These are referenced by `data/courses/java.ts` but **do not exist yet** (no fake PDFs are committed). Same fallback as above:
+
+- java-syllabus.pdf
+- java-interview-questions.pdf

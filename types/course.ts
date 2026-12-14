@@ -35,7 +35,17 @@ export interface Course {
     floatingChips?: string[]
   }
   facts: { icon: CourseIcon; value: string; label: string }[]
-  overview: { heading: string; paragraphs: string[]; demand?: { heading: string; paragraphs: string[] } }
+  overview: {
+    heading: string
+    paragraphs: string[]
+    demand?: {
+      heading: string
+      paragraphs: string[]
+      // --- optional extensions: java ---
+      sourceUrl?: string
+      // --- end optional extensions: java ---
+    }
+  }
   whatYouLearn: string[]
   includes: string[]
   syllabus: { groups: { title: string; modules: { title: string; topics: string[]; reviewNote?: string }[] }[] }

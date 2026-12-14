@@ -53,6 +53,14 @@ export function Overview({ overview }: { overview: Course['overview'] }) {
             {overview.demand.paragraphs.map((p) => (
               <p key={p} className="mt-3 leading-relaxed text-ink/75">{p}</p>
             ))}
+            {overview.demand.sourceUrl && (
+              <p className="mt-3 text-sm text-ink/65">
+                Source:{' '}
+                <a href={overview.demand.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-800 underline underline-offset-4">
+                  Glassdoor
+                </a>
+              </p>
+            )}
           </div>
         )}
       </Batch>

@@ -19,5 +19,6 @@ Optional fields (each hides or relaxes its section when absent):
 - `projects[].text` / `.stack` are optional (name-only cards); `projectsHeading` overrides the heading and eyebrow.
 - `stackBreakdown` adds a "The stack, piece by piece" section (nav label `Stacks`) with a stack toggle (e.g. MERN / MEAN). Build the shared cards once as constants and reuse them in each stack: slots whose card is the same in every stack stay static, only the differing slot animates.
 - `usedBy` shows a wordmark strip; `interviewQuestions` (level `Basics` | `Intermediate`, optional `code`) shows the Interview Qs section.
+- `overview.demand.sourceUrl` optionally adds an attributed external source link below its paragraphs.
 
-No component changes are needed.
+The overview renderer displays the optional `sourceUrl` attribution link when supplied.

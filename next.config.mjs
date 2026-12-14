@@ -4,6 +4,7 @@ const publishedCourseSlugs = [
   'full-stack-web-developer-training-in-chandigarh',
   'python-training-in-chandigarh',
   'mern-and-mean-stack-course-in-chandigarh',
+  'java-training-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
