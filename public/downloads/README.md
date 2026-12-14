@@ -21,3 +21,7 @@ These are referenced by `data/courses/java.ts` but **do not exist yet** (no fake
 
 - java-syllabus.pdf
 - java-interview-questions.pdf
+
+These are referenced by `data/courses/php.ts` but **do not exist yet** (no fake PDF is committed). The shared lead form still succeeds and shows the "we'll send it on WhatsApp or call you" message until the real file is added:
+
+- php-syllabus.pdf
