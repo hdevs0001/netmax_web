@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 
 export type LeadCardProps = {
   courseSlug: string
-  downloads: { syllabusPdf?: string; interviewQuestionsPdf?: string }
+  downloads: { syllabusPdf?: string; interviewQuestionsPdf?: string; fallback?: { heading: string; description: string } }
   contact: { phone: string; callLabel: string }
   /** Which download is the primary button; set by openLead(intent). */
   initialIntent?: LeadIntent
@@ -109,6 +109,17 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
       <span className="mt-1 block text-xs text-ink/65 lg:[@media(max-height:759px)]:hidden">2 days of free demo classes.</span>
     </p>
   )
+
+  if (downloads.fallback && !downloads.syllabusPdf && !downloads.interviewQuestionsPdf) {
+    return (
+      <div className={cn('rounded-3xl border border-forest-800/10 bg-white p-6 text-ink shadow-card', className)}>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-700">Course resource</p>
+        <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-forest-800">{downloads.fallback.heading}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink/70">{downloads.fallback.description}</p>
+        <div className="mt-5">{call}</div>
+      </div>
+    )
+  }
 
   return (
     <div tabIndex={-1} className={cn('rounded-3xl border border-forest-800/10 bg-white p-6 text-ink shadow-card', className)}>

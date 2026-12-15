@@ -1,5 +1,6 @@
 import { EnrollModal } from '@/components/course/enroll-modal'
 import { CourseHero } from '@/components/course/hero'
+import { Lab } from '@/components/course/lab'
 import * as Below from '@/components/course/lazy'
 import { LeadCard } from '@/components/course/lead-card'
 import { LeadDock } from '@/components/course/lead-dock'
@@ -34,7 +35,6 @@ export function CoursePage({ course }: { course: Course }) {
       <SiteHeader />
       <SectionNav items={getSections(course)} />
       <main id="main">
-        {/* The lead card column spans Hero to Tools, then scrolls away with this wrapper. */}
         <div className="relative lg:[&_[data-shell]]:pr-[440px]">
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
@@ -50,11 +50,10 @@ export function CoursePage({ course }: { course: Course }) {
             </div>
           </div>
         </div>
-
         <div data-theme="dark" className="bg-forest-800 px-5 py-16 md:px-8 lg:hidden">
           <LeadCard {...lead} className="mx-auto max-w-lg" />
         </div>
-
+        <Lab lab={course.lab} />
         <Below.Features items={course.features} />
         <Below.Why why={course.whyChoose} />
         <Below.Audience who={course.whoIsFor} phone={phone} />
@@ -74,7 +73,6 @@ export function CoursePage({ course }: { course: Course }) {
         <Below.CourseEnquiry courseSlug={course.slug} courseTitle={title} phone={phone} />
       </main>
       <SiteFooter showCta={false} />
-      {/* Room for the fixed bottom bar. */}
       <div aria-hidden="true" className="h-[4.75rem] bg-forest-900 lg:hidden" />
       <LeadDock {...lead} />
       <EnrollModal courseSlug={course.slug} courseTitle={title} />

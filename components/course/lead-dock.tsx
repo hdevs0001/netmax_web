@@ -88,7 +88,7 @@ export function LeadDock(props: LeadCardProps) {
         <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-white/10 bg-forest-900 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <button type="button" onClick={() => { setIntent('syllabus'); setOpen(true) }} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ember-500 font-semibold text-forest-900">
             <Download aria-hidden="true" className="size-4" />
-            Download Syllabus
+            {props.downloads.fallback && !props.downloads.syllabusPdf ? 'Request Syllabus' : 'Download Syllabus'}
           </button>
           <a href={`tel:${props.contact.phone}`} aria-label={props.contact.callLabel} className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 text-white">
             <Phone aria-hidden="true" className="size-5" />

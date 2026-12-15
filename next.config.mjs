@@ -11,6 +11,7 @@ const publishedCourseSlugs = [
   'six-weeks-cloud-computing-industrial-training-chandigarh',
   'cloud-computing-training-in-chandigarh',
   'devops-certification-training-course-in-chandigarh',
+  'ccna-training-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
@@ -22,12 +23,11 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: false,
-  },
+  typescript: { ignoreBuildErrors: false },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'encrypted-tbn0.gstatic.com' },
+      { protocol: 'https', hostname: 'netmaxtech.com', pathname: '/wp-content/uploads/**' },
     ],
   },
   async redirects() {

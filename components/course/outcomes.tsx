@@ -1,6 +1,7 @@
 'use client'
 
 import { BadgeCheck } from 'lucide-react'
+import { courseIcons } from '@/components/course/icon-map'
 import { Batch, darkCard, Heading, Section } from '@/components/course/shared'
 import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
@@ -36,10 +37,16 @@ export function Outcomes({ outcomes, career }: { outcomes?: Course['outcomes']; 
                 {outcomes.roles.map((role) => {
                   const title = typeof role === 'string' ? role : role.title
                   const salary = typeof role === 'string' ? undefined : role.salary
+                  const description = typeof role === 'string' ? undefined : role.text
+                  const Icon = typeof role === 'string' || !role.icon ? null : courseIcons[role.icon]
                   return (
-                    <li key={title} data-batch="" className="rounded-2xl border border-leaf-500/40 bg-forest-800 px-5 py-2.5 text-sm">
-                      <span className="block font-semibold">{title}</span>
-                      {salary && <span className="mt-1 block text-xs font-medium text-leaf-300">{salary}</span>}
+                    <li key={title} data-batch="" className={cn('rounded-2xl border border-leaf-500/40 bg-forest-800 px-5 py-3 text-sm', (Icon || description) && 'flex items-start gap-3')}>
+                      {Icon && <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-leaf-500" />}
+                      <span className="block min-w-0">
+                        <span className="block font-semibold">{title}</span>
+                        {description && <span className="mt-1 block text-xs leading-relaxed text-white/70">{description}</span>}
+                        {salary && <span className="mt-1 block text-xs font-medium text-leaf-300">{salary}</span>}
+                      </span>
                     </li>
                   )
                 })}
