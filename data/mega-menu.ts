@@ -85,22 +85,6 @@ export const megaColumns: MegaColumn[] = [
         desc: "CI/CD, Docker and Kubernetes.",
         href: "/courses/devops-certification-training-course-in-chandigarh",
       },
-      { title: "CCNA", desc: "Routing, switching and networks." },
-      {
-        title: "Amazon Web Services",
-        desc: "Core AWS with certification prep.",
-        href: "/courses/six-weeks-cloud-computing-industrial-training-chandigarh",
-      },
-      {
-        title: "Cloud Computing",
-        desc: "AWS, Azure, Google Cloud and cloud infrastructure fundamentals.",
-        href: "/courses/cloud-computing-training-in-chandigarh",
-      },
-      {
-        title: "DevOps",
-        desc: "CI/CD, Docker and Kubernetes.",
-        href: "/courses/devops-certification-training-course-in-chandigarh",
-      },
       {
         title: "CCNA",
         desc: "Routing, switching and networks.",
