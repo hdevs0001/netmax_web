@@ -9,6 +9,7 @@ const publishedCourseSlugs = [
   'php-training-in-chandigarh',
   'digital-marketing-course-chandigarh',
   'six-weeks-cloud-computing-industrial-training-chandigarh',
+  'cloud-computing-training-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
