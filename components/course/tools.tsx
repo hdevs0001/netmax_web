@@ -10,7 +10,7 @@ export function Tools({ tools }: { tools?: Course['tools'] }) {
 
   return (
     <Section id="tools" theme="dark">
-      <Heading id="tools" dark eyebrow="Stack" title="Tools & technologies" accent="technologies" />
+      <Heading id="tools" dark eyebrow="Stack" title={tools.heading ?? 'Tools & technologies'} accent="technologies" />
       {tools.intro && <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-white/75">{tools.intro}</p>}
       <Batch className="flex flex-col gap-10">
         {tools.groups.map((group) => (

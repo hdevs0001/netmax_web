@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
 /** Drag strip for mouse users; native snap scrolling for touch, reduced motion and no-JS. */
-export function Gallery({ gallery }: { gallery?: Course['gallery'] }) {
+export function Gallery({ gallery, heading }: { gallery?: Course['gallery']; heading?: string }) {
   const drag = useMediaQuery('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
   const box = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLUListElement>(null)
@@ -32,7 +32,7 @@ export function Gallery({ gallery }: { gallery?: Course['gallery'] }) {
 
   return (
     <Section id="gallery" theme="dark" className="pt-0 md:pt-0 lg:pt-0">
-      <Heading id="gallery" dark eyebrow="Campus" title="Life at Netmax" accent="Netmax" />
+      <Heading id="gallery" dark eyebrow="Campus" title={heading ?? "Life at Netmax"} accent="Netmax" />
       <div
         ref={box}
         tabIndex={0}

@@ -24,3 +24,5 @@ Optional fields (each hides or relaxes its section when absent):
 - `overview.demand.sourceUrl` optionally adds an attributed external source link below its paragraphs.
 
 The overview renderer displays the optional `sourceUrl` attribution link when supplied.
+
+- DevOps optional presentation fields: `tools.heading` overrides the shared tools heading, and `galleryHeading` overrides the shared gallery heading; both preserve the existing defaults when omitted.

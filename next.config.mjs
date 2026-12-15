@@ -10,6 +10,7 @@ const publishedCourseSlugs = [
   'digital-marketing-course-chandigarh',
   'six-weeks-cloud-computing-industrial-training-chandigarh',
   'cloud-computing-training-in-chandigarh',
+  'devops-certification-training-course-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */

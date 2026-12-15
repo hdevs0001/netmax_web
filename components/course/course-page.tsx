@@ -66,7 +66,7 @@ export function CoursePage({ course }: { course: Course }) {
         <Below.Certification certification={course.certification} />
         {course.showReviews !== false && <Reviews />}
         <LogoStrip />
-        <Below.Gallery gallery={course.gallery} />
+        <Below.Gallery gallery={course.gallery} heading={course.galleryHeading} />
         <Below.Description description={course.description} />
         <Below.Interview questions={course.interviewQuestions} />
         <Below.Faq faqs={course.faqs} intro={course.faqIntro} />
