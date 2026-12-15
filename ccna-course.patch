@@ -420,6 +420,38 @@ diff --git a/components/course/lead-dock.tsx b/components/course/lead-dock.tsx
            <a href={`tel:${props.contact.phone}`} aria-label={props.contact.callLabel} className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 text-white">
              <Phone aria-hidden="true" className="size-5" />
 
+diff --git a/components/course/outcomes.tsx b/components/course/outcomes.tsx
+--- a/components/course/outcomes.tsx
++++ b/components/course/outcomes.tsx
+@@ -1,6 +1,7 @@
+ 'use client'
+ 
+ import { BadgeCheck } from 'lucide-react'
++import { courseIcons } from '@/components/course/icon-map'
+ import { Batch, darkCard, Heading, Section } from '@/components/course/shared'
+ import { cn } from '@/lib/utils'
+ import type { Course } from '@/types/course'
+@@ -36,10 +37,16 @@ export function Outcomes({ outcomes, career }: { outcomes?: Course['outcomes'];
+                 {outcomes.roles.map((role) => {
+                   const title = typeof role === 'string' ? role : role.title
+                   const salary = typeof role === 'string' ? undefined : role.salary
++                  const description = typeof role === 'string' ? undefined : role.text
++                  const Icon = typeof role === 'string' || !role.icon ? null : courseIcons[role.icon]
+                   return (
+-                    <li key={title} data-batch="" className="rounded-2xl border border-leaf-500/40 bg-forest-800 px-5 py-2.5 text-sm">
+-                      <span className="block font-semibold">{title}</span>
+-                      {salary && <span className="mt-1 block text-xs font-medium text-leaf-300">{salary}</span>}
++                    <li key={title} data-batch="" className={cn('rounded-2xl border border-leaf-500/40 bg-forest-800 px-5 py-3 text-sm', (Icon || description) && 'flex items-start gap-3')}>
++                      {Icon && <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-leaf-500" />}
++                      <span className="block min-w-0">
++                        <span className="block font-semibold">{title}</span>
++                        {description && <span className="mt-1 block text-xs leading-relaxed text-white/70">{description}</span>}
++                        {salary && <span className="mt-1 block text-xs font-medium text-leaf-300">{salary}</span>}
++                      </span>
+                     </li>
+                   )
+                 })}
+
 diff --git a/components/course/sections.ts b/components/course/sections.ts
 --- a/components/course/sections.ts
 +++ b/components/course/sections.ts
@@ -834,12 +866,12 @@ new file mode 100644
 +    heading: 'Career opportunities after CCNA training',
 +    abilities: [],
 +    roles: [
-+      { title: 'Network Administrator' },
-+      { title: 'Network Engineer' },
-+      { title: 'Systems Engineer' },
-+      { title: 'Network Consultant' },
-+      { title: 'IT Support Engineer' },
-+      { title: 'Network Support Specialist' },
++      { title: 'Network Administrator', icon: 'briefcase', text: 'Maintain network access, connectivity and day-to-day LAN/WAN operations.' },
++      { title: 'Network Engineer', icon: 'code', text: 'Help design, implement and maintain network infrastructure.' },
++      { title: 'Systems Engineer', icon: 'layers', text: 'Support connected systems, servers and core IT infrastructure.' },
++      { title: 'Network Consultant', icon: 'target', text: 'Advise on network design, deployment and troubleshooting.' },
++      { title: 'IT Support Engineer', icon: 'mentor', text: 'Diagnose device, connectivity and user network issues.' },
++      { title: 'Network Support Specialist', icon: 'badge', text: 'Monitor networks and help resolve service incidents.' },
 +    ],
 +    rolesNote: 'These are possible career paths related to networking knowledge, not guaranteed job outcomes. Role requirements vary by employer and experience.',
 +  },
@@ -1103,8 +1135,9 @@ diff --git a/types/course.ts b/types/course.ts
      trial: { heading: string; text: string }
    }
 -  // --- optional extensions: digital-marketing ---
-   outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: (string | { title: string; salary?: string })[]; rolesNote?: string }
+-  outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: (string | { title: string; salary?: string })[]; rolesNote?: string }
 -  // --- end optional extensions: digital-marketing ---
++  outcomes?: { heading: string; abilities?: { title: string; text: string }[]; roles: (string | { title: string; salary?: string; text?: string; icon?: CourseIcon })[]; rolesNote?: string }
    careerAssistance?: { heading: string; items: string[]; text?: string }
    certification?: { heading: string; benefits: { title: string; text: string }[]; image?: string }
    description?: { heading: string; paragraphs: string[] }
