@@ -101,6 +101,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
 
   const submit = (intent: LeadIntent) => handleSubmit((values) => send(values, intent))
   const other: LeadIntent = done?.intent === 'syllabus' ? 'interview-questions' : 'syllabus'
+  const otherFile = other === 'syllabus' ? downloads.syllabusPdf : downloads.interviewQuestionsPdf
   const call = (
     <p className="text-center text-sm text-ink/75">
       Prefer to talk?{' '}
@@ -120,7 +121,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
           <p className="font-display text-xl font-bold text-forest-800">
             {done.file ? "Your download has started. We'll also call you shortly." : "We'll send it on WhatsApp or call you shortly."}
           </p>
-          <button
+          {otherFile && <button
             type="button"
             disabled={!!pending}
             onClick={submit(other)}
@@ -128,7 +129,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
           >
             {pending && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
             Get the {names[other]} too →
-          </button>
+          </button>}
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           {call}
         </div>
@@ -179,7 +180,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
           >
             {pending === 'syllabus' ? 'Sending…' : 'Download Syllabus'}
           </RollingButton>
-          <RollingButton
+          {downloads.interviewQuestionsPdf && <RollingButton
             type={preferred === 'interview-questions' ? 'submit' : 'button'}
             variant={preferred === 'interview-questions' ? 'primary' : 'secondary-light'}
             icon="question"
@@ -189,7 +190,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
             className="w-full px-4 py-3"
           >
             {pending === 'interview-questions' ? 'Sending…' : 'Interview Questions'}
-          </RollingButton>
+          </RollingButton>}
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <p className="text-xs leading-snug text-ink/65">By continuing you agree to be contacted about this course.</p>
           {call}

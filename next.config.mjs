@@ -3,6 +3,7 @@
 const publishedCourseSlugs = [
   'full-stack-web-developer-training-in-chandigarh',
   'python-training-in-chandigarh',
+  'web-designing-course-chandigarh',
   'mern-and-mean-stack-course-in-chandigarh',
   'java-training-in-chandigarh',
   'php-training-in-chandigarh',
