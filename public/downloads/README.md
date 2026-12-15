@@ -30,3 +30,8 @@ The Digital Marketing syllabus PDF is referenced by `data/courses/digital-market
 
 - digital-marketing-syllabus.pdf
 - digital-marketing-interview-questions.pdf
+
+The AWS Cloud 6 Weeks course is waiting for its real PDFs. Neither path is wired yet, so the shared LeadCard uses its existing WhatsApp/call fallback after a successful form submission and hides the Interview Questions button:
+
+- aws-cloud-6-weeks-syllabus.pdf
+- aws-cloud-6-weeks-interview-questions.pdf

@@ -17,6 +17,7 @@ Optional fields (each hides or relaxes its section when absent):
 - Digital Marketing extensions: `hero.tagline`, `whoIsFor.subheading`, salary-bearing `outcomes.roles`, `projectsHeading.intro` / `.closing`, and `showReviews: false` to hide the shared reviews strip.
 - `hero.intro` may be a `string[]` (one paragraph each); `whyChoose.subheading`, `faqIntro` (lead paragraphs under the FAQ heading).
 - `outcomes.abilities` may be empty (roles only); `careerAssistance.text` can replace `items`.
+- `includes` and `tools` may be omitted to hide those sections (AWS Cloud 6 Weeks).
 - `projects[].text` / `.stack` are optional (name-only cards); `projectsHeading` overrides the heading and eyebrow.
 - `stackBreakdown` adds a "The stack, piece by piece" section (nav label `Stacks`) with a stack toggle (e.g. MERN / MEAN). Build the shared cards once as constants and reuse them in each stack: slots whose card is the same in every stack stay static, only the differing slot animates.
 - `usedBy` shows a wordmark strip; `interviewQuestions` (level `Basics` | `Intermediate`, optional `code`) shows the Interview Qs section.

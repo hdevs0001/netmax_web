@@ -5,8 +5,8 @@ import { Batch, darkCard, Heading, Section } from '@/components/course/shared'
 import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
-export function Tools({ tools }: { tools: Course['tools'] }) {
-  if (!tools.groups.length) return null
+export function Tools({ tools }: { tools?: Course['tools'] }) {
+  if (!tools?.groups.length) return null
 
   return (
     <Section id="tools" theme="dark">

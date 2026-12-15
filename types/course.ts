@@ -50,13 +50,17 @@ export interface Course {
     }
   }
   whatYouLearn: string[]
-  includes: string[]
+  // --- optional extensions: aws-cloud-6-weeks ---
+  includes?: string[]
+  // --- end optional extensions: aws-cloud-6-weeks ---
   syllabus: { groups: { title: string; modules: { title: string; topics: string[]; reviewNote?: string }[] }[] }
-  tools: {
+  // --- optional extensions: aws-cloud-6-weeks ---
+  tools?: {
     intro?: string
     groups: { label: string; items: { name: string; icon: ToolIcon }[] }[]
     highlights?: { title: string; text: string }[]
   }
+  // --- end optional extensions: aws-cloud-6-weeks ---
   features: string[]
   whyChoose: { heading: string; subheading?: string; items: { icon: CourseIcon; title: string; text: string }[] }
   whoIsFor: {

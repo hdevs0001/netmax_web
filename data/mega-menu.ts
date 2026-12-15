@@ -74,6 +74,11 @@ export const megaColumns: MegaColumn[] = [
         title: "Amazon Web Services",
         desc: "Core AWS with certification prep.",
       },
+      {
+        title: "AWS Cloud Computing (6 Weeks)",
+        desc: "Six-week AWS industrial training in Chandigarh.",
+        href: "/courses/six-weeks-cloud-computing-industrial-training-chandigarh",
+      },
       { title: "Cloud Computing", desc: "Cloud models, services and costs." },
       { title: "DevOps", desc: "CI/CD, Docker and Kubernetes." },
       { title: "CCNA", desc: "Routing, switching and networks." },
