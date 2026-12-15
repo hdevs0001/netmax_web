@@ -8,6 +8,7 @@ export function getSections(c: Course) {
     ['stacks', 'Stacks', c.stackBreakdown?.stacks.length],
     ['syllabus', 'Syllabus', c.syllabus.groups.length],
     ['tools', 'Tools', c.tools?.groups.length],
+    ['lab', 'Networking lab', c.lab],
     ['features', 'Features', c.features.length],
     ['why', 'Why Netmax', c.whyChoose.items.length],
     ['audience', "Who it's for", c.whoIsFor.items.length],
