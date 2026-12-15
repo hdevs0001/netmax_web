@@ -80,7 +80,7 @@ export const megaColumns: MegaColumn[] = [
         desc: "AWS, Azure, Google Cloud and cloud infrastructure fundamentals.",
         href: "/courses/cloud-computing-training-in-chandigarh",
       },
-      { title: "DevOps", desc: "CI/CD, Docker and Kubernetes." },
+      { title: "DevOps", desc: "CI/CD, Docker and Kubernetes.", href: "/courses/devops-certification-training-course-in-chandigarh" },
       { title: "CCNA", desc: "Routing, switching and networks." },
       { title: "Cybersecurity", desc: "Ethical hacking and defence." },
       { title: "Linux", desc: "Administration and shell scripting." },

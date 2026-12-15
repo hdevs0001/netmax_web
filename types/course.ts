@@ -56,6 +56,9 @@ export interface Course {
   syllabus: { groups: { title: string; modules: { title: string; topics: string[]; reviewNote?: string }[] }[] }
   // --- optional extensions: aws-cloud-6-weeks ---
   tools?: {
+    // --- optional extensions: devops ---
+    heading?: string
+    // --- end optional extensions: devops ---
     intro?: string
     groups: { label: string; items: { name: string; icon: ToolIcon }[] }[]
     highlights?: { title: string; text: string }[]
@@ -93,6 +96,9 @@ export interface Course {
   /** Lead paragraphs under the FAQ heading. */
   faqIntro?: string[]
   faqs: { category: string; question: string; answer: string }[]
+  // --- optional extensions: devops ---
+  galleryHeading?: string
+  // --- end optional extensions: devops ---
   gallery?: { src: string; alt: string }[]
   // --- optional extensions: digital-marketing ---
   /** Hides the shared, site-wide reviews strip for courses whose source has no real reviews. */
