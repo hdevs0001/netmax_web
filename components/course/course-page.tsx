@@ -38,7 +38,7 @@ export function CoursePage({ course }: { course: Course }) {
         <div className="relative lg:[&_[data-shell]]:pr-[440px]">
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
-          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />\n          {course.dataScienceDetails && <DataScienceDetailsSections data={course.dataScienceDetails} />}
+          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />
           <StackBreakdown data={course.stackBreakdown} />
           <Syllabus groups={groups} heading={course.syllabusHeading} />
           <Tools tools={course.tools} />
