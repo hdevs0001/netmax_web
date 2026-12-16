@@ -35,10 +35,3 @@ The AWS Cloud 6 Weeks course is waiting for its real PDFs. Neither path is wired
 
 - aws-cloud-6-weeks-syllabus.pdf
 - aws-cloud-6-weeks-interview-questions.pdf
-
-
-Industrial Training has no approved combined brochure or confirmed duration-specific syllabus. No placeholder PDFs are wired into the page; its lead card requests programme details instead:
-
-- industrial-training-overview-brochure.pdf (not supplied)
-- industrial-training-6-weeks-syllabus.pdf (not supplied)
-- industrial-training-6-months-syllabus.pdf (not supplied)

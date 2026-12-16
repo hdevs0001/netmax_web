@@ -16,7 +16,6 @@ export const leadFields = z.object({
     .transform(normalisePhone)
     .pipe(z.string().regex(/^[6-9]\d{9}$/, 'Enter a 10-digit mobile number')),
   company: z.string().max(200).optional(), // honeypot: people never see it
-  programmeSelection: z.string().trim().max(120).optional(),
 })
 
 export const leadSchema = leadFields.extend({

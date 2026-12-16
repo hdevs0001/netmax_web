@@ -4,8 +4,7 @@ export type CourseCategory =
   | "AI & Data"
   | "Development"
   | "Cloud & Security"
-  | "Marketing"
-  | "Industrial Training";
+  | "Marketing";
 
 export interface DataScienceDetails {
   domainSteps: { title: string; text: string }[];
@@ -21,30 +20,6 @@ export interface DataScienceDetails {
   skillGroups: { title: string; items: string[] }[];
   applications: { title: string; items: string[] }[];
   enrollmentSteps: { title: string; text: string }[];
-}
-
-export interface IndustrialTrainingDetails {
-  learningOptions?: { title: string; description: string }[];
-  benefits?: { title: string; description: string }[];
-  programOptions?: {
-    id: "six-weeks" | "six-months";
-    title: string;
-    durationLabel: string;
-    tagline?: string;
-    description: string;
-    highlights?: string[];
-  }[];
-  trainingDomains?: {
-    id: string;
-    title: string;
-    description: string;
-    topics?: string[];
-    courseSlug?: string;
-  }[];
-  /** Slugs only; content is always read from published Course records. */
-  courseCatalog?: string[];
-  futureScope?: string;
-  enrollmentSteps?: { title: string; description: string }[];
 }
 
 export interface Course {
@@ -86,16 +61,6 @@ export interface Course {
     rating: { score: number; count: number; /** False when the source rating is not confirmed to be course-specific. */ courseSpecific?: boolean };
     rotatingRoles?: string[];
     floatingChips?: string[];
-    rotatingRolesPrefix?: string;
-    floatingChipsLabel?: string;
-    // --- optional extensions: industrial-training ---
-    image?: string;
-    imageAlt?: string;
-    primaryCtaLabel?: string;
-    primaryCtaHref?: string;
-    secondaryCtaLabel?: string;
-    secondaryCtaAction?: "lead" | "enroll";
-    // --- end optional extensions: industrial-training ---
   };
   facts: { icon: CourseIcon; value: string; label: string }[];
   overview: {
@@ -184,9 +149,6 @@ export interface Course {
   projects?: { title: string; text?: string; stack?: string[]; image?: string; imageAlt?: string }[];
   /** Additional structured sections used by the Data Science course only. */
   dataScienceDetails?: DataScienceDetails;
-  // --- optional extensions: industrial-training ---
-  industrialTraining?: IndustrialTrainingDetails;
-  // --- end optional extensions: industrial-training ---
   projectsHeading?: {
     heading: string;
     label?: string;
