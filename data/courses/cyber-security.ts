@@ -65,9 +65,8 @@ export const cyberSecurity = {
   facts: [
     { icon: 'graduation', value: 'Beginner level', label: 'No previous coding experience required' },
     { icon: 'clock', value: 'To be confirmed', label: 'Source duration varies: 5.5 months, 6 months, 45 days or 3 months' },
-    { icon: 'clock', value: '1.5 hours/day*', label: 'Source hero figure; reconcile with FAQ practical-hour schedule' },
+    { icon: 'clock', value: 'Class hours pending', label: 'Confirm daily classroom and practical-session timings' },
     { icon: 'calendar', value: 'Flexible schedule', label: 'Online and offline formats; confirm batch availability' },
-    { icon: 'layers', value: 'Module count pending', label: 'Source advertises 50+ modules; confirm the final syllabus count' },
   ],
   overview: {
     heading: "Master Cyber Security with Netmax's Course in Chandigarh",
