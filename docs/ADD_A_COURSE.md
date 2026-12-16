@@ -26,3 +26,7 @@ Optional fields (each hides or relaxes its section when absent):
 The overview renderer displays the optional `sourceUrl` attribution link when supplied.
 
 - DevOps optional presentation fields: `tools.heading` overrides the shared tools heading, and `galleryHeading` overrides the shared gallery heading; both preserve the existing defaults when omitted.
+
+
+- Industrial Training optional data: `industrialTraining` adds flexible-learning cards, two duration choices, technology-domain cards, published-course catalog slugs, future-scope copy and enrolment steps. `hero.image` and optional hero CTA fields support a page-specific visual without changing existing records.
+- `LeadCard` accepts optional request-only labels and selected-programme metadata; `programmeSelection` is optional and does not affect other course submissions.
