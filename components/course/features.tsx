@@ -4,11 +4,11 @@ import { Check } from 'lucide-react'
 import { Batch, Heading, lightCard, Section } from '@/components/course/shared'
 import { cn } from '@/lib/utils'
 
-export function Features({ items }: { items: string[] }) {
+export function Features({ items, heading = 'Course features' }: { items: string[]; heading?: string }) {
   if (!items.length) return null
   return (
     <Section id="features" theme="light">
-      <Heading id="features" eyebrow="Included" title="Course features" accent="features" />
+      <Heading id="features" eyebrow="Included" title={heading} accent="features" />
       <Batch>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (

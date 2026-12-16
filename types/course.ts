@@ -41,7 +41,7 @@ export interface Course {
     h1: string;
     accent?: string;
     intro: string | string[];
-    rating: { score: number; count: number };
+    rating: { score: number; count: number; /** False when the source rating is not confirmed to be course-specific. */ courseSpecific?: boolean };
     rotatingRoles?: string[];
     floatingChips?: string[];
   };
@@ -56,6 +56,10 @@ export interface Course {
     };
   };
   whatYouLearn: string[];
+  learnHeading?: string;
+  featuresHeading?: string;
+  syllabusHeading?: string;
+  faqHeading?: string;
   lab?: { heading: string; description: string; image: string; alt: string };
   includes?: string[];
   syllabus: {

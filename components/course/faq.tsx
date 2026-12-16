@@ -10,7 +10,7 @@ import { scheduleRefresh } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
-export function Faq({ faqs, intro }: { faqs: Course['faqs']; intro?: Course['faqIntro'] }) {
+export function Faq({ faqs, intro, heading = 'Questions, answered' }: { faqs: Course['faqs']; intro?: Course['faqIntro']; heading?: string }) {
   const reduced = useReducedMotion()
   const categories = [...new Set(faqs.map((f) => f.category))]
   const [category, setCategory] = useState(categories[0])
@@ -23,7 +23,7 @@ export function Faq({ faqs, intro }: { faqs: Course['faqs']; intro?: Course['faq
 
   return (
     <Section id="faqs" theme="dark">
-      <Heading id="faqs" dark eyebrow="FAQs" title="Questions, answered" accent="answered" />
+      <Heading id="faqs" dark eyebrow="FAQs" title={heading} accent="answered" />
       {intro?.length ? (
         <div className="-mt-4 mb-10 flex max-w-3xl flex-col gap-4 leading-relaxed text-white/75">
           {intro.map((paragraph) => (
