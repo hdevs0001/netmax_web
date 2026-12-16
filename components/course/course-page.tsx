@@ -1,4 +1,4 @@
-import { EnrollModal } from '@/components/course/enroll-modal'
+import { EnrollModal } from '@/components/course/enroll-modal'\nimport { DataScienceDetailsSections } from '@/components/course/data-science-details'
 import { CourseHero } from '@/components/course/hero'
 import { Lab } from '@/components/course/lab'
 import * as Below from '@/components/course/lazy'
@@ -38,7 +38,7 @@ export function CoursePage({ course }: { course: Course }) {
         <div className="relative lg:[&_[data-shell]]:pr-[440px]">
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
-          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />
+          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />\n          {course.dataScienceDetails && <DataScienceDetailsSections data={course.dataScienceDetails} />}
           <StackBreakdown data={course.stackBreakdown} />
           <Syllabus groups={groups} heading={course.syllabusHeading} />
           <Tools tools={course.tools} />
