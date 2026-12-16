@@ -8,6 +8,7 @@ export type CourseCategory =
 
 export interface DataScienceDetails {
   domainSteps: { title: string; text: string }[];
+  learningGroups: { title: string; items: string[]; level: 'foundation' | 'advanced' }[];
   tracks: {
     title: string;
     duration: string;
