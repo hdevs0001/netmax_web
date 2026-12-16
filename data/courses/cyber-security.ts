@@ -39,7 +39,7 @@ export const cyberSecurity = {
   },
   card: {
     category: 'Cloud & Security',
-    title: 'Cyber Security Training',
+    title: 'Cyber Security and Ethical Hacking Training',
     durationLabel: 'Duration to be confirmed',
     modulesLabel: 'Module count to be confirmed',
     modeLabel: 'Online / Offline',
