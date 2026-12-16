@@ -37,6 +37,7 @@ export function Projects({ projects, heading }: { projects?: Course['projects'];
                 ))}
               </ul>
             ) : null}
+            </div>
           </article>
         ))}
       </Batch>
