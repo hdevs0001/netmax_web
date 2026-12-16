@@ -145,7 +145,9 @@ export interface Course {
   showReviews?: boolean;
   /** Hide the global employer strip when its attribution is not course-specific. */
   showPlacementLogos?: boolean;
-  projects?: { title: string; text?: string; stack?: string[]; image?: string; imageAlt?: string }[];\n  /** Additional structured sections used by the Data Science course only. */\n  dataScienceDetails?: DataScienceDetails;
+  projects?: { title: string; text?: string; stack?: string[]; image?: string; imageAlt?: string }[];
+  /** Additional structured sections used by the Data Science course only. */
+  dataScienceDetails?: DataScienceDetails;
   projectsHeading?: {
     heading: string;
     label?: string;
