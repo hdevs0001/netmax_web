@@ -6,8 +6,10 @@ export const ENROLL_EVENT = 'netmax:enroll'
  * `onClick={openLead}` passes a click event as the first argument, so anything other than
  * 'interview-questions' means the default syllabus intent.
  */
-export const openLead = (intent?: unknown) =>
+export const openLead = (intent?: unknown, selection?: string) =>
   window.dispatchEvent(
-    new CustomEvent(LEAD_EVENT, { detail: { intent: intent === 'interview-questions' ? 'interview-questions' : 'syllabus' } }),
+    new CustomEvent(LEAD_EVENT, {
+      detail: { intent: intent === 'interview-questions' ? 'interview-questions' : 'syllabus', ...(selection ? { selection } : {}) },
+    }),
   )
 export const openEnroll = () => window.dispatchEvent(new Event(ENROLL_EVENT))
