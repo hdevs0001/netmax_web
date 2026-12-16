@@ -65,6 +65,7 @@ export const cyberSecurity = {
   facts: [
     { icon: 'graduation', value: 'Beginner level', label: 'No previous coding experience required' },
     { icon: 'clock', value: 'To be confirmed', label: 'Source duration varies: 5.5 months, 6 months, 45 days or 3 months' },
+    { icon: 'clock', value: '1.5 hours/day*', label: 'Source hero figure; reconcile with FAQ practical-hour schedule' },
     { icon: 'calendar', value: 'Flexible schedule', label: 'Online and offline formats; confirm batch availability' },
     { icon: 'layers', value: 'Module count pending', label: 'Source advertises 50+ modules; confirm the final syllabus count' },
   ],
@@ -349,6 +350,7 @@ export const cyberSecurity = {
             'DNS tracing',
             'Network-discovery concepts',
             'Nmap fundamentals',
+            'Brute-force concepts and defensive protections, discussed only in controlled isolated labs',
             'Use authorized lab domains and systems for every practical demonstration.',
           ]),
         ],
@@ -584,6 +586,7 @@ export const cyberSecurity = {
       'Cybersecurity knowledge is relevant across industries and can support further learning in IT security and infrastructure. The field requires continuous learning as systems, software and threats evolve.',
       'Possible professional development pathways include Certified Ethical Hacker (CEH), CompTIA Security+ and CISSP. These are external certifications and are not awarded automatically through the Netmax course.',
       'The course can introduce learners to building and maintaining more secure systems, understanding privacy and data protection, and exploring security monitoring and assessment. No salary, hiring or employment outcome is guaranteed.',
+      'Cybersecurity is relevant to startups, large organizations, banking, healthcare and government. Common industry activities include protecting sensitive information, securing networks and infrastructure, monitoring threats, responding to incidents, assessing application and cloud security, and managing organizational security awareness and risk.',
     ],
   },
   faqs: [
@@ -610,6 +613,19 @@ export const cyberSecurity = {
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/seminar-workspace-with-students.jpeg', alt: 'Students attending a seminar at Netmax Technologies' },
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/ccna-training-lab.jpeg', alt: 'CCNA networking training laboratory at Netmax Technologies; not represented as a Cyber Security lab' },
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/tech-seminar-event.jpeg', alt: 'Technology seminar at Netmax Technologies' },
+  ],
+  projectsHeading: {
+    heading: 'Hands-On Cyber Security Labs and Practical Training',
+    label: 'Practical learning',
+    accent: 'Labs',
+    intro: 'The source page lists the following practical areas. Confirm which activities are part of the current batch before presenting them as guaranteed deliverables. All testing is limited to isolated labs, intentionally vulnerable targets or systems with explicit authorization.',
+    closing: 'No fixed number of projects, assignments or lab hours is promised. Ask the course team for the current practical plan.',
+  },
+  projects: [
+    { title: 'Linux Security Labs', text: 'Source-listed areas include file permissions and ownership, Bash scripting concepts, Linux firewall configuration, SSH security, log analysis and secure web-server deployment. Confirm the current lab plan.' },
+    { title: 'Networking Security Labs', text: 'Source-listed learning areas include IP addressing and subnetting, network discovery, traffic analysis, wireless-security concepts and network-service enumeration. Practical tests must use authorized lab systems.' },
+    { title: 'Web Security Labs', text: 'Source-listed areas include web-application assessment, request/response analysis, XSS, SQL-injection awareness, IDOR and OWASP Top 10 laboratory exercises on intentionally vulnerable systems.' },
+    { title: 'AWS Security Labs', text: 'Source-listed areas include IAM configuration, EC2 hardening, VPC security, GuardDuty and CloudTrail concepts, and secure S3 configuration. Confirm whether AWS labs are part of this course.' },
   ],
   showReviews: false,
   related: [
