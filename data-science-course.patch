@@ -170,9 +170,7 @@ diff --git a/components/course/data-science-details.tsx b/components/course/data
 new file mode 100644
 --- /dev/null
 +++ b/components/course/data-science-details.tsx
-@@ -0,0 +1,105 @@
-+'use client'
-+
+@@ -0,0 +1,103 @@
 +import { ArrowRight, BarChart3, BrainCircuit, BriefcaseBusiness, Database, ShieldCheck } from 'lucide-react'
 +import { Batch, Heading, lightCard, Section } from '@/components/course/shared'
 +import type { DataScienceDetails } from '@/types/course'
