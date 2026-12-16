@@ -19,8 +19,8 @@ export function Projects({ projects, heading }: { projects?: Course['projects'];
       {heading?.intro && <p className="-mt-4 mb-8 max-w-3xl leading-relaxed text-ink/75">{heading.intro}</p>}
       <Batch className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
-          <article key={p.title} data-batch="" className={cn(lightCard, 'p-6', !p.text && !p.stack?.length && 'flex items-center gap-4')}>
-            {/* Name-only projects get a number badge so the card is not just a bare title. */}
+          <article key={p.title} data-batch="" className={cn(lightCard, 'overflow-hidden', !p.image && 'p-6', !p.text && !p.stack?.length && 'flex items-center gap-4')}>
+            {p.image && <div className="relative aspect-[16/9] w-full bg-mist-100"><Image src={p.image} alt={p.imageAlt ?? p.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" /></div>}\n            <div className={cn(p.image && 'p-6')}>\n            {/* Name-only projects get a number badge so the card is not just a bare title. */}
             {!p.text && !p.stack?.length && (
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-mist-100 font-display text-sm font-extrabold text-forest-800">
                 {String(i + 1).padStart(2, '0')}
