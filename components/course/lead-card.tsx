@@ -18,6 +18,9 @@ export type LeadCardProps = {
   contact: { phone: string; callLabel: string }
   /** Which download is the primary button; set by openLead(intent). */
   initialIntent?: LeadIntent
+  requestOnly?: boolean
+  requestLabel?: string
+  initialSelection?: string
 }
 
 const STORE = 'netmax-lead'
@@ -29,31 +32,33 @@ const floating =
 
 const names: Record<LeadIntent, string> = { syllabus: 'syllabus', 'interview-questions': 'interview questions' }
 
-export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syllabus', className }: LeadCardProps & { className?: string }) {
+export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syllabus', requestOnly = false, requestLabel = 'Request Programme Details', initialSelection = '', className }: LeadCardProps & { className?: string }) {
   const id = useId()
   const reduced = useReducedMotion()
   const [done, setDone] = useState<{ intent: LeadIntent; file: boolean } | null>(null)
   const [pending, setPending] = useState<LeadIntent | null>(null)
   const [error, setError] = useState('')
   const [preferred, setPreferred] = useState<LeadIntent>(initialIntent)
+  const [selection, setSelection] = useState(initialSelection)
   const {
     register,
     handleSubmit,
     reset,
     getValues,
+    setValue,
     formState: { errors },
   } = useForm<z.input<typeof leadFields>, unknown, z.output<typeof leadFields>>({
     resolver: zodResolver(leadFields),
-    defaultValues: { name: '', phone: '', company: '' },
+    defaultValues: { name: '', phone: '', company: '', ...(requestOnly ? { programmeSelection: initialSelection } : {}) },
   })
 
   // Prefill from an earlier submission in this tab, including one made by another copy of this card.
   const prefill = useCallback(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) ?? 'null')
-      if (saved) reset({ name: saved.name, phone: saved.phone, company: '' })
+      if (saved) reset({ name: saved.name, phone: saved.phone, company: '', ...(requestOnly ? { programmeSelection: initialSelection } : {}) })
     } catch {}
-  }, [reset])
+  }, [reset, initialSelection])
 
   useEffect(() => {
     prefill()
@@ -63,10 +68,19 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
 
   // A CTA such as "Get all questions as a PDF" can ask for a specific download to be the primary one.
   useEffect(() => {
-    const onLead = (e: Event) => setPreferred((e as CustomEvent<{ intent?: LeadIntent }>).detail?.intent ?? 'syllabus')
+    const onLead = (e: Event) => {
+      const detail = (e as CustomEvent<{ intent?: LeadIntent; selection?: string }>).detail
+      setPreferred(detail?.intent ?? 'syllabus')
+      if (requestOnly) { setDone(null); setError('') }
+      if (requestOnly) {
+        const selected = detail?.selection ?? ''
+        setSelection(selected)
+        setValue('programmeSelection', selected)
+      }
+    }
     window.addEventListener(LEAD_EVENT, onLead)
     return () => window.removeEventListener(LEAD_EVENT, onLead)
-  }, [])
+  }, [requestOnly, setValue])
 
   const send = async (values: z.output<typeof leadFields>, intent: LeadIntent) => {
     setPending(intent)
@@ -106,11 +120,11 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
     <p className="text-center text-sm text-ink/75">
       Prefer to talk?{' '}
       <a href={`tel:${contact.phone}`} className="font-bold text-forest-800 underline underline-offset-4">{contact.callLabel}</a>
-      <span className="mt-1 block text-xs text-ink/65 lg:[@media(max-height:759px)]:hidden">2 days of free demo classes.</span>
+      {!requestOnly && <span className="mt-1 block text-xs text-ink/65 lg:[@media(max-height:759px)]:hidden">2 days of free demo classes.</span>}
     </p>
   )
 
-  if (downloads.fallback && !downloads.syllabusPdf && !downloads.interviewQuestionsPdf) {
+  if (downloads.fallback && !downloads.syllabusPdf && !downloads.interviewQuestionsPdf && !requestOnly) {
     return (
       <div className={cn('rounded-3xl border border-forest-800/10 bg-white p-6 text-ink shadow-card', className)}>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-700">Course resource</p>
@@ -130,7 +144,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
             <motion.path d="M15 27l8 8 15-17" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.1 }} />
           </svg>
           <p className="font-display text-xl font-bold text-forest-800">
-            {done.file ? "Your download has started. We'll also call you shortly." : "We'll send it on WhatsApp or call you shortly."}
+            {requestOnly ? 'Thanks. Your programme enquiry was submitted.' : done.file ? "Your download has started. We'll also call you shortly." : "We'll send it on WhatsApp or call you shortly."}
           </p>
           {otherFile && <button
             type="button"
@@ -147,9 +161,9 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
       ) : (
         <form noValidate onSubmit={submit(preferred)} className="flex flex-col gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-700">✦ Free resources</p>
-            <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-forest-800">Get the syllabus &amp; interview questions.</h2>
-            <p className="mt-1.5 text-sm leading-snug text-ink/70 lg:[@media(max-height:759px)]:hidden">Enter your details and your download starts instantly. No spam.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-700">{requestOnly ? "Programme enquiry" : "✦ Free resources"}</p>
+            <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-forest-800">{requestOnly ? 'Request programme details' : 'Get the syllabus & interview questions.'}</h2>
+            <p className="mt-1.5 text-sm leading-snug text-ink/70 lg:[@media(max-height:759px)]:hidden">{requestOnly ? 'Share your name and phone number to ask about the duration and technology path you selected.' : 'Enter your details and your download starts instantly. No spam.'}</p>
           </div>
           <div>
             <div className="relative">
@@ -179,17 +193,18 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
             {errors.phone && <p id={`${id}phone-err`} role="alert" className="mt-1 text-sm text-red-700">{errors.phone.message}</p>}
           </div>
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" {...register('company')} />
+          {requestOnly && <input type="hidden" value={selection} {...register('programmeSelection')} />}
           {/* The preferred download is the primary button and the one Enter submits. */}
           <RollingButton
             type={preferred === 'syllabus' ? 'submit' : 'button'}
             variant={preferred === 'syllabus' ? 'primary' : 'secondary-light'}
-            icon="download"
+            icon={requestOnly ? undefined : 'download'}
             disabled={!!pending}
             onClick={preferred === 'syllabus' ? undefined : submit('syllabus')}
             wrapperClassName="w-full"
             className="w-full px-4 py-3"
           >
-            {pending === 'syllabus' ? 'Sending…' : 'Download Syllabus'}
+            {pending === 'syllabus' ? 'Sending…' : requestOnly ? requestLabel : 'Download Syllabus'}
           </RollingButton>
           {downloads.interviewQuestionsPdf && <RollingButton
             type={preferred === 'interview-questions' ? 'submit' : 'button'}
