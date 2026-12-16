@@ -61,7 +61,7 @@ export const dataScienceMl = {
     { icon: 'graduation', value: 'Level to confirm', label: 'Source says Advance Level; Python fundamentals are listed' },
     { icon: 'clock', value: 'Confirm with admissions', label: 'Source durations conflict across page sections' },
     { icon: 'calendar', value: 'Flexible schedule', label: 'Online and offline modes listed; batch availability to confirm' },
-    { icon: 'award', value: 'Course completion', label: 'Netmax institute-issued certificate' },
+    { icon: 'calendar', value: '1.5 hours/day (source)', label: 'Confirm classroom hours versus practical-assignment time' },\n    { icon: 'award', value: 'Course completion', label: 'Netmax institute-issued certificate' },
   ],
   overview: {
     heading: 'Master Data Science and AI in Chandigarh at Netmax Technologies',
