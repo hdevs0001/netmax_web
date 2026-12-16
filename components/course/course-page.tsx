@@ -1,4 +1,5 @@
-import { EnrollModal } from '@/components/course/enroll-modal'\nimport { DataScienceDetailsSections } from '@/components/course/data-science-details'
+import { EnrollModal } from '@/components/course/enroll-modal'
+import { DataScienceDetailsSections } from '@/components/course/data-science-details'
 import { CourseHero } from '@/components/course/hero'
 import { Lab } from '@/components/course/lab'
 import * as Below from '@/components/course/lazy'
