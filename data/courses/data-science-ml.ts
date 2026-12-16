@@ -5,8 +5,18 @@ const module = (title: string, topics: string[]) => ({ title, topics })
 
 /**
  * Source: https://netmaxtech.com/data-science-training-in-chandigarh/
- * Content is source-referenced and reorganised for clarity. Items that require confirmation
- * (duration, tracks, tool coverage, level, module count and delivery depth) are called out below.
+ * Content is source-referenced and reorganised for clarity.
+ * TODO confirm duration (5.5 months / 6 weeks / 6 months / 45 days / 3 months),
+ * class versus assignment hours, 25+ module count, and “Advance Level” versus beginner Python entry.
+ * TODO confirm availability and actual curriculum depth of both industrial-training tracks.
+ * TODO confirm current hands-on tool coverage/versions: NumPy, Pandas, Matplotlib, Keras,
+ * TensorFlow, Gemini, ChatGPT, SQL/MySQL, Scikit-learn, Seaborn, Plotly, OpenCV, YOLO,
+ * NLTK, Transformers and Gemini API. Keep ChatGPT version generic until verified.
+ * TODO confirm advanced coverage/track placement for Generative AI, Agentic AI, LLMOps,
+ * RAG, vector databases, cloud-native AI pipelines, real-time stream analytics and fine-tuning.
+ * TODO confirm dataset selection/licences for housing, used-car, Cats vs Dogs and IMDb exercises.
+ * TODO verify ISO facility certification, company-history years, live expert sessions and AI-learning features.
+ * TODO confirm current admissions, payment, discounts, placement support and employer network.
  */
 export const dataScienceMl = {
   slug,
@@ -40,7 +50,7 @@ export const dataScienceMl = {
     blurb: 'Build practical skills in Python, data analysis, statistics, machine learning and AI applications.',
     image: 'https://netmaxtech.com/wp-content/uploads/2025/10/Data-Science-Training-in-Chandigarh.jpeg',
     imageAlt: 'Instructor teaching data science concepts to students in a classroom',
-    rating: 4.8,
+    rating: 0,
   },
   hero: {
     eyebrow: 'Data Science · Machine Learning · AI · Chandigarh',
@@ -61,7 +71,8 @@ export const dataScienceMl = {
     { icon: 'graduation', value: 'Level to confirm', label: 'Source says Advance Level; Python fundamentals are listed' },
     { icon: 'clock', value: 'Confirm with admissions', label: 'Source durations conflict across page sections' },
     { icon: 'calendar', value: 'Flexible schedule', label: 'Online and offline modes listed; batch availability to confirm' },
-    { icon: 'calendar', value: '1.5 hours/day (source)', label: 'Confirm classroom hours versus practical-assignment time' },\n    { icon: 'award', value: 'Course completion', label: 'Netmax institute-issued certificate' },
+    { icon: 'calendar', value: '1.5 hours/day (source)', label: 'Confirm classroom hours versus practical-assignment time' },
+    { icon: 'award', value: 'Course completion', label: 'Netmax institute-issued certificate' },
   ],
   overview: {
     heading: 'Master Data Science and AI in Chandigarh at Netmax Technologies',
