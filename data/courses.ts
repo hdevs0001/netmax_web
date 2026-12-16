@@ -1,5 +1,5 @@
 /** Course registry. Add a course: create data/courses/<name>.ts and list it here. */
-import { cyberSecurityCcna } from '@/data/courses/cyber-security-ccna'
+import { cyberSecurity } from '@/data/courses/cyber-security'
 import { ccna } from '@/data/courses/ccna'
 import { cloudComputing } from '@/data/courses/cloud-computing'
 import { dataAnalytics } from '@/data/courses/data-analytics'
@@ -16,7 +16,7 @@ import { awsCloud6Weeks } from '@/data/courses/aws-cloud-6-weeks'
 import type { Course, CourseSummary } from '@/types/course'
 
 /** Order here is the order of the homepage cards. */
-export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurityCcna]
+export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurity]
 
 export const getCourseBySlug = (slug: string) => courses.find((c) => c.slug === slug)
 
