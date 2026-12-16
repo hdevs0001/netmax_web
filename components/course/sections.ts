@@ -8,7 +8,7 @@ export function getSections(c: Course) {
     ['stacks', 'Stacks', c.stackBreakdown?.stacks.length],
     ['syllabus', 'Syllabus', c.syllabus.groups.length],
     ['tools', 'Tools', c.tools?.groups.length],
-    ['lab', 'Networking lab', c.lab],
+    ['lab', 'Lab', c.lab],\n    ['domain-context', 'Data science approach', c.dataScienceDetails?.domainSteps.length],\n    ['tracks', 'Training tracks', c.dataScienceDetails?.tracks.length],\n    ['skills', 'Skills', c.dataScienceDetails?.skillGroups.length],\n    ['applications', 'Applications', c.dataScienceDetails?.applications.length],\n    ['enrollment', 'Enrollment', c.dataScienceDetails?.enrollmentSteps.length],
     ['features', 'Features', c.features.length],
     ['why', 'Why Netmax', c.whyChoose.items.length],
     ['audience', "Who it's for", c.whoIsFor.items.length],
