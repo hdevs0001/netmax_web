@@ -95,7 +95,11 @@ export const megaColumns: MegaColumn[] = [
         desc: "Ethical hacking and defence.",
         href: "/courses/cyber-security-training-course-in-chandigarh",
       },
-      { title: "Linux", desc: "Administration and shell scripting." },
+      {
+        title: "Linux",
+        desc: "Administration and shell scripting.",
+        href: "/courses/linux-training-in-chandigarh",
+      },
     ],
   },
 ];
