@@ -25,6 +25,19 @@ export function DataScienceDetailsSections({ data }: { data: DataScienceDetails 
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink/65">Examples of domain context include finance, healthcare, logistics and manufacturing. LLM-powered pipelines and advanced AI integrations are exploratory topics; production deployment is not promised.</p>
       </Section>
 
+      <Section id="learn-categories" theme="mist">
+        <Heading id="learn-categories" eyebrow="Learning outcomes" title="What Will You Learn in Our Data Science Course?" accent="Data Science" />
+        <Batch className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {data.learningGroups.map((group) => <article key={group.title} data-batch="" className={lightCard + ' p-6'}>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-bold text-forest-800">{group.title}</h3>
+              <span className="shrink-0 rounded-full bg-mist-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-forest-700">{group.level}</span>
+            </div>
+            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-ink/75">{group.items.map((item) => <li key={item}>• {item}</li>)}</ul>
+          </article>)}
+        </Batch>
+      </Section>
+
       <Section id="tracks" theme="light">
         <Heading id="tracks" eyebrow="Industrial training options" title="Choose Your Data Science Training Track" accent="Training Track" />
         <p className="-mt-5 mb-10 max-w-3xl leading-relaxed text-ink/75">The source page describes two separate industrial-training formats. Current availability, eligibility, curriculum depth and their relationship to the main course duration must be confirmed with admissions before enrolment.</p>
