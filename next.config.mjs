@@ -14,7 +14,8 @@ const publishedCourseSlugs = [
   'ccna-training-chandigarh',
   'cyber-security-training-course-in-chandigarh',
   'linux-training-in-chandigarh',
-  'machine-learning-artificial-intelligence-course-in-chandigarh',\n  'data-science-training-in-chandigarh',
+  'machine-learning-artificial-intelligence-course-in-chandigarh',
+  'data-science-training-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
