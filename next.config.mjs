@@ -12,6 +12,7 @@ const publishedCourseSlugs = [
   'cloud-computing-training-in-chandigarh',
   'devops-certification-training-course-in-chandigarh',
   'ccna-training-chandigarh',
+  'cyber-security-training-course-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
