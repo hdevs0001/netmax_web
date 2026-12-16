@@ -94,7 +94,7 @@ export function CourseHero({ title, hero, facts }: { title: string; hero: Course
         {hero.rotatingRoles?.length ? <RotatingRoles roles={hero.rotatingRoles} /> : null}
         <div className="mt-8 flex flex-wrap gap-3">
           <RollingButton magnetic onClick={openEnroll}>Enroll Now</RollingButton>
-          <RollingButton variant="secondary-dark" icon="download" onClick={openLead}>{hero.syllabusRequest ? 'Request Syllabus' : 'Download Syllabus'}</RollingButton>
+          <RollingButton variant="secondary-dark" icon="download" onClick={hero.syllabusRequest ? openEnroll : openLead}>{hero.syllabusRequest ? 'Request Syllabus' : 'Download Syllabus'}</RollingButton>
           {hero.demoCta && <RollingButton variant="secondary-dark" onClick={openEnroll}>Book a Free Demo</RollingButton>}
         </div>
         {facts.length > 0 && (
