@@ -14,6 +14,7 @@ export interface Course {
   meta: {
     title: string;
     description: string;
+    keywords?: string[];
     ogImage?: string;
     /** ISO 8601 duration for JSON-LD, e.g. "P6M". */
     timeRequired?: string;
@@ -127,6 +128,8 @@ export interface Course {
   galleryHeading?: string;
   gallery?: { src: string; alt: string }[];
   showReviews?: boolean;
+  /** Hide the global employer strip when its attribution is not course-specific. */
+  showPlacementLogos?: boolean;
   projects?: { title: string; text?: string; stack?: string[] }[];
   projectsHeading?: {
     heading: string;

@@ -31,9 +31,10 @@ type EnquiryFormProps = {
   defaultCourse?: string
   /** Keeps field ids unique when the form is on a page twice. */
   idPrefix?: string
+  submitLabel?: string
 }
 
-export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '' }: EnquiryFormProps) {
+export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '', submitLabel }: EnquiryFormProps) {
   const fieldId = (name: string) => `${idPrefix}${name}`
   const options: readonly string[] = variant === 'contact' ? contactPage.interests : enquiryCourses
   const [done, setDone] = useState(false)
@@ -133,7 +134,7 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember-500 px-8 py-4 font-bold text-forest-900 transition-colors hover:bg-ember-400 disabled:opacity-70"
       >
         {isSubmitting && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
-        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : 'Book my free demo class'}
+        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : submitLabel ?? 'Book my free demo class'}
       </button>
     </form>
   )
