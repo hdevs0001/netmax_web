@@ -10,6 +10,7 @@ export function getSections(c: Course) {
     ['tools', 'Tools', c.tools?.groups.length],
     ['lab', 'Lab', c.lab],
     ['domain-context', 'Data science approach', c.dataScienceDetails?.domainSteps.length],
+    ['learn-categories', 'Learning outcomes', c.dataScienceDetails?.learningGroups.length],
     ['tracks', 'Training tracks', c.dataScienceDetails?.tracks.length],
     ['skills', 'Skills', c.dataScienceDetails?.skillGroups.length],
     ['applications', 'Applications', c.dataScienceDetails?.applications.length],
