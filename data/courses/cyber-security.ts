@@ -608,7 +608,6 @@ export const cyberSecurity = {
   galleryHeading: 'Life at Netmax Technologies',
   gallery: [
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/seminar-workspace-with-students.jpeg', alt: 'Students attending a seminar at Netmax Technologies' },
-    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/Ticon-corporate-event-training-session.jpeg', alt: 'Corporate training session at Netmax Technologies' },
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/ccna-training-lab.jpeg', alt: 'CCNA networking training laboratory at Netmax Technologies; not represented as a Cyber Security lab' },
     { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/tech-seminar-event.jpeg', alt: 'Technology seminar at Netmax Technologies' },
   ],
@@ -620,11 +619,6 @@ export const cyberSecurity = {
     'devops-certification-training-course-in-chandigarh',
     'cloud-computing-training-in-chandigarh',
   ],
-  downloads: {
-    fallback: {
-      heading: 'Request the Cyber Security syllabus',
-      description: 'The course team can share the current syllabus and confirm duration, modules, batch availability and learning format. Submit your details or call Netmax for assistance.',
-    },
-  },
+  downloads: {},
   contact: { phone: '+918699644644', callLabel: 'Call 8699644644' },
 } satisfies Course
