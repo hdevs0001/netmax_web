@@ -1,5 +1,3 @@
-'use client'
-
 import { ArrowRight, BarChart3, BrainCircuit, BriefcaseBusiness, Database, ShieldCheck } from 'lucide-react'
 import { Batch, Heading, lightCard, Section } from '@/components/course/shared'
 import type { DataScienceDetails } from '@/types/course'
