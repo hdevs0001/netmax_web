@@ -51,6 +51,7 @@ export function CoursePage({ course }: { course: Course }) {
             </div>
           </div>
         </div>
+        {course.dataScienceDetails && <DataScienceDetailsSections data={course.dataScienceDetails} />}
         <div data-theme="dark" className="bg-forest-800 px-5 py-16 md:px-8 lg:hidden">
           <LeadCard {...lead} className="mx-auto max-w-lg" />
         </div>
