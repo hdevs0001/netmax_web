@@ -8,13 +8,13 @@ import { cn } from '@/lib/utils'
 
 const icons = [Award, FileText, Video, Code2]
 
-export function Learn({ items, includes }: { items: string[]; includes?: string[] }) {
+export function Learn({ items, includes, heading = "What you'll learn" }: { items: string[]; includes?: string[]; heading?: string }) {
   const reduced = useReducedMotion()
   if (!items.length && !includes?.length) return null
 
   return (
     <Section id="learn" theme="dark">
-      <Heading id="learn" dark eyebrow="Outcomes" title="What you'll learn" accent="learn" />
+      <Heading id="learn" dark eyebrow="Outcomes" title={heading} accent="learn" />
       <Batch className="grid gap-10 xl:grid-cols-[1.4fr_1fr]">
         <ul className="flex flex-col gap-4">
           {items.map((item, i) => (

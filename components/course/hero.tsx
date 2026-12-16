@@ -85,7 +85,7 @@ export function CourseHero({ title, hero, facts }: { title: string; hero: Course
           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm font-semibold">
             <span aria-hidden="true" className="flex gap-0.5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-ember-500 text-ember-500" />)}</span>
             {hero.rating.score}
-            {hero.rating.count > 0 && <span className="font-normal text-white/65">({hero.rating.count} ratings)</span>}
+            {hero.rating.count > 0 && <span className="font-normal text-white/65">({hero.rating.count} {hero.rating.courseSpecific === false ? 'ratings shown on source; not verified as Linux-specific' : 'ratings'})</span>}
           </p>
         )}
         {(Array.isArray(hero.intro) ? hero.intro : [hero.intro]).map((paragraph, i) => (

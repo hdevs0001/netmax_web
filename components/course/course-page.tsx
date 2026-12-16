@@ -38,9 +38,9 @@ export function CoursePage({ course }: { course: Course }) {
         <div className="relative lg:[&_[data-shell]]:pr-[440px]">
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
-          <Learn items={course.whatYouLearn} includes={course.includes} />
+          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />
           <StackBreakdown data={course.stackBreakdown} />
-          <Syllabus groups={groups} />
+          <Syllabus groups={groups} heading={course.syllabusHeading} />
           <Tools tools={course.tools} />
           <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
             <div className="container-x flex h-full justify-end pt-40">
@@ -54,7 +54,7 @@ export function CoursePage({ course }: { course: Course }) {
           <LeadCard {...lead} className="mx-auto max-w-lg" />
         </div>
         <Lab lab={course.lab} />
-        <Below.Features items={course.features} />
+        <Below.Features items={course.features} heading={course.featuresHeading} />
         <Below.Why why={course.whyChoose} />
         <Below.Audience who={course.whoIsFor} phone={phone} />
         <Below.Outcomes outcomes={course.outcomes} career={course.careerAssistance} />
@@ -68,7 +68,7 @@ export function CoursePage({ course }: { course: Course }) {
         <Below.Gallery gallery={course.gallery} heading={course.galleryHeading} />
         <Below.Description description={course.description} />
         <Below.Interview questions={course.interviewQuestions} />
-        <Below.Faq faqs={course.faqs} intro={course.faqIntro} />
+        <Below.Faq faqs={course.faqs} intro={course.faqIntro} heading={course.faqHeading} />
         <Below.Related items={getRelated(course.slug).map(toSummary)} />
         <Below.CourseEnquiry courseSlug={course.slug} courseTitle={title} phone={phone} />
       </main>

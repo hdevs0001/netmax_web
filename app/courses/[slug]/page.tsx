@@ -47,7 +47,7 @@ function jsonLd(course: Course) {
         url,
         provider,
         ...(course.meta.timeRequired && { timeRequired: course.meta.timeRequired }),
-        ...(score > 0 && count > 0 && { aggregateRating: { "@type": "AggregateRating", ratingValue: score, ratingCount: count } }),
+        ...(course.hero.rating.courseSpecific !== false && score > 0 && count > 0 && { aggregateRating: { "@type": "AggregateRating", ratingValue: score, ratingCount: count } }),
         hasCourseInstance: ["Online", "Onsite"].map((courseMode) => ({ "@type": "CourseInstance", courseMode })),
       },
       ...(course.faqs.length ? [{

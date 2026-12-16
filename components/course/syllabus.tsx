@@ -14,7 +14,7 @@ import type { Course } from '@/types/course'
 
 type Groups = Course['syllabus']['groups']
 
-export function Syllabus({ groups }: { groups: Groups }) {
+export function Syllabus({ groups, heading = 'Course syllabus' }: { groups: Groups; heading?: string }) {
   const reduced = useReducedMotion()
   const [group, setGroup] = useState(0)
   const [open, setOpen] = useState<Set<string>>(() => new Set([`0-0`]))
@@ -70,7 +70,7 @@ export function Syllabus({ groups }: { groups: Groups }) {
 
   return (
     <Section id="syllabus" theme="mist">
-      <Heading id="syllabus" eyebrow="Curriculum" title="Course syllabus" accent="syllabus" />
+      <Heading id="syllabus" eyebrow="Curriculum" title={heading} accent="syllabus" />
 
       {groups.length > 1 && (
         <div role="group" aria-label="Syllabus sections" className="mb-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
