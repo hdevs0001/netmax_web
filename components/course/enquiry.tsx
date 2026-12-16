@@ -10,11 +10,11 @@ export function CourseEnquiry({ courseSlug, courseTitle, phone }: { courseSlug: 
         <div>
           <Heading id="enquiry" eyebrow="Want to know more?" title="Request a free demo." accent="free demo" />
           <p className="max-w-md text-lg leading-relaxed text-ink/75">
-            Tell us what you’re looking for and let’s take the next step together. Or call{' '}
+            Netmax Technologies has been providing IT training since 2001. Contact our team to learn more about this course, curriculum details, available batches, learning formats and admissions. Or call{' '}
             <a href={`tel:${phone}`} className="font-bold text-forest-800 underline underline-offset-4">{phone.replace('+91', '+91 ')}</a>.
           </p>
         </div>
-        <EnquiryForm courseSlug={courseSlug} defaultCourse={courseTitle} idPrefix="page-" />
+        <EnquiryForm courseSlug={courseSlug} defaultCourse={courseTitle} idPrefix="page-" submitLabel="Submit Enquiry" />
       </div>
     </Section>
   )

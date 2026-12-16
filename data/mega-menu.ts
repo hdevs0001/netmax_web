@@ -8,6 +8,7 @@ export const megaColumns: MegaColumn[] = [
       {
         title: "Machine Learning",
         desc: "Build predictive models end to end.",
+        href: "/courses/machine-learning-artificial-intelligence-course-in-chandigarh",
       },
       { title: "Data Science", desc: "20 projects across 120 days." },
       { title: "Generative AI", desc: "LLM apps, RAG and fine-tuning." },

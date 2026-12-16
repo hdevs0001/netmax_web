@@ -1,0 +1,723 @@
+diff --git a/app/courses/[slug]/page.tsx b/app/courses/[slug]/page.tsx
+--- a/app/courses/[slug]/page.tsx
++++ b/app/courses/[slug]/page.tsx
+@@ -26,6 +26,7 @@
+   return {
+     title,
+     description,
++    keywords: course.meta.keywords,
+     alternates: { canonical: url },
+     openGraph: { title, description, url, type: "website", siteName: site.name, locale: "en_IN", images: [image] },
+     twitter: { card: "summary_large_image", title, description, images: [image] },
+diff --git a/components/course/course-page.tsx b/components/course/course-page.tsx
+--- a/components/course/course-page.tsx
++++ b/components/course/course-page.tsx
+@@ -64,7 +64,7 @@
+         <Below.Fees fees={course.fees} />
+         <Below.Certification certification={course.certification} />
+         {course.showReviews !== false && <Reviews />}
+-        <LogoStrip />
++        {course.showPlacementLogos !== false && <LogoStrip />}
+         <Below.Gallery gallery={course.gallery} heading={course.galleryHeading} />
+         <Below.Description description={course.description} />
+         <Below.Interview questions={course.interviewQuestions} />
+diff --git a/components/course/enquiry.tsx b/components/course/enquiry.tsx
+--- a/components/course/enquiry.tsx
++++ b/components/course/enquiry.tsx
+@@ -10,11 +10,11 @@
+         <div>
+           <Heading id="enquiry" eyebrow="Want to know more?" title="Request a free demo." accent="free demo" />
+           <p className="max-w-md text-lg leading-relaxed text-ink/75">
+-            Tell us what you’re looking for and let’s take the next step together. Or call{' '}
++            Netmax Technologies has been providing IT training since 2001. Contact our team to learn more about this course, curriculum details, available batches, learning formats and admissions. Or call{' '}
+             <a href={`tel:${phone}`} className="font-bold text-forest-800 underline underline-offset-4">{phone.replace('+91', '+91 ')}</a>.
+           </p>
+         </div>
+-        <EnquiryForm courseSlug={courseSlug} defaultCourse={courseTitle} idPrefix="page-" />
++        <EnquiryForm courseSlug={courseSlug} defaultCourse={courseTitle} idPrefix="page-" submitLabel="Submit Enquiry" />
+       </div>
+     </Section>
+   )
+diff --git a/components/course/hero.tsx b/components/course/hero.tsx
+--- a/components/course/hero.tsx
++++ b/components/course/hero.tsx
+@@ -85,7 +85,7 @@
+           <p className="mt-6 flex flex-wrap items-center gap-2 text-sm font-semibold">
+             <span aria-hidden="true" className="flex gap-0.5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-ember-500 text-ember-500" />)}</span>
+             {hero.rating.score}
+-            {hero.rating.count > 0 && <span className="font-normal text-white/65">({hero.rating.count} {hero.rating.courseSpecific === false ? 'ratings shown on source; not verified as Linux-specific' : 'ratings'})</span>}
++            {hero.rating.count > 0 && <span className="font-normal text-white/65">({hero.rating.count} {hero.rating.courseSpecific === false ? 'ratings shown on source; not verified as course-specific' : 'ratings'})</span>}
+           </p>
+         )}
+         {(Array.isArray(hero.intro) ? hero.intro : [hero.intro]).map((paragraph, i) => (
+diff --git a/components/sections/enquiry-form.tsx b/components/sections/enquiry-form.tsx
+--- a/components/sections/enquiry-form.tsx
++++ b/components/sections/enquiry-form.tsx
+@@ -31,9 +31,10 @@
+   defaultCourse?: string
+   /** Keeps field ids unique when the form is on a page twice. */
+   idPrefix?: string
++  submitLabel?: string
+ }
+ 
+-export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '' }: EnquiryFormProps) {
++export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '', submitLabel }: EnquiryFormProps) {
+   const fieldId = (name: string) => `${idPrefix}${name}`
+   const options: readonly string[] = variant === 'contact' ? contactPage.interests : enquiryCourses
+   const [done, setDone] = useState(false)
+@@ -133,7 +134,7 @@
+         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember-500 px-8 py-4 font-bold text-forest-900 transition-colors hover:bg-ember-400 disabled:opacity-70"
+       >
+         {isSubmitting && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
+-        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : 'Book my free demo class'}
++        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : submitLabel ?? 'Book my free demo class'}
+       </button>
+     </form>
+   )
+diff --git a/data/courses.ts b/data/courses.ts
+--- a/data/courses.ts
++++ b/data/courses.ts
+@@ -11,13 +11,14 @@
+ import { mernMean } from '@/data/courses/mern-mean'
+ import { python } from '@/data/courses/python'
+ import { linux } from '@/data/courses/linux'
++import { machineLearningAI } from '@/data/courses/machine-learning-ai'
+ import { webDesigning } from '@/data/courses/web-designing'
+ import { php } from '@/data/courses/php'
+ import { awsCloud6Weeks } from '@/data/courses/aws-cloud-6-weeks'
+ import type { Course, CourseSummary } from '@/types/course'
+ 
+ /** Order here is the order of the homepage cards. */
+-export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurity, linux]
++export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurity, linux, machineLearningAI]
+ 
+ export const getCourseBySlug = (slug: string) => courses.find((c) => c.slug === slug)
+ 
+diff --git a/data/courses/machine-learning-ai.ts b/data/courses/machine-learning-ai.ts
+new file mode 100644
+--- /dev/null
++++ b/data/courses/machine-learning-ai.ts
+@@ -0,0 +1,581 @@
++import type { Course } from '@/types/course'
++
++const slug = 'machine-learning-artificial-intelligence-course-in-chandigarh'
++const module = (title: string, topics: string[]) => ({ title, topics })
++
++/**
++ * Source: https://netmaxtech.com/machine-learning-artificial-intelligence-course-in-chandigarh/
++ * TODO: confirm whether the legacy 35+ module claim maps to this current three-phase syllabus.
++ * The structured outline below has 23 phase module groups (8/7/8), not a claimed total lesson count.
++ * Confirm the actual teaching depth for advanced algorithms, frameworks and named tools.
++ */
++export const machineLearningAI = {
++  slug,
++  status: 'published',
++  meta: {
++    title: 'Machine Learning & AI Course in Chandigarh | Practical ML Training – Netmax',
++    description: 'Join Machine Learning and Artificial Intelligence Training in Chandigarh at Netmax Technologies. Learn Python, ML algorithms, data analysis, deep learning, NLP, computer vision, and AI applications through practical training.',
++    keywords: ['Machine Learning and Artificial Intelligence Course in Chandigarh', 'Machine Learning Course in Chandigarh', 'Artificial Intelligence Course in Chandigarh', 'Machine Learning Training in Chandigarh', 'AI Training in Chandigarh', 'ML and AI Certification Course', 'Python for Machine Learning', 'Deep Learning Course', 'NLP Training', 'Computer Vision Training', 'Machine Learning Institute in Chandigarh'],
++    ogImage: 'https://netmaxtech.com/wp-content/uploads/2026/05/ai-ml-course.webp',
++    // TODO confirm the current batch duration before adding schema timeRequired.
++  },
++  card: {
++    category: 'AI & Data',
++    title: 'Machine Learning & Artificial Intelligence',
++    durationLabel: 'Confirm with admissions',
++    modulesLabel: '3 learning phases',
++    modeLabel: 'Online / Offline',
++    blurb: 'Build a foundation in Python, machine learning, data analysis and AI applications.',
++    image: 'https://netmaxtech.com/wp-content/uploads/2026/05/ai-ml-course.webp',
++    imageAlt: 'Artificial intelligence and machine-learning themed illustration from Netmax Technologies',
++    rating: 0,
++  },
++  hero: {
++    eyebrow: 'Machine Learning · Artificial Intelligence · Chandigarh',
++    h1: 'Machine Learning & AI Course in Chandigarh',
++    accent: 'Machine Learning & AI',
++    tagline: 'Learn Python, Machine Learning, Deep Learning and Artificial Intelligence Through Practical Training.',
++    intro: [
++      'Build a strong foundation in Artificial Intelligence and Machine Learning with practical, industry-focused training at Netmax Technologies.',
++      'Learn Python programming, data analysis, machine learning algorithms, deep learning, and AI applications through structured lessons and hands-on exercises. The programme introduces learners to data preparation, model development, evaluation, and practical AI applications.',
++    ],
++    rating: { score: 4.8, count: 868, courseSpecific: false },
++    demoCta: true,
++    floatingChips: ['Python', 'NumPy', 'Pandas', 'Scikit-learn', 'Deep Learning', 'NLP'],
++  },
++  facts: [
++    { icon: 'graduation', value: 'Beginner level', label: 'Starts with Python fundamentals' },
++    { icon: 'code', value: 'No prior coding', label: 'Previous programming experience not required' },
++    { icon: 'clock', value: 'Confirm with admissions', label: 'Duration varies by batch and schedule' },
++    { icon: 'calendar', value: 'Flexible schedule', label: 'Online and classroom modes, subject to availability' },
++    { icon: 'award', value: 'Netmax certificate', label: 'Institute-issued course completion certificate' },
++  ],
++  overview: {
++    heading: 'Machine Learning & AI Course Description',
++    paragraphs: [
++      'Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns from data and use those patterns to make predictions or decisions. Instead of manually programming every rule, developers train models using relevant data and evaluate how well those models perform on new information.',
++      'Machine Learning is used in applications such as spam detection, product recommendations, fraud detection, demand forecasting, image recognition and predictive analytics.',
++      'Artificial Intelligence is the broader field of creating systems that perform tasks associated with intelligent decision-making. Machine Learning is a field within AI in which algorithms learn patterns from data. Deep Learning is a branch of Machine Learning that uses multi-layer neural networks for tasks involving text, images, audio and other complex data.',
++    ],
++    demand: {
++      heading: 'Future Scope of Machine Learning & AI',
++      paragraphs: [
++        'Organizations use AI and ML across finance, healthcare, retail, manufacturing, education and digital services to analyse data, automate repetitive tasks, support decisions and develop intelligent applications.',
++        'These technologies support use cases such as predictive analytics, fraud detection, recommendation systems, image recognition, natural language processing and decision support. Learning the foundations can help you explore different technical pathways, but each role has its own requirements.',
++      ],
++    },
++  },
++  whatYouLearn: [
++    'Python programming and libraries used for data analysis and machine learning.',
++    'Data preprocessing, missing-value treatment, feature scaling and feature engineering.',
++    'Regression, classification, clustering and dimensionality-reduction techniques.',
++    'Model evaluation, optimisation, validation and deployment fundamentals.',
++    'Ensemble learning methods including bagging, random forests and boosting.',
++    'Neural networks, deep learning concepts and framework fundamentals.',
++    'Natural language processing, text classification, transformers and language models.',
++    'Computer-vision concepts including image processing and object detection.',
++    'Practical dataset analysis, case studies and end-to-end ML workflows.',
++    'Responsible AI principles including privacy, fairness, transparency and explainability.',
++  ],
++  learnHeading: 'What You Will Master',
++  featuresHeading: 'Machine Learning & AI Course Features',
++  syllabusHeading: 'Detailed Curriculum – From Python Basics to Advanced AI',
++  faqHeading: 'Frequently Asked Questions About Machine Learning and AI Training',
++  syllabus: {
++    groups: [
++      {
++        title: 'Phase 1 · Python Fundamentals',
++        modules: [
++          module('1. Introduction to Python', [
++            'What is Python?',
++            'Evolution and history of Python',
++            'IDE installation and development environment setup',
++            'Python features, advantages and limitations',
++            'Python execution process',
++            'Interactive shell and script mode',
++            'Applications of Python across AI, data, automation and software',
++            'Writing and running the first Python programme',
++          ]),
++          module('2. Variable Types', [
++            'Introduction to variables',
++            'Variable declaration, assignment and updating',
++            'Python data types: integer, float, complex, string and boolean',
++            'Numeric, boolean and string literals',
++            'Mapping and sequence data types',
++            'Dynamic typing',
++            'Type casting and conversion',
++            'Multiple assignment and variable swapping',
++            'Naming conventions and best practices',
++          ]),
++          module('3. Conditional Statements', [
++            'Introduction to conditional statements',
++            'Comparison and logical operators',
++            'Decision-control statements',
++            'if, if...else and elif',
++            'Nested if statements',
++            'Combining multiple conditions',
++            'and, or and not operators',
++            'Conditional expressions and practical decision-making programmes',
++            'Repetition-control concepts referenced in the source outline',
++          ]),
++          module('4. Arrays in Python', [
++            'Introduction to arrays and sequence access',
++            'Python lists versus arrays',
++            'Creating and initializing arrays',
++            'Indexing, string access and slicing',
++            'Basic array and string operations',
++            'Insertion, deletion, updating, searching and traversal',
++            'Built-in array functions and methods',
++            'Introduction to NumPy arrays',
++            'Practical array and data-processing programmes',
++          ]),
++          module('5. List and Tuple', [
++            'Introduction to lists and tuples',
++            'Creating lists and tuples, including range()',
++            'Mutable and immutable objects',
++            'List operations, concatenation and repetition',
++            'Built-in list and tuple methods',
++            'Searching, sorting and updating elements',
++            'Packing and unpacking tuples',
++            'Aliasing, cloning and copying',
++            'Shallow copy and deep copy concepts',
++            'Nested lists and practical applications',
++          ]),
++          module('6. Object-Oriented Programming', [
++            'Introduction to object-oriented programming',
++            'Procedural versus object-oriented programming',
++            'Classes and objects',
++            'Constructors, variables and instance methods',
++            'Class and static methods',
++            'Encapsulation and abstraction',
++            'Inheritance, including single and multiple inheritance',
++            'Polymorphism and method overriding',
++            'Practical OOP exercises and small projects',
++          ]),
++          module('7. Exception Handling', [
++            'Introduction to coding errors, Python grammar and exceptions',
++            'Types of Python exceptions',
++            'NameError, TypeError, ValueError, IndexError and KeyError',
++            'try, except, else and finally',
++            'Handling multiple exceptions',
++            'Raising exceptions and user-defined exceptions',
++            'Assertions and debugging',
++            'Exception-handling best practices',
++          ]),
++          module('8. Modules', [
++            'Introduction to modules and reusable code',
++            'Importing with import, from and as',
++            'Built-in modules: math, random, datetime and os',
++            'Creating user-defined modules',
++            'Packages and package structure',
++            'Module search path and namespaces',
++            'Aliasing and symbol-table fundamentals',
++            'Working with Python libraries',
++          ]),
++        ],
++      },
++      {
++        title: 'Phase 2 · ML & AI Core',
++        modules: [
++          module('1. Introduction to Machine Learning and AI', [
++            'Definitions, history and applications of AI and Machine Learning',
++            'What is Artificial Intelligence?',
++            'What is Machine Learning?',
++            'AI versus ML versus Deep Learning',
++            'Supervised, unsupervised and reinforcement learning',
++            'Machine-learning workflow from data to evaluation and deployment',
++            'Real-world AI and ML applications',
++            'Python libraries for ML: NumPy, Pandas and Scikit-learn',
++          ]),
++          module('2. Fundamental Machine Learning Algorithms', [
++            'Regression, classification, clustering and dimensionality reduction: problem types',
++            'Linear Regression: simple and multiple regression intuition',
++            'Linear Regression mathematics, assumptions and practical implementation',
++            'Regression evaluation: MAE, MSE and related regression metrics',
++            'Classification evaluation: precision, recall, ROC/AUC and confusion-matrix concepts',
++            'Batch and stochastic Gradient Descent: mathematics, implementation and code',
++            'Polynomial Regression and polynomial features',
++            'Bias–variance trade-off, overfitting and underfitting',
++            'Ridge Regression: geometric intuition, implementation and gradient-based optimisation',
++            'Lasso Regression: sparsity, intuition and implementation',
++            'Elastic Net regularisation and code examples',
++            'Logistic Regression for classification',
++            'Multinomial regression and Softmax',
++            'Hyperparameters and model selection',
++            'Decision-tree intuition, hyperparameters and overfitting',
++            'Regression trees and tree visualisation',
++            'Ensemble learning and voting for classification and regression',
++            'Bagging for classification and regression',
++            'Random Forest: intuition, mathematical foundations and why it works',
++            'Random Forest versus bagging; hyperparameters and tuning',
++            'Out-of-bag evaluation and feature importance',
++            'K-Nearest Neighbours (KNN): mathematical concepts and implementation',
++            'Support Vector Machines: geometry, assumptions and kernel trick',
++            'Kernel methods and mathematical foundations',
++            'Agglomerative clustering and K-means clustering',
++            'Naive Bayes fundamentals, mathematics and code',
++            'XGBoost introduction, classification, regression and mathematics',
++            'Association Rule Mining: Apriori and ECLAT',
++            'Reinforcement-learning foundations, Upper Confidence Bound (UCB) and Thompson Sampling',
++            'Principal Component Analysis (PCA) as a dimensionality-reduction method',
++          ]),
++          module('3. Neural Networks and Deep Learning', [
++            'Introduction to neural networks',
++            'Perceptrons and multi-layer perceptrons',
++            'Activation functions',
++            'Forward propagation',
++            'Backpropagation and gradient descent',
++            'Loss functions and optimizers',
++            'Tensor concepts and neural-network training workflow',
++            'Introduction to TensorFlow and PyTorch (coverage and versions to confirm)',
++            'Convolutional Neural Networks (CNN)',
++            'Recurrent Neural Networks (RNN)',
++            'Transfer learning and pre-trained models',
++            'Keras and TensorFlow 2.0 are source-referenced; confirm current framework coverage',
++          ]),
++          module('4. Natural Language Processing', [
++            'Introduction to Natural Language Processing',
++            'Text preprocessing and cleaning',
++            'Tokenization',
++            'Stemming and lemmatization',
++            'Bag of Words and TF-IDF',
++            'Sentiment analysis',
++            'Text classification',
++            'Language models and transformer architecture',
++            'Large Language Models (LLMs)',
++            'BERT and GPT as source-referenced model families',
++            'Machine translation',
++            'Chatbots and conversational AI',
++            'NLTK, spaCy and Hugging Face Transformers: practical coverage to confirm',
++            'OpenAI API and introductory Generative AI concepts: practical coverage to confirm',
++          ]),
++          module('5. Computer Vision', [
++            'Introduction to computer vision',
++            'Image-processing fundamentals',
++            'OpenCV: source-referenced tool; practical coverage to confirm',
++            'Convolutional Neural Networks for visual data',
++            'Image classification',
++            'Object detection',
++            'YOLO: source-referenced object-detection framework; coverage to confirm',
++            'Semantic segmentation and instance segmentation',
++            'Generative Adversarial Networks (GANs)',
++            'Reinforcement learning applications in computer vision',
++            'Real-world computer-vision use cases',
++          ]),
++          module('6. Applications of Machine Learning and AI', [
++            'AI in healthcare: disease prediction and drug discovery',
++            'AI in finance: fraud detection and stock-trading use cases',
++            'AI in retail and e-commerce',
++            'Recommendation systems',
++            'AI in marketing and customer segmentation',
++            'Demand forecasting',
++            'Autonomous vehicles',
++            'Robotics and control systems',
++            'Industry case studies across manufacturing, education and digital services',
++            'End-to-end AI project workflow and application selection',
++          ]),
++          module('7. Ethics and Responsible AI', [
++            'Introduction to AI ethics',
++            'Bias in AI and machine-learning datasets',
++            'Fairness and responsible model evaluation',
++            'Transparency and explainability',
++            'Data privacy and data protection',
++            'Explainable AI (XAI)',
++            'AI governance and regulatory frameworks',
++            'Responsible AI practices in development and deployment',
++          ]),
++        ],
++      },
++      {
++        title: 'Phase 3 · Data & EDA',
++        modules: [
++          module('1. Database Connectivity', [
++            'Introduction to databases',
++            'Advantages of databases over files',
++            'Types of databases used with Python',
++            'MySQL installation and Python connectivity',
++            'SQLite fundamentals',
++            'CRUD operations',
++            'ORM fundamentals',
++            'SQLAlchemy: source-referenced ORM; coverage to confirm',
++            'Connecting Python applications to cloud databases',
++          ]),
++          module('2. Installation and Setup', [
++            'Anaconda installation and environment setup',
++            'Jupyter Notebook',
++            'VS Code for data science',
++            'Google Colab',
++            'Virtual environments',
++            'Managing Python packages',
++            'Installing packages with pip and conda',
++            'Tensor installation and setup concepts',
++            'Framing a machine-learning problem',
++          ]),
++          module('3. Types of Machine Learning', [
++            'Supervised learning',
++            'Unsupervised learning',
++            'Reinforcement learning',
++            'Semi-supervised learning',
++            'Choosing an appropriate ML approach',
++            'Batch learning',
++            'Online learning',
++            'Instance-based learning',
++          ]),
++          module('4. Machine Learning Development Lifecycle and Types of Data', [
++            'Machine Learning Development Life Cycle (MLDLC)',
++            'Structured and unstructured data',
++            'Data collection methods',
++            'Data cleaning fundamentals',
++            'Working with CSV, JSON and Excel files',
++            'Working with SQL databases and APIs',
++            'Web scraping from publicly accessible and authorised sources',
++          ]),
++          module('5. Exploratory Data Analysis and Profiling', [
++            'Introduction to Exploratory Data Analysis (EDA)',
++            'Understanding and profiling datasets',
++            'Univariate analysis',
++            'Bivariate analysis',
++            'Multivariate analysis',
++            'Pandas Profiling: source terminology; current package/tool to confirm',
++            'Handling missing values',
++            'Outlier detection',
++            'Data visualisation',
++            'Correlation analysis',
++          ]),
++          module('6. Feature Engineering – Part 1', [
++            'Introduction to feature engineering',
++            'Feature scaling',
++            'Standardisation and normalisation',
++            'Encoding categorical data',
++            'One-hot encoding',
++            'Label encoding and ordinal encoding',
++            'Handling imbalanced data',
++            'Feature selection',
++            'Column transformers',
++            'Machine-learning pipelines',
++          ]),
++          module('7. Feature Engineering – Part 2', [
++            'Function transformers',
++            'Log transformation and power transformation',
++            'Box-Cox transformation',
++            'Binning, binarisation and discretisation',
++            'Handling mixed variables',
++            'Handling date and time variables',
++            'Missing numerical data and Complete Case Analysis (CCA)',
++            'Mean, median and mode imputation',
++            'Missing categorical data and constant imputation',
++            'End-of-distribution and random-sample imputation',
++            'KNN imputation and MICE imputation',
++            'Outlier treatment: Z-score, IQR and percentile rules',
++            'Feature construction and feature splitting',
++          ]),
++          module('8. Dimensionality Reduction and Hands-On Projects', [
++            'Curse of dimensionality',
++            'Introduction to PCA and geometric intuition',
++            'PCA problem formulation and code examples',
++            'Feature extraction and feature importance',
++            'Handling multicollinearity',
++            'Implementing machine-learning algorithms from scratch',
++            'Working with Kaggle datasets',
++            'Real-world case studies and end-to-end ML pipelines',
++            'Model deployment fundamentals (not a promise of production deployment)',
++            'Developing and documenting a machine-learning project',
++            'Building a data-science portfolio from relevant project work',
++            'Exploring state-of-the-art AI techniques',
++          ]),
++        ],
++      },
++    ],
++  },
++  tools: {
++    heading: 'Mastering Machine Learning Tools',
++    intro: 'Python, NumPy, Pandas, Matplotlib, Scikit-learn, Jupyter Notebook and SQL are explicitly named in the source tools overview. Other tools below are mentioned elsewhere in the source curriculum; confirm their practical inclusion and versions before presenting them as guaranteed hands-on modules.',
++    groups: [
++      {
++        label: 'Programming and Development',
++        items: [
++          { name: 'Python', icon: 'python' },
++          { name: 'Jupyter Notebook', icon: 'jupyter' },
++          { name: 'VS Code', icon: 'api' },
++          { name: 'Anaconda', icon: 'python' },
++          { name: 'Google Colab', icon: 'jupyter' },
++        ],
++      },
++      {
++        label: 'Data Processing and Analysis',
++        items: [
++          { name: 'NumPy', icon: 'numpy' },
++          { name: 'Pandas', icon: 'pandas' },
++          { name: 'Matplotlib', icon: 'matplotlib' },
++          { name: 'SQL', icon: 'workbench' },
++          { name: 'MySQL', icon: 'mysql' },
++          { name: 'SQLite', icon: 'workbench' },
++        ],
++      },
++      {
++        label: 'Machine Learning',
++        items: [
++          { name: 'Scikit-learn', icon: 'api' },
++          { name: 'XGBoost', icon: 'matplotlib' },
++          { name: 'LightGBM', icon: 'matplotlib' },
++        ],
++      },
++      {
++        label: 'Deep Learning',
++        items: [
++          { name: 'TensorFlow', icon: 'api' },
++          { name: 'Keras', icon: 'api' },
++          { name: 'PyTorch', icon: 'api' },
++        ],
++      },
++      {
++        label: 'Natural Language Processing and LLMs',
++        items: [
++          { name: 'NLTK', icon: 'api' },
++          { name: 'spaCy', icon: 'api' },
++          { name: 'Hugging Face Transformers', icon: 'api' },
++          { name: 'OpenAI API', icon: 'api' },
++        ],
++      },
++      {
++        label: 'Computer Vision',
++        items: [
++          { name: 'OpenCV', icon: 'api' },
++          { name: 'YOLO', icon: 'api' },
++        ],
++      },
++    ],
++    highlights: [
++      { title: 'Data preparation', text: 'Prepare, clean, transform and explore datasets before training models.' },
++      { title: 'Model development', text: 'Understand algorithm selection, training, validation and evaluation.' },
++      { title: 'AI application areas', text: 'Explore introductory concepts across NLP, computer vision and deep learning.' },
++    ],
++  },
++  features: [
++    'Live practice sessions (confirm current batch delivery)',
++    'Practical assignments using datasets and programming exercises',
++    'Project-based learning around the machine-learning workflow',
++    'Interview preparation and technical concept review',
++    'Industry-oriented curriculum spanning Python, ML and AI applications',
++  ],
++  whyChoose: {
++    heading: 'Why Choose Netmax for Machine Learning Training in Chandigarh?',
++    subheading: 'A structured learning path from Python fundamentals to machine-learning and AI concepts.',
++    items: [
++      { icon: 'mentor', title: 'Professional mentors', text: 'The source describes trainer guidance and practical knowledge. Confirm current instructor allocation and batch support with admissions.' },
++      { icon: 'award', title: 'Course completion support', text: 'Prepare through practice and course guidance. External certification-provider credentials are not included by implication.' },
++      { icon: 'calendar', title: 'Flexible learning modes', text: 'Online and classroom formats are listed by the source, subject to current batch availability.' },
++      { icon: 'code', title: 'Practical learning', text: 'The programme describes coding exercises, datasets, assignments and demonstrations; confirm the current delivery plan.' },
++      { icon: 'refresh', title: 'Broad curriculum', text: 'Progress through Python, data preparation, algorithms, neural networks, NLP, computer vision and responsible AI.' },
++      { icon: 'live', title: 'Live sessions', text: 'The source advertises live expert sessions. Ask the team which sessions are included in the current batch.' },
++    ],
++  },
++  whoIsFor: {
++    heading: 'Who Should Join the Machine Learning and AI Course?',
++    subheading: 'The programme starts with Python fundamentals and is described as beginner-friendly.',
++    items: [
++      { icon: 'graduation', label: 'Beginners', text: 'Start with Python fundamentals and build a foundation in programming, data analysis and AI concepts.' },
++      { icon: 'graduation', label: 'Students and graduates', text: 'Develop a structured foundation in Python, data handling and machine-learning concepts alongside your studies.' },
++      { icon: 'briefcase', label: 'Learners from non-technical backgrounds', text: 'Commerce, Arts and other non-technical learners can consider the programme. Mathematics, statistics and regular practice become increasingly useful.' },
++      { icon: 'trending', label: 'Aspiring ML and AI professionals', text: 'Explore algorithms, predictive models and practical AI application areas. Specialised roles may require deeper study and experience.' },
++      { icon: 'target', label: 'Data and IT professionals', text: 'Strengthen Python, data handling, model evaluation and foundational AI knowledge.' },
++    ],
++    trial: { heading: 'Prerequisites', text: 'Previous coding experience is not required according to the source. Basic computer skills are helpful; mathematics, statistics and logical reasoning can make some topics easier.' },
++  },
++  outcomes: {
++    heading: 'Career Opportunities After Machine Learning and AI Training',
++    roles: [
++      { title: 'AI Engineer', text: 'Develop and apply intelligent systems and AI solutions. Roles can require advanced programming and model deployment experience.', icon: 'code' },
++      { title: 'Machine Learning Engineer', text: 'Build, train and evaluate machine-learning systems that learn patterns from data.', icon: 'trending' },
++      { title: 'Data Scientist', text: 'Combine programming, statistics, data analysis and machine-learning methods to generate insights.', icon: 'trending' },
++      { title: 'Data Analyst', text: 'Prepare, analyse and report on datasets to support business decisions.', icon: 'target' },
++      { title: 'Python Developer', text: 'Use Python to develop applications, automation scripts and data-oriented tools.', icon: 'code' },
++    ],
++    rolesNote: 'These are possible career directions, not guaranteed outcomes. Requirements differ by role and may include further education, stronger mathematics and statistics, advanced programming, additional projects and professional experience.',
++  },
++  careerAssistance: {
++    heading: 'Job Assistance Program',
++    items: [
++      'LinkedIn profile optimisation guidance',
++      'Resume-building support',
++      'Mock interview practice',
++      'Placement assistance and career preparation (services and availability to confirm by batch)',
++    ],
++    text: 'The source advertises a placement-support programme. This is assistance with career preparation, not a promise of a job, interview, employer referral or placement.',
++  },
++  projectsHeading: {
++    heading: 'Hands-On Machine Learning and AI Projects',
++    label: 'Practical learning areas',
++    intro: 'The source curriculum describes programming exercises, dataset analysis, algorithm implementation, case studies and end-to-end machine-learning workflows. The examples below describe learning areas, not a fixed list of named projects.',
++    closing: 'Project scope, frameworks and any deployment activities depend on the confirmed teaching plan. Learners should document the dataset, approach, evaluation results and limitations.',
++  },
++  projects: [
++    { title: 'Python programming exercises', text: 'Practise variables, control flow, arrays, data structures, OOP, exception handling and modules.', stack: ['Python'] },
++    { title: 'Data analysis exercises', text: 'Work with datasets, database connectivity, data cleaning, exploratory analysis and feature engineering.', stack: ['Python', 'Pandas', 'SQL'] },
++    { title: 'Machine-learning workflows', text: 'Implement algorithms, train models, evaluate results and understand performance trade-offs.', stack: ['Scikit-learn'] },
++    { title: 'Deep-learning exercises', text: 'Explore neural networks and the deep-learning concepts and frameworks confirmed for the course.', stack: ['Neural networks'] },
++    { title: 'NLP and computer-vision exercises', text: 'Practise text-processing and image-analysis concepts where included in the confirmed teaching plan.', stack: ['NLP', 'Computer vision'] },
++    { title: 'End-to-end ML case studies', text: 'Apply the machine-learning lifecycle to a dataset or practical problem and explain the workflow and results.', stack: ['EDA', 'Model evaluation'] },
++  ],
++  certification: {
++    heading: 'Machine Learning & AI Certification',
++    image: 'https://netmaxtech.com/wp-content/uploads/2024/07/netmax-completion-certificate-1024x773.webp',
++    benefits: [
++      { title: 'Certify your skills', text: 'The source describes a Netmax Technologies institute-issued certificate for successful completion of the training programme.' },
++      { title: 'Stand out from the competition', text: 'You can list the Netmax course completion certificate on your resume and LinkedIn profile as evidence of programme completion.' },
++      { title: 'Advance your career', text: 'The certificate documents completion of this training; it is not a Microsoft, Google, AWS, TensorFlow or other external certification.' },
++    ],
++  },
++  description: {
++    heading: 'Machine Learning in Industry: Applications and Career Direction',
++    paragraphs: [
++      'Machine-learning methods can support analysis and decision-making in healthcare, finance, retail, manufacturing, education and digital services. Example applications include predictive analytics, fraud detection, recommendation systems, image recognition and natural language processing.',
++      'A course foundation can help learners understand these application areas and plan further learning. It does not qualify every learner automatically for every specialist role, and it does not guarantee employment or a salary outcome.',
++    ],
++  },
++  showReviews: false,
++  showPlacementLogos: false,
++  galleryHeading: 'Life at Netmax Technologies',
++  gallery: [
++    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/TICON-Awards.jpeg', alt: 'Netmax team at a TICON awards event, general institute recognition' },
++    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/seminar-workspace-with-students.jpeg', alt: 'Students attending a technology seminar at Netmax' },
++    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/python-training-lab-group-images.jpeg', alt: 'Python training batch at Netmax, shown as general institute-life photography' },
++    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/Datascience-training-lab.jpeg', alt: 'Data Science training lab at Netmax, not represented as a dedicated Machine Learning class' },
++    { src: 'https://netmaxtech.com/wp-content/uploads/2025/09/Data-analytics-students-training.jpeg', alt: 'Students in a Data Analytics training session at Netmax' },
++  ], // Do not imply these global employer names are ML-course placements.
++  faqs: [
++    { category: 'General Information', question: 'What is the duration of the Machine Learning course?', answer: 'The source hero advertises four months, while its FAQ says duration depends on the selected batch and training schedule. Contact Netmax to confirm the current duration, class timings, practical sessions and available batch options.' },
++    { category: 'General Information', question: 'Is the course available online or do I need to attend in person?', answer: 'The source lists both online and offline learning options. Contact the admissions team to confirm the availability of each format and the current schedule.' },
++    { category: 'General Information', question: 'What are the prerequisites for enrolling in the Machine Learning course?', answer: 'The programme introduces Python fundamentals and is described as suitable for learners new to programming. Basic computer skills are helpful. Mathematics, statistics and logical reasoning can make some machine-learning concepts easier to learn.' },
++    { category: 'General Information', question: 'What is the difference between Data Science and Machine Learning?', answer: 'Data Science is a broad field involving the collection, cleaning, analysis and interpretation of data to generate insights. Machine Learning is a specialised area focused on developing models that learn patterns from data to make predictions or support decisions. The fields overlap, and ML is often used within a Data Science workflow.' },
++    { category: 'General Information', question: 'I am from a non-technical background. Can I join?', answer: 'Yes. The source says learners from non-technical backgrounds, including Commerce and Arts, can consider the course. The syllabus starts with Python fundamentals. Consistent practice with programming, mathematics and data analysis will be important as you progress.' },
++    { category: 'Curriculum and Learning Outcomes', question: 'Do you cover Generative AI and ChatGPT?', answer: 'The source says advanced modules introduce Generative AI, ChatGPT, Large Language Models and APIs such as the OpenAI API. Confirm the current depth of coverage and practical exercises with the course team; this course should not be mistaken for a separate full Generative AI or Agentic AI programme.' },
++    { category: 'Curriculum and Learning Outcomes', question: 'Will I receive a certification after completing the course?', answer: 'The source states that students receive a certificate from Netmax after successfully completing the programme. This is an institute-issued course completion certificate, not an automatic external certification.' },
++    { category: 'Curriculum and Learning Outcomes', question: 'What practical experience will I gain during the course?', answer: 'The curriculum describes programming exercises, dataset analysis, machine-learning algorithms, model evaluation, case studies, projects and assignments. Exact project scope and deployment activities depend on the current teaching plan.' },
++    { category: 'Instructors and Support', question: 'Who are the instructors?', answer: 'The source describes instructors as professionals who bring practical knowledge and real-world insights to the classroom. Contact Netmax for current trainer and batch details.' },
++    { category: 'Instructors and Support', question: 'What support will I receive during the course?', answer: 'The source says students can communicate with teachers and other students through one-to-one mentorship sessions. Confirm the current support arrangements for your batch.' },
++    { category: 'Enrollment and Admission', question: 'How do I enrol in the Machine Learning training course?', answer: 'You can complete the online registration form on the website or visit the institute to complete registration.' },
++    { category: 'Enrollment and Admission', question: 'What is the admission process?', answer: 'The source describes an application, a brief interview and course-fee payment. Confirm with admissions whether these steps apply to every current batch.' },
++    { category: 'Enrollment and Admission', question: 'Are there any scholarships or discounts available?', answer: 'The source says discounts may occasionally be available. Contact the admissions office for current information; no specific discount is promised here.' },
++    { category: 'Post-Course Opportunities', question: 'What job roles can I pursue after completing this course?', answer: 'Possible paths include AI Engineer, Machine Learning Engineer, Data Scientist, Data Analyst and Python Developer. Each role has different technical requirements, and course completion does not guarantee employment in a particular position.' },
++    { category: 'Post-Course Opportunities', question: 'Do you provide job placement assistance?', answer: 'The source advertises placement assistance through an industry network. Support may include resume building, LinkedIn profile optimisation and mock interviews. This is assistance, not guaranteed placement or employment.' },
++    { category: 'General Information', question: 'How much does a Machine Learning Engineer earn?', answer: 'Compensation varies with experience, location, skills, employer and role responsibilities. This page does not publish an unsupported salary estimate or suggest that course completion guarantees a particular salary.' },
++  ],
++  related: [
++    'python-training-in-chandigarh',
++    'data-science-training-in-chandigarh',
++    'data-analytics-course-in-chandigarh',
++    'full-stack-web-developer-training-in-chandigarh',
++    'cyber-security-training-course-in-chandigarh',
++    'devops-certification-training-course-in-chandigarh',
++    'digital-marketing-course-chandigarh',
++    'java-training-in-chandigarh',
++    'php-training-in-chandigarh',
++    'web-designing-course-chandigarh',
++    'cloud-computing-training-in-chandigarh',
++  ],
++  downloads: {
++    fallback: { heading: 'Request the Machine Learning & AI syllabus', description: 'Leave your details and the Netmax team can share the latest syllabus and batch information.' },
++  },
++  contact: { phone: '+918699644644', callLabel: 'Call 8699644644' },
++} satisfies Course
+diff --git a/data/mega-menu.ts b/data/mega-menu.ts
+--- a/data/mega-menu.ts
++++ b/data/mega-menu.ts
+@@ -8,6 +8,7 @@
+       {
+         title: "Machine Learning",
+         desc: "Build predictive models end to end.",
++        href: "/courses/machine-learning-artificial-intelligence-course-in-chandigarh",
+       },
+       { title: "Data Science", desc: "20 projects across 120 days." },
+       { title: "Generative AI", desc: "LLM apps, RAG and fine-tuning." },
+diff --git a/next.config.mjs b/next.config.mjs
+--- a/next.config.mjs
++++ b/next.config.mjs
+@@ -14,6 +14,7 @@
+   'ccna-training-chandigarh',
+   'cyber-security-training-course-in-chandigarh',
+   'linux-training-in-chandigarh',
++  'machine-learning-artificial-intelligence-course-in-chandigarh',
+ ]
+ 
+ /** @type {import('next').NextConfig} */
+diff --git a/types/course.ts b/types/course.ts
+--- a/types/course.ts
++++ b/types/course.ts
+@@ -14,6 +14,7 @@
+   meta: {
+     title: string;
+     description: string;
++    keywords?: string[];
+     ogImage?: string;
+     /** ISO 8601 duration for JSON-LD, e.g. "P6M". */
+     timeRequired?: string;
+@@ -127,6 +128,8 @@
+   galleryHeading?: string;
+   gallery?: { src: string; alt: string }[];
+   showReviews?: boolean;
++  /** Hide the global employer strip when its attribution is not course-specific. */
++  showPlacementLogos?: boolean;
+   projects?: { title: string; text?: string; stack?: string[] }[];
+   projectsHeading?: {
+     heading: string;
