@@ -16,7 +16,6 @@ export function LeadDock(props: LeadCardProps) {
   const [open, setOpen] = useState(false)
   const [typing, setTyping] = useState(false)
   const [intent, setIntent] = useState<LeadIntent>('syllabus')
-  const [selection, setSelection] = useState(props.initialSelection ?? '')
   const reduced = useReducedMotion()
   const desktop = useIsDesktop()
   const drag = useDragControls()
@@ -24,9 +23,7 @@ export function LeadDock(props: LeadCardProps) {
 
   useEffect(() => {
     const onLead = (e: Event) => {
-      const detail = (e as CustomEvent<{ intent?: LeadIntent; selection?: string }>).detail
-      setIntent(detail?.intent ?? 'syllabus')
-      setSelection(detail?.selection ?? '')
+      setIntent((e as CustomEvent<{ intent?: LeadIntent }>).detail?.intent ?? 'syllabus')
       if (!window.matchMedia('(min-width: 1024px)').matches) return setOpen(true)
       const card = document.querySelector<HTMLElement>('[data-lead-sidebar] > div')
       if (!card) return
@@ -90,8 +87,8 @@ export function LeadDock(props: LeadCardProps) {
       {!open && !typing && (
         <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-white/10 bg-forest-900 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <button type="button" onClick={() => { setIntent('syllabus'); setOpen(true) }} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ember-500 font-semibold text-forest-900">
-            {!props.requestOnly && <Download aria-hidden="true" className="size-4" />}
-            {props.requestOnly ? props.requestLabel ?? 'Request Programme Details' : props.downloads.fallback && !props.downloads.syllabusPdf ? 'Request Syllabus' : 'Download Syllabus'}
+            <Download aria-hidden="true" className="size-4" />
+            {props.downloads.fallback && !props.downloads.syllabusPdf ? 'Request Syllabus' : 'Download Syllabus'}
           </button>
           <a href={`tel:${props.contact.phone}`} aria-label={props.contact.callLabel} className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 text-white">
             <Phone aria-hidden="true" className="size-5" />
@@ -107,7 +104,7 @@ export function LeadDock(props: LeadCardProps) {
               tabIndex={-1}
               role="dialog"
               aria-modal="true"
-              aria-label={props.requestOnly ? "Request programme details" : "Download course resources"}
+              aria-label="Download course resources"
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
@@ -134,7 +131,7 @@ export function LeadDock(props: LeadCardProps) {
                 }}
                 className="min-h-0 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]"
               >
-                <LeadCard {...props} initialIntent={intent} initialSelection={selection} className="rounded-none border-0 pt-0 shadow-none" />
+                <LeadCard {...props} initialIntent={intent} className="rounded-none border-0 pt-0 shadow-none" />
               </div>
             </motion.div>
           </div>

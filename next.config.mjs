@@ -15,7 +15,6 @@ const publishedCourseSlugs = [
   'cyber-security-training-course-in-chandigarh',
   'linux-training-in-chandigarh',
   'machine-learning-artificial-intelligence-course-in-chandigarh',
-  '6-weeks-6-months-industrial-training-in-chandigarh',
   'data-science-training-in-chandigarh',
 ]
 
