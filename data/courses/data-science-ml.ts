@@ -433,6 +433,14 @@ export const dataScienceMl = {
     ],
   },
   dataScienceDetails: {
+    learningGroups: [
+      { title: 'Data Analysis and Visualization', level: 'foundation', items: ['Data visualization', 'Exploratory Data Analysis using Python', 'Data preparation and cleaning', 'Data manipulation using Python'] },
+      { title: 'Machine Learning', level: 'foundation', items: ['Implementing ML algorithms', 'Building predictive models', 'Model optimization', 'Working with structured datasets'] },
+      { title: 'Deep Learning and Computer Vision', level: 'advanced', items: ['Neural networks', 'Image processing', 'Deep learning', 'Transfer learning'] },
+      { title: 'NLP and Generative AI', level: 'advanced', items: ['Natural Language Processing', 'Generative AI', 'LLM-related workflows', 'Fine-tuning open models (subject to confirmation)'] },
+      { title: 'Modern AI Applications', level: 'advanced', items: ['Agentic AI workflows', 'RAG system architecture', 'Vector database integration', 'Cloud-native AI pipelines', 'Real-time stream analytics'] },
+      { title: 'Databases', level: 'foundation', items: ['MySQL'] },
+    ],
     domainSteps: [
       { title: 'Problem Understanding', text: 'Understand the business or research question, define what needs to be measured and choose an appropriate analytical approach.' },
       { title: 'Data Preparation', text: 'Explore incomplete and inconsistent datasets, identify quality issues and prepare information for analysis.' },
