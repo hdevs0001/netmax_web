@@ -6,6 +6,22 @@ export type CourseCategory =
   | "Cloud & Security"
   | "Marketing";
 
+export interface DataScienceDetails {
+  domainSteps: { title: string; text: string }[];
+  learningGroups: { title: string; items: string[]; level: 'foundation' | 'advanced' }[];
+  tracks: {
+    title: string;
+    duration: string;
+    audience: string;
+    description: string;
+    schedule: { period: string; title: string; topics: string[] }[];
+    availabilityNote: string;
+  }[];
+  skillGroups: { title: string; items: string[] }[];
+  applications: { title: string; items: string[] }[];
+  enrollmentSteps: { title: string; text: string }[];
+}
+
 export interface Course {
   /** Equals the ORIGINAL netmaxtech.com slug. */
   slug: string;
@@ -130,7 +146,9 @@ export interface Course {
   showReviews?: boolean;
   /** Hide the global employer strip when its attribution is not course-specific. */
   showPlacementLogos?: boolean;
-  projects?: { title: string; text?: string; stack?: string[] }[];
+  projects?: { title: string; text?: string; stack?: string[]; image?: string; imageAlt?: string }[];
+  /** Additional structured sections used by the Data Science course only. */
+  dataScienceDetails?: DataScienceDetails;
   projectsHeading?: {
     heading: string;
     label?: string;

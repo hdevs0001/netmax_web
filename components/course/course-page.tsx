@@ -1,4 +1,5 @@
 import { EnrollModal } from '@/components/course/enroll-modal'
+import { DataScienceDetailsSections } from '@/components/course/data-science-details'
 import { CourseHero } from '@/components/course/hero'
 import { Lab } from '@/components/course/lab'
 import * as Below from '@/components/course/lazy'
@@ -50,6 +51,7 @@ export function CoursePage({ course }: { course: Course }) {
             </div>
           </div>
         </div>
+        {course.dataScienceDetails && <DataScienceDetailsSections data={course.dataScienceDetails} />}
         <div data-theme="dark" className="bg-forest-800 px-5 py-16 md:px-8 lg:hidden">
           <LeadCard {...lead} className="mx-auto max-w-lg" />
         </div>
