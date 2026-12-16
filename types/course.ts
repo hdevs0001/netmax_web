@@ -8,7 +8,11 @@ export type CourseCategory =
 
 export interface DataScienceDetails {
   domainSteps: { title: string; text: string }[];
-  learningGroups: { title: string; items: string[]; level: 'foundation' | 'advanced' }[];
+  learningGroups: {
+    title: string;
+    items: string[];
+    level: "foundation" | "advanced";
+  }[];
   tracks: {
     title: string;
     duration: string;
@@ -58,7 +62,11 @@ export interface Course {
     h1: string;
     accent?: string;
     intro: string | string[];
-    rating: { score: number; count: number; /** False when the source rating is not confirmed to be course-specific. */ courseSpecific?: boolean };
+    rating: {
+      score: number;
+      count: number;
+      /** False when the source rating is not confirmed to be course-specific. */ courseSpecific?: boolean;
+    };
     rotatingRoles?: string[];
     floatingChips?: string[];
   };
@@ -146,7 +154,13 @@ export interface Course {
   showReviews?: boolean;
   /** Hide the global employer strip when its attribution is not course-specific. */
   showPlacementLogos?: boolean;
-  projects?: { title: string; text?: string; stack?: string[]; image?: string; imageAlt?: string }[];
+  projects?: {
+    title: string;
+    text?: string;
+    stack?: string[];
+    image?: string;
+    imageAlt?: string;
+  }[];
   /** Additional structured sections used by the Data Science course only. */
   dataScienceDetails?: DataScienceDetails;
   projectsHeading?: {
@@ -175,3 +189,4 @@ export interface Course {
 }
 
 export type CourseSummary = Course["card"] & { slug: string; href: string };
+//.
