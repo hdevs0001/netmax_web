@@ -11,7 +11,7 @@ export const megaColumns: MegaColumn[] = [
         href: "/courses/machine-learning-artificial-intelligence-course-in-chandigarh",
       },
       { title: "Data Science", desc: "Python, data analysis, ML and AI training.", href: "/courses/data-science-training-in-chandigarh" },
-      { title: "Generative AI", desc: "LLM apps, RAG and fine-tuning." },
+      { title: "Generative AI", desc: "LLM apps, prompting and fine-tuning.", href: "/courses/generative-ai-course-chandigarh" },
       {
         title: "AI Prompt Engineering",
         desc: "Get reliable output from models.",
