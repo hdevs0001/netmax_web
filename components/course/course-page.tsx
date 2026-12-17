@@ -25,7 +25,7 @@ export function CoursePage({ course }: { course: Course }) {
   const phone = course.contact.phone
   const lead = { courseSlug: course.slug, downloads: course.downloads, contact: course.contact }
   // reviewNote is a developer note: strip it so it never reaches the browser.
-  const groups = course.syllabus.groups.map((g) => ({
+  const groups = (course.syllabus?.groups ?? []).map((g) => ({
     title: g.title,
     modules: g.modules.map(({ title, topics }) => ({ title, topics })),
   }))
@@ -39,9 +39,9 @@ export function CoursePage({ course }: { course: Course }) {
         <div className="relative lg:[&_[data-shell]]:pr-[440px]">
           <CourseHero title={title} hero={course.hero} facts={course.facts} />
           <Overview overview={course.overview} />
-          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} />
+          <Learn items={course.whatYouLearn} includes={course.includes} heading={course.learnHeading} includesHeading={course.includesHeading} includesIntro={course.includesIntro} />
           <StackBreakdown data={course.stackBreakdown} />
-          <Syllabus groups={groups} heading={course.syllabusHeading} />
+          {course.syllabus && <Syllabus groups={groups} heading={course.syllabusHeading} />}
           <Tools tools={course.tools} />
           <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
             <div className="container-x flex h-full justify-end pt-40">
@@ -56,7 +56,7 @@ export function CoursePage({ course }: { course: Course }) {
           <LeadCard {...lead} className="mx-auto max-w-lg" />
         </div>
         <Lab lab={course.lab} />
-        <Below.Features items={course.features} heading={course.featuresHeading} />
+        <Below.Features items={course.features ?? []} heading={course.featuresHeading} />
         <Below.Why why={course.whyChoose} />
         <Below.Audience who={course.whoIsFor} phone={phone} />
         <Below.Outcomes outcomes={course.outcomes} career={course.careerAssistance} />
