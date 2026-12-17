@@ -43,7 +43,7 @@ export interface Course {
     category: CourseCategory;
     title: string;
     durationLabel: string;
-    modulesLabel: string;
+    modulesLabel?: string;
     modeLabel: string;
     blurb: string;
     image: string;
@@ -87,7 +87,9 @@ export interface Course {
   faqHeading?: string;
   lab?: { heading: string; description: string; image: string; alt: string };
   includes?: string[];
-  syllabus: {
+  includesHeading?: string;
+  includesIntro?: string;
+  syllabus?: {
     groups: {
       title: string;
       modules: { title: string; topics: string[]; reviewNote?: string }[];
@@ -99,7 +101,7 @@ export interface Course {
     groups: { label: string; items: { name: string; icon: ToolIcon }[] }[];
     highlights?: { title: string; text: string }[];
   };
-  features: string[];
+  features?: string[];
   whyChoose: {
     heading: string;
     subheading?: string;
@@ -120,7 +122,7 @@ export interface Course {
     )[];
     rolesNote?: string;
   };
-  careerAssistance?: { heading: string; items: string[]; text?: string };
+  careerAssistance?: { heading: string; items?: string[]; text?: string };
   certification?: {
     heading: string;
     benefits: { title: string; text: string }[];
