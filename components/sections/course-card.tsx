@@ -60,7 +60,7 @@ export function CourseCard({ course, className }: { course: CourseSummary; class
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-[length:var(--text-h3)] font-extrabold leading-tight text-forest-800">{course.title}</h3>
         <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-forest-800">
-          {[course.durationLabel, course.modulesLabel, course.modeLabel].map((m) => <li key={m} className="rounded-full bg-mist-100 px-3 py-1.5">{m}</li>)}
+          {[course.durationLabel, course.modulesLabel, course.modeLabel].filter((m): m is string => !!m).map((m) => <li key={m} className="rounded-full bg-mist-100 px-3 py-1.5">{m}</li>)}
         </ul>
         <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink/75">{course.blurb}</p>
         <div className="mt-auto flex items-center justify-between pt-6">
