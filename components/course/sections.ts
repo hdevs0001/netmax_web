@@ -23,7 +23,7 @@ export function getSections(c: Course) {
     ['mentors', 'Mentors', c.mentors?.length],
     ['fees', 'Fees', c.fees?.length],
     ['certification', 'Certification', c.certification?.benefits.length],
-    ['reviews', 'Reviews', c.showReviews !== false],
+    ['reviews', 'Reviews', c.showReviews !== false && c.showReviews],
     ['interview', 'Interview Qs', c.interviewQuestions?.length],
     ['faqs', 'FAQs', c.faqs.length],
   ]
