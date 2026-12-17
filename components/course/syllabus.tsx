@@ -12,7 +12,7 @@ import { scheduleRefresh } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 import type { Course } from '@/types/course'
 
-type Groups = Course['syllabus']['groups']
+type Groups = NonNullable<Course['syllabus']>['groups']
 
 export function Syllabus({ groups, heading = 'Course syllabus' }: { groups: Groups; heading?: string }) {
   const reduced = useReducedMotion()

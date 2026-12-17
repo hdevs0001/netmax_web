@@ -25,6 +25,7 @@ export const megaColumns: MegaColumn[] = [
       {
         title: "6 Weeks & 6 Months Industrial Training",
         desc: "Summer and semester programs.",
+        href: "/courses/6-weeks-6-months-industrial-training-in-chandigarh",
       },
     ],
   },

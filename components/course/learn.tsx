@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 const icons = [Award, FileText, Video, Code2]
 
-export function Learn({ items, includes, heading = "What you'll learn" }: { items: string[]; includes?: string[]; heading?: string }) {
+export function Learn({ items, includes, heading = "What you'll learn", includesHeading = 'This course includes', includesIntro }: { items: string[]; includes?: string[]; heading?: string; includesHeading?: string; includesIntro?: string }) {
   const reduced = useReducedMotion()
   if (!items.length && !includes?.length) return null
 
@@ -36,7 +36,8 @@ export function Learn({ items, includes, heading = "What you'll learn" }: { item
         </ul>
         {includes?.length ? (
           <div data-batch="" className={cn(darkCard, 'h-fit p-7')}>
-            <h3 className="font-display text-xl font-bold">This course includes</h3>
+            <h3 className="font-display text-xl font-bold">{includesHeading}</h3>
+            {includesIntro && <p className="mt-2 text-sm leading-relaxed text-white/70">{includesIntro}</p>}
             <ul className="mt-5 flex flex-col divide-y divide-white/10">
               {includes.map((item, i) => {
                 const Icon = icons[i] ?? Check
