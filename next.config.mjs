@@ -16,6 +16,7 @@ const publishedCourseSlugs = [
   'linux-training-in-chandigarh',
   'machine-learning-artificial-intelligence-course-in-chandigarh',
   'data-science-training-in-chandigarh',
+  '6-weeks-6-months-industrial-training-in-chandigarh',
 ]
 
 /** @type {import('next').NextConfig} */
