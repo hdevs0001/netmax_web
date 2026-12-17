@@ -146,6 +146,7 @@ export const industrialTraining = {
     // TODO confirm with Netmax: replace placeholders with approved real photos. The source alt for the last image names a trainer, omitted pending publication approval. The source spells the first event "TECON"/"Ticon"; confirm the correct event name.
   ],
   showReviews: false,
+  showPlacementLogos: false,
   related: [
     'digital-marketing-course-chandigarh',
     'data-science-training-in-chandigarh',
