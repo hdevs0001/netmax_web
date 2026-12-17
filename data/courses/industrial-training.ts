@@ -127,6 +127,20 @@ export const industrialTraining = {
     ],
     // TODO confirm with Netmax: the source's two headings have been combined under one editorial heading and claims softened. This is general-benefit copy, not a Netmax result.
   },
+  faqs: [
+    { category: 'General Information', question: 'What is the duration of the industrial training course?', answer: 'The source page lists both 45 days and 6 months, with 1.5 hours of classroom training and 1.5 hours of practical assignments.' },
+    { category: 'General Information', question: 'What are the prerequisites for enrolling?', answer: 'There are no particular requirements. A basic understanding of computers and the internet is helpful.' },
+    { category: 'Curriculum and Learning Outcomes', question: 'Is industrial training available online or on campus in Chandigarh?', answer: 'Netmax states that classes are available both in person and online.' },
+    { category: 'Curriculum and Learning Outcomes', question: 'What IT courses are covered under the training?', answer: 'The source lists Web Development, Software Development, Python, Java, PHP, Data Science and AI, Machine Learning, Cloud Computing, Cyber Security, Mobile App Development and Digital Marketing.' },
+    { category: 'Curriculum and Learning Outcomes', question: 'What languages are covered?', answer: 'The source lists Python, Java, JavaScript and PHP.' },
+    { category: 'Curriculum and Learning Outcomes', question: 'Will I receive a certification after completing the course?', answer: 'Yes. The source says students receive an institute certification after successfully completing the course.' },
+    { category: 'Curriculum and Learning Outcomes', question: 'What practical experience will I gain?', answer: 'The source describes case studies, real-world projects and assignments.' },
+    { category: 'Instructors and Support', question: 'Who are the instructors?', answer: 'The source describes instructors as field professionals with years of experience and practical knowledge.' },
+    { category: 'Instructors and Support', question: 'What support is available during the course?', answer: 'The source says students can communicate with teachers and other students through one-to-one mentorship sessions.' },
+    { category: 'Post-Course Opportunities', question: 'Do you provide career support?', answer: 'The source lists resume building, interview preparation and job placement assistance.' },
+    { category: 'Enrollment and Admission', question: 'How do I enroll?', answer: 'The source says students can complete the online registration form or visit the institute to register.' },
+    { category: 'Enrollment and Admission', question: 'Are scholarships or discounts available?', answer: 'The source says discounts are occasionally offered. Contact the admissions office for current details.' },
+  ],
   showReviews: false,
   showPlacementLogos: false,
   related: [
