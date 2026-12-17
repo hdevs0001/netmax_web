@@ -7,6 +7,7 @@ import { dataScienceMl } from '@/data/courses/data-science-ml'
 import { devops } from '@/data/courses/devops'
 import { digitalMarketing } from '@/data/courses/digital-marketing'
 import { fullStack } from '@/data/courses/full-stack'
+import { industrialTraining } from '@/data/courses/industrial-training'
 import { java } from '@/data/courses/java'
 import { mernMean } from '@/data/courses/mern-mean'
 import { python } from '@/data/courses/python'
@@ -18,7 +19,7 @@ import { awsCloud6Weeks } from '@/data/courses/aws-cloud-6-weeks'
 import type { Course, CourseSummary } from '@/types/course'
 
 /** Order here is the order of the homepage cards. */
-export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurity, linux, machineLearningAI]
+export const courses: Course[] = [digitalMarketing, dataScienceMl, dataAnalytics, devops, ccna, cloudComputing, awsCloud6Weeks, fullStack, mernMean, python, php, java, webDesigning, cyberSecurity, linux, machineLearningAI, industrialTraining]
 
 export const getCourseBySlug = (slug: string) => courses.find((c) => c.slug === slug)
 
