@@ -7,6 +7,7 @@ import { FaAws, FaCss3Alt } from 'react-icons/fa6'
 import {
   SiAngular, SiBootstrap, SiDjango, SiExpress, SiFirebase, SiFlask, SiGit, SiGithub, SiHtml5, SiJavascript, SiJupyter, SiMongodb,
   SiMongoose, SiMysql, SiNodedotjs, SiNpm, SiNumpy, SiPandas, SiPostman, SiPycharm, SiPython, SiReact, SiRedux, SiTailwindcss,
+  SiTensorflow, SiPytorch, SiHuggingface, SiLangchain, SiGooglecolab, SiStreamlit,
 } from 'react-icons/si'
 
 export const courseIcons = {
@@ -69,5 +70,11 @@ export const toolIcons = {
   python: SiPython,
   react: SiReact,
   tkinter: AppWindow,
+  tensorflow: SiTensorflow,
+  pytorch: SiPytorch,
+  'hugging-face': SiHuggingface,
+  langchain: SiLangchain,
+  'google-colab': SiGooglecolab,
+  streamlit: SiStreamlit,
 }
 export type ToolIcon = keyof typeof toolIcons

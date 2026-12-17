@@ -41,3 +41,7 @@ The 6 Weeks / 6 Months Industrial Training course references the following resou
 
 - industrial-training-syllabus.pdf
 - industrial-training-interview-questions.pdf
+
+The Generative AI course references its syllabus PDF, but the approved file has not been supplied. No fake PDF is committed; the shared LeadCard uses its existing WhatsApp/call fallback:
+
+- generative-ai-syllabus.pdf
