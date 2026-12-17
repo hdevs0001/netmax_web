@@ -23,7 +23,7 @@ export const industrialTraining = {
     blurb: 'Industrial training for technical and non-technical students in Python, AI, Cloud, Cyber Security and more, with live projects and a certificate.',
     image: '/placeholder.svg',
     imageAlt: 'Placeholder image for Netmax industrial training',
-    rating: 4.8,
+    rating: 0,
   },
   hero: {
     eyebrow: 'Python · AI · Cloud · Cyber Security',
@@ -33,7 +33,7 @@ export const industrialTraining = {
     // TODO confirm with Netmax: the source says Netmax has trained since 2001 and mentions an ISO certified facility on other pages; confirm the current claim and campus details.
     intro: 'Looking to advance your technical skills? Netmax Technologies offers 6 weeks and 6 months industrial training in Chandigarh, covering in-demand technologies such as Cloud Computing, Artificial Intelligence, Data Science and more. Our programme blends hands-on projects, expert mentorship and career support to help you become job-ready.',
     // TODO confirm with Netmax: the source says "ensuring you're job-ready upon completion"; this wording is softened.
-    rating: { score: 4.8, count: 868 },
+    rating: { score: 0, count: 0, courseSpecific: false },
     // TODO confirm with Netmax: source rating is not confirmed as specific to this programme.
     rotatingRoles: ['Web Developer', 'Software Engineer', 'Python Developer', 'Data Engineer'],
     floatingChips: ['Python', 'Java', 'JavaScript', 'PHP', 'Django', 'Flask'],
@@ -45,7 +45,6 @@ export const industrialTraining = {
     { icon: 'clock', value: '6 weeks or 6 months', label: '1.5 hours of classroom training plus 1.5 hours of practical work a day' },
     // TODO confirm with Netmax: the source hero says "4 months – 6 Months"; the FAQ says 45 days or 6 months.
     { icon: 'calendar', value: 'Flexible schedule', label: 'Online, offline and weekend batches' },
-    { icon: 'star', value: '4.8', label: 'Rated out of 5' },
   ],
   overview: {
     heading: '6 weeks and 6 months industrial training programme',
@@ -128,23 +127,6 @@ export const industrialTraining = {
     ],
     // TODO confirm with Netmax: the source's two headings have been combined under one editorial heading and claims softened. This is general-benefit copy, not a Netmax result.
   },
-  galleryHeading: 'Life at Netmax Technologies',
-  gallery: [
-    { src: '/placeholder.svg', alt: 'TiEcon Best Professional Team at Hackathon award' },
-    { src: '/placeholder.svg', alt: 'Seminar workspace with students' },
-    { src: '/placeholder.svg', alt: 'TiEcon corporate event training session' },
-    { src: '/placeholder.svg', alt: 'Java training certification' },
-    { src: '/placeholder.svg', alt: 'Data science certification completion' },
-    { src: '/placeholder.svg', alt: 'Basic computer training programme' },
-    { src: '/placeholder.svg', alt: 'IT training session' },
-    { src: '/placeholder.svg', alt: 'Student question session' },
-    { src: '/placeholder.svg', alt: 'Python training lab group (6-week training)' },
-    { src: '/placeholder.svg', alt: 'Data science training lab' },
-    { src: '/placeholder.svg', alt: 'Data analytics and business analytics certificate given to a student' },
-    { src: '/placeholder.svg', alt: 'Full stack certification: students receiving completion certificates (6 weeks & 6 months industrial training)' },
-    { src: '/placeholder.svg', alt: 'Netmax classroom: cloud computing and MERN programming batch' },
-    // TODO confirm with Netmax: replace placeholders with approved real photos. The source alt for the last image names a trainer, omitted pending publication approval. The source spells the first event "TECON"/"Ticon"; confirm the correct event name.
-  ],
   showReviews: false,
   showPlacementLogos: false,
   related: [
