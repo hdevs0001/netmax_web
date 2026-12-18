@@ -45,3 +45,7 @@ The 6 Weeks / 6 Months Industrial Training course references the following resou
 The Generative AI course references its syllabus PDF, but the approved file has not been supplied. No fake PDF is committed; the shared LeadCard uses its existing WhatsApp/call fallback:
 
 - generative-ai-syllabus.pdf
+
+The Prompt Engineering course references its syllabus PDF, but the approved file has not been supplied. No fake PDF is committed; the shared LeadCard uses its existing WhatsApp/call fallback:
+
+- prompt-engineering-syllabus.pdf
