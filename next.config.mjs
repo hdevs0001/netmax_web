@@ -17,6 +17,7 @@ const publishedCourseSlugs = [
   'machine-learning-artificial-intelligence-course-in-chandigarh',
   'data-science-training-in-chandigarh',
   'data-analytics-course-in-chandigarh',
+  'business-analytics-course-in-chandigarh',
   '6-weeks-6-months-industrial-training-in-chandigarh',
   'generative-ai-course-chandigarh',
   'prompt-engineering-course-chandigarh',

@@ -53,3 +53,8 @@ The Data Analytics course references the following resources. Neither PDF has be
 
 - data-analytics-syllabus.pdf
 - data-analytics-interview-questions.pdf
+
+The Business Analytics course references the following resources. The approved syllabus PDF has not been supplied; no fake file is committed. The interview-questions button is hidden until Netmax supplies an approved PDF:
+
+- business-analytics-syllabus.pdf
+- business-analytics-interview-questions.pdf (not wired)
