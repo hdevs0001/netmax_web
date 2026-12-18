@@ -62,3 +62,7 @@ The Business Analytics course references the following resources. The approved s
 The Data Structure course references its syllabus PDF. The approved file has not been supplied; no fake PDF is committed. The shared LeadCard uses its existing WhatsApp/call fallback until Netmax provides the real file:
 
 - data-structure-syllabus.pdf
+
+The MySQL course references its syllabus PDF. The approved file has not been supplied; no fake PDF is committed. The shared LeadCard uses its existing WhatsApp/call fallback until Netmax provides the real file:
+
+- mysql-syllabus.pdf
