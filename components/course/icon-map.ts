@@ -6,7 +6,7 @@ import { DiHeroku } from 'react-icons/di'
 import { FaAws, FaCss3Alt } from 'react-icons/fa6'
 import {
   SiAngular, SiBootstrap, SiDjango, SiExpress, SiFirebase, SiFlask, SiGit, SiGithub, SiHtml5, SiJavascript, SiJupyter, SiMongodb,
-  SiMongoose, SiMysql, SiNodedotjs, SiNpm, SiNumpy, SiPandas, SiPostman, SiPycharm, SiPython, SiReact, SiRedux, SiTailwindcss,
+  SiMongoose, SiMysql, SiNodedotjs, SiNpm, SiNumpy, SiPandas, SiPostman, SiPycharm, SiPython, SiReact, SiRedux, SiTailwindcss, SiC, SiCplusplus,
   SiTensorflow, SiPytorch, SiHuggingface, SiLangchain, SiGooglecolab, SiStreamlit,
 } from 'react-icons/si'
 
@@ -46,11 +46,15 @@ export const toolIcons = {
   workbench: Database,
   // --- end optional extensions: mern-mean ---
   // --- optional extensions: data-structure ---
-  /** Neutral Lucide fallbacks: Java and C brand marks are not mapped in this shared icon set. */
+  /** Neutral fallbacks for Java and generic C; course-specific C/C++ brand marks are mapped below. */
   java: Code2,
   c: Code2,
   vscode: AppWindow,
   // --- end optional extensions: data-structure ---
+  // --- optional extensions: c-cpp ---
+  cLanguage: SiC,
+  cplusplus: SiCplusplus,
+  // --- end optional extensions: c-cpp ---
   api: Webhook,
   aws: FaAws,
   bootstrap: SiBootstrap,

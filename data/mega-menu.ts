@@ -22,7 +22,7 @@ export const megaColumns: MegaColumn[] = [
       { title: "Business Analytics", desc: "Turn numbers into decisions.", href: "/courses/business-analytics-course-in-chandigarh" },
       { title: "Data Structure", desc: "Core problem solving for interviews.", href: "/courses/data-structure-course-chandigarh" },
       { title: "MySQL", desc: "Design and query relational data.", href: "/courses/mysql-training-chandigarh" },
-      { title: "C & C++", desc: "Programming fundamentals that last." },
+      { title: "C & C++", desc: "Programming fundamentals that last.", href: "/courses/c-cplus-training-in-chandigarh" },
       {
         title: "6 Weeks & 6 Months Industrial Training",
         desc: "Summer and semester programs.",

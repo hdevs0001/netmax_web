@@ -20,6 +20,7 @@ const publishedCourseSlugs = [
   'business-analytics-course-in-chandigarh',
   'data-structure-course-chandigarh',
   'mysql-training-chandigarh',
+  'c-cplus-training-in-chandigarh',
   '6-weeks-6-months-industrial-training-in-chandigarh',
   'generative-ai-course-chandigarh',
   'prompt-engineering-course-chandigarh',

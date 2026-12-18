@@ -66,3 +66,7 @@ The Data Structure course references its syllabus PDF. The approved file has not
 The MySQL course references its syllabus PDF. The approved file has not been supplied; no fake PDF is committed. The shared LeadCard uses its existing WhatsApp/call fallback until Netmax provides the real file:
 
 - mysql-syllabus.pdf
+
+The C and C++ course references its syllabus PDF. The approved file has not been supplied; no fake PDF is committed. The shared LeadCard uses its existing WhatsApp/call fallback until Netmax provides the real file:
+
+- c-cpp-syllabus.pdf
