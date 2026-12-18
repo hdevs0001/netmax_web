@@ -36,7 +36,6 @@ The AWS Cloud 6 Weeks course is waiting for its real PDFs. Neither path is wired
 - aws-cloud-6-weeks-syllabus.pdf
 - aws-cloud-6-weeks-interview-questions.pdf
 
-
 The 6 Weeks / 6 Months Industrial Training course references the following resources. Real PDFs have not been supplied; the shared LeadCard displays its contact fallback until Netmax provides approved files:
 
 - industrial-training-syllabus.pdf
@@ -49,3 +48,8 @@ The Generative AI course references its syllabus PDF, but the approved file has 
 The Prompt Engineering course references its syllabus PDF, but the approved file has not been supplied. No fake PDF is committed; the shared LeadCard uses its existing WhatsApp/call fallback:
 
 - prompt-engineering-syllabus.pdf
+
+The Data Analytics course references the following resources. Neither PDF has been supplied; no fake PDFs are committed:
+
+- data-analytics-syllabus.pdf
+- data-analytics-interview-questions.pdf

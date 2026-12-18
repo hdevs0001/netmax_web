@@ -18,7 +18,7 @@ export const megaColumns: MegaColumn[] = [
         href: "/courses/prompt-engineering-course-chandigarh",
       },
       { title: "Agentic AI", desc: "Design tool-using AI agents.", href: "/courses/agentic-ai-course-in-chandigarh" },
-      { title: "Data Analytics", desc: "Python, SQL and BI dashboards." },
+      { title: "Data Analytics", desc: "Python, SQL and BI dashboards.", href: "/courses/data-analytics-course-in-chandigarh" },
       { title: "Business Analytics", desc: "Turn numbers into decisions." },
       { title: "Data Structure", desc: "Core problem solving for interviews." },
       { title: "MySQL", desc: "Design and query relational data." },
