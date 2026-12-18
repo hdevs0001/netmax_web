@@ -58,3 +58,7 @@ The Business Analytics course references the following resources. The approved s
 
 - business-analytics-syllabus.pdf
 - business-analytics-interview-questions.pdf (not wired)
+
+The Data Structure course references its syllabus PDF. The approved file has not been supplied; no fake PDF is committed. The shared LeadCard uses its existing WhatsApp/call fallback until Netmax provides the real file:
+
+- data-structure-syllabus.pdf

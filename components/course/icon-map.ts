@@ -45,6 +45,12 @@ export const toolIcons = {
   tailwind: SiTailwindcss,
   workbench: Database,
   // --- end optional extensions: mern-mean ---
+  // --- optional extensions: data-structure ---
+  /** Neutral Lucide fallbacks: Java and C brand marks are not mapped in this shared icon set. */
+  java: Code2,
+  c: Code2,
+  vscode: AppWindow,
+  // --- end optional extensions: data-structure ---
   api: Webhook,
   aws: FaAws,
   bootstrap: SiBootstrap,
