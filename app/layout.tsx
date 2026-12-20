@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${process.env.SITE_URL}`),
   title,
   description,
+  alternates: {
+    canonical: "/",
+  },
   verification: {
     google: "yOBd23Hw9qlId757WrLqrWaqBKNUMU0GzT_RoWkfCJc",
   },
