@@ -73,10 +73,10 @@ export const cCpp = {
   tools: {
     heading: 'Languages and tools',
     groups: [{ label: 'Used in class', items: [
-      { name: 'C', icon: 'c-language' },
+      { name: 'C', icon: 'cLanguage' },
       { name: 'C++', icon: 'cplusplus' },
       { name: 'Visual Studio Code', icon: 'vscode' },
-      { name: 'Turbo C', icon: 'code' },
+      { name: 'Turbo C', icon: 'c' },
     ] }],
   }, // TODO confirm with Netmax: confirm C, C++, Visual Studio Code and Turbo C are all used in current classes; Turbo C is an older DOS-era compiler.
   features: [
