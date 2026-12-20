@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title,
   description,
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google: "yOBd23Hw9qlId757WrLqrWaqBKNUMU0GzT_RoWkfCJc",
   },
   openGraph: {
     title,
@@ -64,6 +64,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // console.log("GOOGLE-SITE-verfication", process.env.GOOGLE_SITE_VERIFICATION);
   return (
     <html
       lang="en"
