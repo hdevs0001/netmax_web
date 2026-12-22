@@ -1,17 +1,17 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { megaColumns } from '@/data/mega-menu'
-import { site } from '@/data/site'
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { megaColumns } from "@/data/mega-menu";
+import { site } from "@/data/site";
 
 type MegaMenuProps = {
   /** Distance from the viewport top to the bottom of the nav pill. */
-  top: number
-  onEnter: () => void
-  onLeave: () => void
-  onNavigate: () => void
-}
+  top: number;
+  onEnter: () => void;
+  onLeave: () => void;
+  onNavigate: () => void;
+};
 
 /**
  * Rendered as a sibling of <header> (never inside it): the header is translated by GSAP,
@@ -47,11 +47,13 @@ export function MegaMenu({ top, onEnter, onLeave, onNavigate }: MegaMenuProps) {
                   {col.items.map((item) => (
                     <li key={item.title}>
                       <a
-                        href={item.href ?? '/#courses'}
+                        href={item.href ?? "/#courses"}
                         onClick={onNavigate}
                         className="group block rounded-xl px-3 py-1.5 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-leaf-500"
                       >
-                        <span className="block truncate text-sm font-semibold text-white">{item.title}</span>
+                        <span className="block truncate text-sm font-semibold text-white">
+                          {item.title}
+                        </span>
                         <span className="block truncate text-xs leading-snug text-white/65 [@media(max-height:820px)]:hidden">
                           {item.desc}
                         </span>
@@ -64,12 +66,15 @@ export function MegaMenu({ top, onEnter, onLeave, onNavigate }: MegaMenuProps) {
 
             <div className="flex flex-col justify-between self-start rounded-3xl bg-leaf-500 p-5 text-forest-900">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em]">Free counselling</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em]">
+                  Free counselling
+                </p>
                 <p className="mt-3 font-display text-xl font-extrabold leading-tight">
                   Not sure which course fits you?
                 </p>
                 <p className="mt-2 text-sm leading-relaxed">
-                  Talk to a career counsellor and get a roadmap built around your goals.
+                  Talk to a career counsellor and get a roadmap built around
+                  your goals.
                 </p>
               </div>
               <a
@@ -84,5 +89,5 @@ export function MegaMenu({ top, onEnter, onLeave, onNavigate }: MegaMenuProps) {
         </div>
       </motion.div>
     </div>
-  )
+  );
 }

@@ -1,0 +1,117 @@
+/* Admin-scoped tokens (light default, .dark overrides) */
+.admin-theme {
+  --admin-bg: #ffffff;
+  --admin-surface: #f5f4f0;
+  --admin-surface-alt: #eceae3;
+  --admin-text: #111111;
+  --admin-muted: #6b6b6b;
+  --admin-border: rgba(17, 17, 17, 0.08);
+  --admin-sidebar: #111111;
+  --admin-sidebar-text: #ffffff;
+  --admin-sidebar-muted: rgba(255, 255, 255, 0.62);
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-border: rgba(255, 255, 255, 0.1);
+  --admin-primary-bg: #111111;
+  --admin-primary-fg: #ffffff;
+  --admin-chip-bg: #ffffff;
+
+  --pastel-yellow: #f6d869;
+  --pastel-pink: #f5b9db;
+  --pastel-olive: #9cad6b;
+  --pastel-blue: #b6cceb;
+  --pastel-ink: #111111;
+}
+
+.dark .admin-theme {
+  --admin-bg: #0a0a0a;
+  --admin-surface: #171717;
+  --admin-surface-alt: #222222;
+  --admin-text: #fafafa;
+  --admin-muted: #a1a1a1;
+  --admin-border: rgba(255, 255, 255, 0.09);
+  --admin-sidebar: #171717;
+  --admin-sidebar-text: #ffffff;
+  --admin-sidebar-muted: rgba(255, 255, 255, 0.64);
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-border: rgba(255, 255, 255, 0.1);
+  --admin-primary-bg: #ffffff;
+  --admin-primary-fg: #111111;
+  --admin-chip-bg: #0a0a0a;
+}
+
+/* Override unlayered public-site rules only while /admin is mounted */
+html:has(.admin-theme),
+body:has(.admin-theme) {
+  background: #ffffff;
+  color: #111111;
+  overflow: hidden;
+}
+
+html.dark:has(.admin-theme),
+html.dark body:has(.admin-theme) {
+  background: #0a0a0a;
+  color: #fafafa;
+}
+
+.admin-theme *,
+.admin-theme *::before,
+.admin-theme *::after {
+  border-color: var(--admin-border);
+}
+
+.admin-theme h1,
+.admin-theme h2,
+.admin-theme h3,
+.admin-theme h4 {
+  font-weight: inherit;
+}
+
+.admin-theme :focus-visible {
+  outline: 2px solid var(--pastel-pink);
+  outline-offset: 2px;
+}
+
+.admin-theme ::selection {
+  background: var(--pastel-pink);
+  color: #111111;
+}
+
+/* Native independent scrollbars */
+.admin-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 107, 107, 0.28) transparent;
+}
+.dark .admin-scroll {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.admin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.admin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 107, 107, 0.28);
+  border-radius: 9999px;
+}
+.dark .admin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
