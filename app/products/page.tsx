@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   title: productsPage.metadata.title,
   description: productsPage.metadata.description,
   alternates: { canonical: '/products' },
-  openGraph: { title: productsPage.metadata.title, description: productsPage.metadata.description, url: '/products', type: 'website' },
+  openGraph: { title: productsPage.metadata.title, description: productsPage.metadata.description, url: '/products', type: 'website', images: [productsPage.metadata.image] },
+  twitter: { card: 'summary_large_image', title: productsPage.metadata.title, description: productsPage.metadata.description, images: [productsPage.metadata.image] },
 }
 
 export default function ProductsPage() {

@@ -70,14 +70,14 @@ export function ProductsTrust() {
           ))}
         </Marquee>
       </div>
-      <div className="container-x mt-16 grid gap-4 md:grid-cols-3">
+      <div className="container-x mt-16 grid gap-4 md:grid-cols-2">
         {trust.stats.map((stat) => (
           <div
             key={stat.label}
             className="rounded-3xl border border-forest-800/10 bg-white p-7 shadow-card"
           >
             <p className="font-display text-5xl font-extrabold text-forest-800">
-              <CountUp value={stat.value} suffix={stat.suffix} />
+              {stat.text || <CountUp value={stat.value} />}
             </p>
             <p className="mt-3 leading-relaxed text-ink/70">{stat.label}</p>
           </div>
@@ -102,8 +102,8 @@ export function ProductsInsights() {
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/70">
           {insights.intro}
         </p>
-        <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
-          <VideoPlayer playlist />
+        <div className={`mt-14 grid gap-8 ${insights.videoId ? "lg:grid-cols-[1.1fr_.9fr]" : ""}`}>
+          {insights.videoId && <VideoPlayer videoId={insights.videoId} playlist />}
           <div className="rounded-3xl border border-white/10 bg-forest-700/60 p-7 md:p-10">
             <h3 className="font-display text-2xl font-extrabold">
               How these technologies benefit top industries
@@ -152,12 +152,11 @@ export function ProductsDemo() {
             {demo.intro}
           </p>
         </div>
-        <div className="mx-auto mt-14 max-w-5xl">
-          <VideoPlayer />
-          <p className="mt-4 text-sm text-leaf-300">
-            Live demo · 3 min · Sample video
-          </p>
-        </div>
+        {demo.videoId && (
+          <div className="mx-auto mt-14 max-w-5xl">
+            <VideoPlayer videoId={demo.videoId} />
+          </div>
+        )}
       </div>
     </section>
   );
