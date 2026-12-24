@@ -96,7 +96,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { RouteAwareShell } from "@/components/providers/route-aware-shell";
 import { JsonLd } from "@/components/json-ld";
 import "./globals.css";
-
+import Script from "next/script";
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -178,7 +178,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: adminThemeScript }} />
+        <Script
+          id="admin-theme"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: adminThemeScript,
+          }}
+        />
       </head>
       <body>
         <a

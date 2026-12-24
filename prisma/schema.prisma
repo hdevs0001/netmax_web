@@ -40,12 +40,17 @@ model Post {
 }
 
 model AdminUser {
-  id           String         @id @default(cuid())
-  email        String         @unique
-  name         String
-  passwordHash String
-  createdAt    DateTime       @default(now())
-  sessions     AdminSession[]
+  id              String              @id @default(cuid())
+  email           String              @unique
+  name            String
+  passwordHash    String
+  mfaEnabled      Boolean             @default(false)
+  totpSecret      String?
+  lastTotpCounter BigInt?
+  createdAt       DateTime            @default(now())
+  sessions        AdminSession[]
+  mfaChallenges   MfaChallenge[]
+  recoveryCodes   AdminRecoveryCode[]
 }
 
 model AdminSession {
@@ -64,4 +69,36 @@ model LoginAttempt {
   key         String   @id
   count       Int
   windowStart DateTime
+}
+
+enum MfaChallengePurpose {
+  ENROLL
+  LOGIN
+}
+
+model MfaChallenge {
+  id                     String              @id @default(cuid())
+  tokenHash              String              @unique
+  userId                 String
+  user                   AdminUser           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose                MfaChallengePurpose
+  pendingSecretEncrypted String?
+  attempts               Int                 @default(0)
+  expiresAt              DateTime
+  createdAt              DateTime            @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AdminRecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, codeHash])
+  @@index([userId, usedAt])
 }

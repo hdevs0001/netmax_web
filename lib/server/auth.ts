@@ -35,9 +35,12 @@ export const getAdmin = cache(async () => {
   if (!token) return null
   const session = await db().adminSession.findUnique({
     where: { tokenHash: sha256(token) },
-    include: { user: { select: { id: true, email: true, name: true } } },
+    include: { user: { select: { id: true, email: true, name: true, mfaEnabled: true } } },
   })
-  return session && session.expiresAt > new Date() ? session.user : null
+  // A session created before MFA was introduced must never remain an authenticated admin session.
+  return session && session.expiresAt > new Date() && session.user.mfaEnabled
+    ? { id: session.user.id, email: session.user.email, name: session.user.name }
+    : null
 })
 
 /** For server components. API routes use `adminRoute` instead. */

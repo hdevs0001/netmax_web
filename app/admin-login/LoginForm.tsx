@@ -14,8 +14,14 @@ export function LoginForm() {
         setBusy(true)
         setError('')
         try {
-          await api('/api/admin/login', 'POST', Object.fromEntries(new FormData(e.currentTarget)))
-          window.location.assign('/admin/blog')
+          const result = await api('/api/admin/login', 'POST', Object.fromEntries(new FormData(e.currentTarget))) as {
+            requiresMfa: boolean; enrollmentRequired: boolean
+          }
+          if (result.requiresMfa) {
+            window.location.assign(result.enrollmentRequired ? '/admin-mfa?setup=1' : '/admin-mfa')
+            return
+          }
+          throw new Error('The server did not start MFA verification.')
         } catch (err) {
           setError((err as Error).message)
           setBusy(false)
@@ -25,7 +31,7 @@ export function LoginForm() {
       <label className="block text-sm">Email<input name="email" type="email" required autoComplete="username" className={field} /></label>
       <label className="block text-sm">Password<input name="password" type="password" required autoComplete="current-password" maxLength={200} className={field} /></label>
       {error && <p role="alert" className="text-sm text-ember-400">{error}</p>}
-      <button disabled={busy} className="w-full rounded-full bg-leaf-500 py-3 font-semibold text-forest-900 disabled:opacity-60">{busy ? 'Signing in…' : 'Sign in'}</button>
+      <button disabled={busy} className="w-full rounded-full bg-leaf-500 py-3 font-semibold text-forest-900 disabled:opacity-60">{busy ? 'Checking credentials…' : 'Continue securely'}</button>
     </form>
   )
 }
