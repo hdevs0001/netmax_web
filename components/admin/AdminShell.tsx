@@ -38,7 +38,7 @@ export function AdminShell({ children }: AdminShellProps) {
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [logoutNoticeVisible, setLogoutNoticeVisible] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilters, setActiveFilters] = useState<SearchFilterKey[]>([]);
 
@@ -68,15 +68,13 @@ export function AdminShell({ children }: AdminShellProps) {
     );
   }, []);
 
-  const handleLogoutClick = useCallback(() => {
-    setLogoutNoticeVisible(true);
+  const handleLogoutClick = useCallback(async () => {
+    setLogoutError(false);
+    const response = await fetch('/api/admin/logout', { method: 'POST' }).catch(() => null);
+    // 401 means the session has already ended.
+    if (response?.ok || response?.status === 401) window.location.assign('/admin-login');
+    else setLogoutError(true);
   }, []);
-
-  useEffect(() => {
-    if (!logoutNoticeVisible) return;
-    const timer = window.setTimeout(() => setLogoutNoticeVisible(false), 3200);
-    return () => window.clearTimeout(timer);
-  }, [logoutNoticeVisible]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -119,7 +117,7 @@ export function AdminShell({ children }: AdminShellProps) {
           </div>
 
           <AnimatePresence>
-            {logoutNoticeVisible && (
+            {logoutError && (
               <motion.div
                 role="status"
                 aria-live="polite"
@@ -129,7 +127,7 @@ export function AdminShell({ children }: AdminShellProps) {
                 transition={{ duration: 0.16, ease: ADMIN_MOTION.easeOut }}
                 className="fixed right-5 bottom-5 z-50 rounded-full bg-[var(--admin-primary-bg)] px-5 py-2.5 text-sm font-medium text-[var(--admin-primary-fg)]"
               >
-                Logout is a placeholder until authentication is connected.
+                Logout failed. Check your connection and try again.
               </motion.div>
             )}
           </AnimatePresence>

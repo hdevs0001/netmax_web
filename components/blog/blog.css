@@ -1,0 +1,36 @@
+.blog-mark {
+  background: var(--color-leaf-300);
+  color: var(--color-forest-900);
+  padding: 0.02em 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-prose { color: rgb(255 255 255 / 0.84); font-size: 1.0625rem; line-height: 1.8; overflow-wrap: break-word; }
+@media (min-width: 768px) { .article-prose { font-size: 1.1875rem; } }
+.article-prose > * + * { margin-top: 1.35em; }
+.article-prose h2, .article-prose h3, .article-prose h4 { color: #fff; line-height: 1.2; letter-spacing: -0.02em; scroll-margin-top: 6.5rem; font-family: var(--font-display); font-weight: 700; }
+.article-prose h2 { font-size: 1.75em; margin-top: 2em; }
+.article-prose h3 { font-size: 1.35em; margin-top: 1.7em; }
+.article-prose h4 { font-size: 1.1em; margin-top: 1.5em; }
+.article-prose ul { list-style: disc; padding-left: 1.4em; }
+.article-prose ol { list-style: decimal; padding-left: 1.4em; }
+.article-prose li + li { margin-top: 0.4em; }
+.article-prose li::marker { color: var(--color-leaf-500); }
+.article-prose blockquote { border-left: 3px solid var(--color-leaf-500); padding-left: 1.2em; color: #fff; font-size: 1.12em; }
+.article-prose blockquote > * + *, .article-prose li > * + * { margin-top: 0.6em; }
+.article-prose a { color: var(--color-leaf-300); text-decoration: underline; text-underline-offset: 3px; }
+.article-prose a[href^='/courses/'] { color: var(--color-ember-400); font-weight: 600; }
+.article-prose mark { background: var(--color-leaf-300); color: var(--color-forest-900); padding: 0 0.15em; }
+.article-prose mark a { color: inherit; }
+.article-prose code { background: rgb(255 255 255 / 0.1); border-radius: 5px; padding: 0.1em 0.35em; font-size: 0.88em; }
+.article-prose pre { background: #020f0c; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 12px; padding: 1.2em; overflow-x: auto; font-size: 0.82em; line-height: 1.65; }
+.article-prose pre code { background: none; padding: 0; font-size: 1em; }
+.article-prose img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.article-prose hr { border: 0; border-top: 1px solid rgb(255 255 255 / 0.18); margin-block: 2.5em; }
+.article-prose .ProseMirror { min-height: 24rem; outline: none; }
+.article-prose .ProseMirror > * + * { margin-top: 1.1em; }
+.article-prose .ProseMirror-selectednode { outline: 3px solid var(--color-ember-500); }
+/* globals.css sets an unlayered border color for light pages; retune it on dark blog surfaces. */
+.blog-surface { --border: rgb(255 255 255 / 0.14); --admin-border: rgb(255 255 255 / 0.14); }
+/* Keep heading weight inside admin previews, where headings inherit by default. */
+.article-prose :is(h2, h3, h4) { font-weight: 700 !important; }

@@ -69,7 +69,10 @@ export function isAdminRoute(pathname: string): boolean {
 
 export function normalizeAdminPath(pathname: string): AdminNavItem['href'] {
   const cleaned = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/admin';
-  const match = ADMIN_NAV_ITEMS.find((item) => item.href === cleaned);
+  // Nested routes such as /admin/blog/new keep their section highlighted.
+  const match = ADMIN_NAV_ITEMS.find(
+    (item) => item.href === cleaned || (item.href !== '/admin' && cleaned.startsWith(`${item.href}/`))
+  );
   return match ? match.href : '/admin';
 }
 

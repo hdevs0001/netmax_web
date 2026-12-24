@@ -10,8 +10,10 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import Link from 'next/link';
+import { api } from '@/components/admin/blog/api';
+import { formatDate } from '@/lib/blog/content';
 import {
-  RECENT_BLOG_POSTS,
   type PastelKey,
   type PostRangeFilter,
   type RecentBlogPost,
@@ -43,19 +45,65 @@ function PostRowIcon({ kind }: { kind: RecentBlogPost['iconKind'] }) {
   }
 }
 
+interface ApiPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  authorName: string;
+  status: 'DRAFT' | 'PUBLISHED';
+  updatedAt: string;
+}
+
+const ICONS: RecentBlogPost['iconKind'][] = ['code', 'layers', 'terminal', 'cpu', 'sparkles'];
+const COLORS: PastelKey[] = ['yellow', 'blue', 'olive', 'pink'];
+
+function toPanelPost(post: ApiPost, index: number): RecentBlogPost {
+  const updated = new Date(post.updatedAt);
+  const today = updated.toDateString() === new Date().toDateString();
+  const thisWeek = Date.now() - updated.getTime() < 7 * 86_400_000;
+  return {
+    id: post.id,
+    title: post.title,
+    category: `${post.status === 'DRAFT' ? 'Draft' : 'Published'}${post.category ? `, ${post.category}` : ''}`,
+    time: today
+      ? updated.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      : formatDate(updated),
+    range: [...(today ? ['Today' as const] : []), ...(thisWeek ? ['This week' as const] : []), 'All'],
+    author: post.authorName,
+    date: formatDate(updated),
+    tags: post.tags,
+    summary: post.excerpt || 'No excerpt yet.',
+    iconBg: COLORS[index % COLORS.length],
+    iconKind: ICONS[index % ICONS.length],
+  };
+}
+
 interface RecentBlogPostsPanelProps {
   searchQuery: string;
 }
 
 export function RecentBlogPostsPanel({ searchQuery }: RecentBlogPostsPanelProps) {
-  const [range, setRange] = useState<PostRangeFilter>('Today');
+  const [range, setRange] = useState<PostRangeFilter>('All');
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [selectedId, setSelectedId] = useState<string>(RECENT_BLOG_POSTS[0].id);
+  const [selectedId, setSelectedId] = useState('');
+  const [posts, setPosts] = useState<RecentBlogPost[]>([]);
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    api<{ posts: ApiPost[] }>('/api/admin/blog')
+      .then((data) => {
+        setPosts(data.posts.map(toPanelPost));
+        setLoadState('ready');
+      })
+      .catch(() => setLoadState('error'));
+  }, []);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const visiblePosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return RECENT_BLOG_POSTS.filter((post) => {
+    return posts.filter((post) => {
       if (!post.range.includes(range)) return false;
       if (!q) return true;
       return (
@@ -65,7 +113,7 @@ export function RecentBlogPostsPanel({ searchQuery }: RecentBlogPostsPanelProps)
         post.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [range, searchQuery]);
+  }, [posts, range, searchQuery]);
 
   const selectedPost = useMemo(() => {
     return visiblePosts.find((p) => p.id === selectedId) ?? visiblePosts[0] ?? null;
@@ -158,7 +206,14 @@ export function RecentBlogPostsPanel({ searchQuery }: RecentBlogPostsPanelProps)
       {/* Connected split view: selected pink row seamlessly joins pink Post details panel */}
       {visiblePosts.length === 0 ? (
         <div className="rounded-[18px] bg-[var(--admin-surface)] px-5 py-8 text-center text-sm text-[var(--admin-muted)]">
-          No posts match your current search and range filter.
+          {loadState === 'loading'
+            ? 'Loading articles…'
+            : loadState === 'error'
+              ? 'Articles could not be loaded. Refresh to try again.'
+              : posts.length === 0
+                ? 'No articles yet.'
+                : 'No posts match your current search and range filter.'}{' '}
+          <Link href="/admin/blog" className="underline">Open Blog</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-0">
@@ -265,6 +320,9 @@ export function RecentBlogPostsPanel({ searchQuery }: RecentBlogPostsPanelProps)
                       </strong>
                     </span>
                     <span className="tabular-nums">{selectedPost.date}</span>
+                    <Link href={`/admin/blog/${selectedPost.id}/edit`} className="font-semibold underline">
+                      Edit article
+                    </Link>
                   </div>
                 </motion.div>
               )}
