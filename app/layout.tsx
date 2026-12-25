@@ -95,6 +95,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { RouteAwareShell } from "@/components/providers/route-aware-shell";
 import { JsonLd } from "@/components/json-ld";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Script from "next/script";
 const bricolage = Bricolage_Grotesque({
@@ -195,6 +196,7 @@ export default function RootLayout({
         </a>
         <JsonLd />
         <RouteAwareShell>{children}</RouteAwareShell>
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID!} />
       </body>
     </html>
   );
