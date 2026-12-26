@@ -50,3 +50,4 @@ next-env.d.ts
 /leads-overview.patch
 /admin-pages.patch
 /ga4-analytics.patch
+/events-blog.patch

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { BlogVisits } from './BlogVisits';
 import type { SearchFilterKey } from '@/data/admin-placeholder';
 import { CrossDecor, HeartDecor, StarburstDecor, TriangleDecor } from './CardDecorShapes';
 
@@ -68,8 +69,8 @@ export function OverviewKpiCards({ activeFilters }: { activeFilters: SearchFilte
             {data && Object.entries(data.courses.categories).map(([k, v]) => `${k}: ${v}`).join(' · ')}
           </p>
         </Card>
-        <Card title="Blog visits" color="#F5B9DB" dimmed={dim('Blog')} decor={<HeartDecor />}>
-          <p className="text-sm">Google Analytics reporting is not connected yet.</p>
+        <Card title="Blog visits" color="#F5B9DB" dimmed={dim('Blog')} decor={<HeartDecor />} href="/admin/analytics" action="View full analytics">
+          <BlogVisits />
         </Card>
         <Card title="Placement drives" color="#9CAD6B" dimmed={dim('Drives')} decor={<TriangleDecor />} href="/admin/placement-drives" action="Manage drives">
           <Figures items={[['Upcoming', data?.drives.upcoming], ['Ongoing', data?.drives.ongoing], ['Completed', data?.drives.completed]]} />

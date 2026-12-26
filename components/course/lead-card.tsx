@@ -1,5 +1,6 @@
 'use client'
 
+import { trackEvent } from '@/lib/analytics/track-event'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
 import { Loader2 } from 'lucide-react'
@@ -78,6 +79,8 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
         body: JSON.stringify({ ...values, courseSlug, intent, source: 'course-page' }),
       })
       if (!res.ok) throw new Error()
+      const params = { course_slug: courseSlug, intent, source: 'course-page', form_name: 'lead_card' }
+      trackEvent('generate_lead', params)
       const file = intent === 'syllabus' ? downloads.syllabusPdf : downloads.interviewQuestionsPdf
       if (file) {
         const link = document.createElement('a')
@@ -85,6 +88,7 @@ export function LeadCard({ courseSlug, downloads, contact, initialIntent = 'syll
         link.download = ''
         document.body.append(link)
         link.click()
+        trackEvent('course_resource_download', params)
         link.remove()
       }
       try {

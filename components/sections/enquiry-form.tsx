@@ -1,5 +1,6 @@
 'use client'
 
+import { trackEvent } from '@/lib/analytics/track-event'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { useState } from 'react'
@@ -54,6 +55,7 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
         body: JSON.stringify(courseSlug ? { ...values, courseSlug } : values),
       })
       if (!res.ok) throw new Error()
+      trackEvent('course_enquiry', { form_name: variant, ...(courseSlug && { course_slug: courseSlug }) })
       setDone(true)
     } catch {
       setServerError('Something went wrong. Please call us instead.')

@@ -99,3 +99,39 @@ export async function getRealtimeUsers() {
     return null
   }
 }
+
+/** Blog page views: last 7 complete days against the 7 before. */
+export async function getBlogVisits() {
+  const { client, property } = config()
+  const today = new Date(Date.now() + 19_800_000).toISOString().slice(0, 10)
+  const cacheKey = JSON.stringify([property, 'blog', today])
+  const hit = await db().analyticsCache.findUnique({ where: { cacheKey } })
+  type Visits = { views: number; previous: number; daily: Array<{ date: string; views: number }> }
+  if (hit && hit.expiresAt > new Date()) return hit.payload as Visits
+  try {
+    const path = (matchType: 'EXACT' | 'BEGINS_WITH', value: string) => ({
+      filter: { fieldName: 'pagePath', stringFilter: { matchType, value } },
+    })
+    const [res] = await client.runReport({
+      property,
+      dateRanges: [{ startDate: '14daysAgo', endDate: 'yesterday' }],
+      dimensions: names(['date']),
+      metrics: names(['screenPageViews']),
+      dimensionFilter: { orGroup: { expressions: [path('EXACT', '/blog'), path('BEGINS_WITH', '/blog/')] } },
+    })
+    const byDate = new Map(res.rows?.map((r) => [r.dimensionValues?.[0]?.value, Number(r.metricValues?.[0]?.value)]))
+    const days = Array.from({ length: 14 }, (_, i) => {
+      const date = new Date(Date.parse(today) - (14 - i) * 86_400_000).toISOString().slice(0, 10)
+      return { date: date.slice(5), views: byDate.get(date.replaceAll('-', '')) ?? 0 }
+    })
+    const sum = (list: typeof days) => list.reduce((total, d) => total + d.views, 0)
+    const payload: Visits = { views: sum(days.slice(7)), previous: sum(days.slice(0, 7)), daily: days.slice(7) }
+    const data = { payload, fetchedAt: new Date(), expiresAt: new Date(Date.now() + 10 * 60_000) }
+    await db().analyticsCache.upsert({ where: { cacheKey }, create: { cacheKey, ...data }, update: data })
+    return payload
+  } catch (error) {
+    console.error('GA4 blog report failed', error)
+    if (hit) return hit.payload as Visits
+    throw new HttpError(502, 'Google Analytics could not be reached.')
+  }
+}
