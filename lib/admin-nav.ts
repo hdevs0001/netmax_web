@@ -7,6 +7,7 @@ import {
   Briefcase,
   ShieldCheck,
   ChartColumn,
+  Users,
 } from 'lucide-react';
 
 export type AdminNavGroup = 'General' | 'Tools';
@@ -20,6 +21,7 @@ export interface AdminNavItem {
     | '/admin/carousel'
     | '/admin/placement-drives'
     | '/admin/analytics'
+    | '/admin/leads'
     | '/admin/admin-control';
   icon: LucideIcon;
   group: AdminNavGroup;
@@ -31,6 +33,7 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { label: 'Blog', href: '/admin/blog', icon: FileText, group: 'General' },
   { label: 'Carousel Images', href: '/admin/carousel', icon: Images, group: 'General' },
   { label: 'Placement Drives', href: '/admin/placement-drives', icon: Briefcase, group: 'General' },
+  { label: 'Leads', href: '/admin/leads', icon: Users, group: 'General' },
   { label: 'Analytics', href: '/admin/analytics', icon: ChartColumn, group: 'General' },
   { label: 'Admin Control', href: '/admin/admin-control', icon: ShieldCheck, group: 'Tools' },
 ] as const;

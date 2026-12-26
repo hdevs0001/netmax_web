@@ -130,7 +130,10 @@ model Lead {
   id         String     @id @default(cuid())
   name       String
   phone      String
-  courseSlug String
+  courseSlug String     @default("")
+  courseName String     @default("")
+  email      String     @default("")
+  message    String     @default("")
   intent     String
   source     String
   status     LeadStatus @default(NEW)

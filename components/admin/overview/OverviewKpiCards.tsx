@@ -75,7 +75,7 @@ export function OverviewKpiCards({ activeFilters }: { activeFilters: SearchFilte
         <Card title="Placement drives" color="#9CAD6B" dimmed={dim('Drives')} decor={<TriangleDecor />} href="/admin/placement-drives" action="Manage drives">
           <Figures items={[['Upcoming', data?.drives.upcoming], ['Ongoing', data?.drives.ongoing], ['Completed', data?.drives.completed]]} />
         </Card>
-        <Card title="Leads" color="#B6CCEB" dimmed={false} decor={<StarburstDecor />}>
+        <Card title="Leads" color="#B6CCEB" dimmed={false} decor={<StarburstDecor />} href="/admin/leads" action="View leads">
           <Figures items={[['Total', data?.leads.total], ['Last 7 days', data?.leads.week]]} />
         </Card>
       </div>

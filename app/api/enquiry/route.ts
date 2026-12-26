@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { getCourseBySlug } from '@/data/courses'
+import { normalisePhone } from '@/lib/lead'
+import { db } from '@/lib/server/db'
+import { overLimit } from '@/lib/server/lead-limit'
 
 const schema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -16,6 +20,25 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: 'Please check the form fields.' }, { status: 400 })
   }
-  // Hook up email/CRM delivery here; for now the validated enquiry is accepted.
+  const { name, phone, email = '', course, message = '', courseSlug = '' } = parsed.data
+  try {
+    if (await overLimit(req))
+      return NextResponse.json({ ok: false, error: 'Too many requests. Please try again later.' }, { status: 429 })
+    await db().lead.create({
+      data: {
+        name,
+        phone: normalisePhone(phone),
+        email,
+        message,
+        courseName: course,
+        courseSlug: getCourseBySlug(courseSlug) ? courseSlug : '',
+        intent: 'enquiry',
+        source: 'enquiry-form',
+      },
+    })
+  } catch (error) {
+    console.error('Enquiry not saved', error)
+    return NextResponse.json({ ok: false, error: 'We could not save your enquiry.' }, { status: 500 })
+  }
   return NextResponse.json({ ok: true })
 }
