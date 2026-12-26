@@ -150,4 +150,4 @@ export const INITIAL_DRIVE_EVENTS: DriveScheduleEvent[] = [
 ];
 
 export const OVERVIEW_SUMMARY_LINE =
-  'Track courses, blog traffic, carousel assets, and campus placement drives.';
+  'Track courses, leads, blog posts, and campus placement drives.';

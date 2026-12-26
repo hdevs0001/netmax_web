@@ -119,3 +119,24 @@ model PlacementDrive {
   @@index([startAt])
   @@index([endAt])
 }
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model Lead {
+  id         String     @id @default(cuid())
+  name       String
+  phone      String
+  courseSlug String
+  intent     String
+  source     String
+  status     LeadStatus @default(NEW)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}
