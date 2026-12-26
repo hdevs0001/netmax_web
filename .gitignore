@@ -49,3 +49,4 @@ next-env.d.ts
 /placement-scheduler.patch
 /leads-overview.patch
 /admin-pages.patch
+/ga4-analytics.patch

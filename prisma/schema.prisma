@@ -140,3 +140,11 @@ model Lead {
   @@index([createdAt])
   @@index([status, createdAt])
 }
+
+model AnalyticsCache {
+  id        String   @id @default(cuid())
+  cacheKey  String   @unique
+  payload   Json
+  fetchedAt DateTime
+  expiresAt DateTime
+}
