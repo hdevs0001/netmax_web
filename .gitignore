@@ -54,3 +54,4 @@ next-env.d.ts
 /enquiry-leads.patch
 /enable-forms.patch
 /form-spam-trap.patch
+/ga4-fix.patch
