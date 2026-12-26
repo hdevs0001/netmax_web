@@ -67,7 +67,7 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
       <div role="status" className="flex min-h-96 flex-col items-center justify-center rounded-3xl bg-white p-10 text-center shadow-card">
         <CheckCircle2 aria-hidden="true" className="size-14 text-leaf-500" />
         <h3 className="mt-5 font-display text-3xl font-extrabold text-forest-800">Thank you!</h3>
-        <p className="mt-2 max-w-sm text-ink/75">We have your enquiry and will call you shortly to book your free demo class.</p>
+        <p className="mt-2 max-w-sm text-ink/75">{variant === 'course' ? 'We have your enquiry and will call you shortly to book your free demo class.' : 'We have your enquiry and will call you shortly.'}</p>
       </div>
     )
   }
@@ -129,14 +129,13 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
         </p>
       )}
 
-      {variant === 'contact' && <p className="text-sm leading-relaxed text-ink/75">Online enquiries are temporarily unavailable. Please call <a href="tel:+918699644644" className="font-semibold underline">+91-8699-644-644</a> or <a href="mailto:mail@netmaxtech.com" className="font-semibold underline">email us</a>.</p>}
       <button
         type="submit"
-        disabled={isSubmitting || variant === 'automation' || variant === 'contact'}
+        disabled={isSubmitting}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember-500 px-8 py-4 font-bold text-forest-900 transition-colors hover:bg-ember-400 disabled:opacity-70"
       >
         {isSubmitting && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
-        {variant === 'automation' || variant === 'contact' ? 'Online enquiries unavailable' : isSubmitting ? 'Sending…' : submitLabel ?? 'Book my free demo class'}
+        {isSubmitting ? 'Sending…' : submitLabel ?? (variant === 'course' ? 'Book my free demo class' : 'Send enquiry')}
       </button>
     </form>
   )

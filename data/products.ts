@@ -80,5 +80,5 @@ export const productsPage = {
     {question:'Can I see a product demo?',answer:'Call our automation team to discuss a demonstration and the right solution for your requirements.'},
     {question:'How do I discuss a solution for my factory?',answer:'Call our automation team at +91 8699 644 644 to discuss your process and requirements.'},
   ]},
-  contact: {title:'Let’s build a smarter factory.',description:'Tell us about your challenges and explore how intelligent automation can help.',note:'Online enquiries are currently unavailable. Please call our automation team instead.'},
+  contact: {title:'Let’s build a smarter factory.',description:'Tell us about your challenges and explore how intelligent automation can help.',note:'Send us your details and our team will call you.'},
 } as const
