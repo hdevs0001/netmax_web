@@ -10,16 +10,12 @@ import {
   Plus,
   X,
 } from 'lucide-react';
-import {
-  INITIAL_DRIVE_EVENTS,
-  type DriveScheduleEvent,
-  type PastelKey,
-} from '@/data/admin-placeholder';
+import type { PastelKey } from '@/data/admin-placeholder';
 import { ADMIN_MOTION } from '@/lib/admin-nav';
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const;
-const TIMELINE_START = 9;
-const TIMELINE_END = 16;
+const TIMELINE_START = 8;
+const TIMELINE_END = 20;
 const HOUR_HEIGHT = 60;
 
 const PASTEL_EVENT_BG: Record<PastelKey, string> = {
@@ -47,6 +43,24 @@ function formatHour(hour: number): string {
   return `${String(whole).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
 }
 
+interface Drive {
+  id: string; title: string; company: string; location: string; notes: string;
+  startAt: string; endAt: string; color: PastelKey; cancelled: boolean;
+}
+
+// All dates and times are shown and entered in India time.
+const ist = (d: Date | string) => {
+  const t = new Date(new Date(d).getTime() + 19_800_000).toISOString();
+  return { date: t.slice(0, 10), time: t.slice(11, 16) };
+};
+const hourOf = (time: string) => Number(time.slice(0, 2)) + Number(time.slice(3)) / 60;
+const dateKey = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const statusOf = (d: Drive) =>
+  d.cancelled ? 'Cancelled'
+    : Date.now() < Date.parse(d.startAt) ? 'Upcoming'
+    : Date.now() <= Date.parse(d.endAt) ? 'Ongoing' : 'Completed';
+
 interface OverviewRightRailProps {
   onViewAllDetails: () => void;
 }
@@ -56,11 +70,19 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
   const [nowHours, setNowHours] = useState<number>(11.75);
   const [viewMonth, setViewMonth] = useState<Date>(() => new Date(2026, 11, 1));
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date(2026, 11, 22));
-  const [events, setEvents] = useState<DriveScheduleEvent[]>(INITIAL_DRIVE_EVENTS);
+  const [events, setEvents] = useState<Drive[]>([]);
   const [hideCompleted, setHideCompleted] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Add-event modal form state
+  const [editing, setEditing] = useState<Drive | null>(null);
+  const [error, setError] = useState('');
+  const [loadError, setLoadError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [endInput, setEndInput] = useState('14:00');
+  const [notesInput, setNotesInput] = useState('');
+  const [dateInput, setDateInput] = useState('');
+  const [cancelledInput, setCancelledInput] = useState(false);
   const [titleInput, setTitleInput] = useState('');
   const [companyInput, setCompanyInput] = useState('');
   const [locationInput, setLocationInput] = useState('');
@@ -70,9 +92,9 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
   useEffect(() => {
     const updateClock = () => {
       const now = new Date();
-      const s = startOfDay(now);
+      const s = new Date(`${ist(now).date}T00:00:00`);
       setToday(s);
-      const decimal = now.getHours() + now.getMinutes() / 60;
+      const decimal = hourOf(ist(now).time);
       setNowHours(decimal);
       return s;
     };
@@ -108,24 +130,28 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
     return cells;
   }, [viewMonth]);
 
-  const dayDiff = Math.round(
-    (startOfDay(selectedDate).getTime() - startOfDay(today).getTime()) / 86_400_000
+  useEffect(() => {
+    const month = dateKey(viewMonth).slice(0, 7);
+    const last = dateKey(new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 0));
+    const selected = dateKey(selectedDate);
+    const from = [`${month}-01`, selected].sort()[0];
+    const to = [last, selected].sort()[1];
+    const abort = new AbortController();
+    fetch(`/api/admin/placement-drives?from=${from}&to=${to}`, { signal: abort.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error();
+        setEvents(await res.json());
+        setLoadError('');
+      })
+      .catch(() => !abort.signal.aborted && setLoadError('Could not load drives.'));
+    return () => abort.abort();
+  }, [viewMonth, selectedDate, version]);
+
+  const onDay = (d: Drive, key: string) => ist(d.startAt).date <= key && key <= ist(d.endAt).date;
+  const dayEvents = events.filter(
+    (d) => onDay(d, dateKey(selectedDate)) && !(hideCompleted && statusOf(d) === 'Completed'),
   );
-
-  const dayEvents = useMemo(() => {
-    return events.filter((ev) => {
-      if (ev.dayOffset !== dayDiff) return false;
-      if (hideCompleted && ev.status === 'Completed') return false;
-      return true;
-    });
-  }, [events, dayDiff, hideCompleted]);
-
-  const hasEventsOnDate = (date: Date) => {
-    const diff = Math.round(
-      (startOfDay(date).getTime() - startOfDay(today).getTime()) / 86_400_000
-    );
-    return events.some((ev) => ev.dayOffset === diff);
-  };
+  const hasEventsOnDate = (date: Date) => events.some((d) => onDay(d, dateKey(date)));
 
   // Keep the dashed current-time indicator visible within the schedule window.
   const lineHour =
@@ -137,35 +163,50 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
     (_, i) => TIMELINE_START + i
   );
 
-  const handleAddEvent = (e: React.FormEvent) => {
+  const openForm = (d: Drive | null) => {
+    setEditing(d);
+    setError('');
+    setTitleInput(d?.title ?? '');
+    setCompanyInput(d?.company ?? '');
+    setLocationInput(d?.location ?? '');
+    setNotesInput(d?.notes ?? '');
+    setDateInput(d ? ist(d.startAt).date : dateKey(selectedDate));
+    setStartInput(d ? ist(d.startAt).time : '13:00');
+    setEndInput(d ? ist(d.endAt).time : '14:00');
+    setColorInput(d?.color ?? 'pink');
+    setCancelledInput(d?.cancelled ?? false);
+    setModalOpen(true);
+  };
+
+  const send = async (method: 'POST' | 'PATCH' | 'DELETE') => {
+    setSaving(true);
+    setError('');
+    try {
+      const res = await fetch(`/api/admin/placement-drives${editing ? `/${editing.id}` : ''}`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: method === 'DELETE' ? undefined : JSON.stringify({
+          title: titleInput, company: companyInput, location: locationInput, notes: notesInput,
+          startAt: `${dateInput}T${startInput}:00+05:30`,
+          endAt: `${dateInput}T${endInput}:00+05:30`,
+          color: colorInput, cancelled: cancelledInput,
+        }),
+      });
+      if (!res.ok) throw new Error((await res.json()).error);
+      if (method !== 'DELETE') setSelectedDate(new Date(`${dateInput}T00:00:00`));
+      if (method !== 'DELETE') setViewMonth(new Date(`${dateInput.slice(0, 7)}-01T00:00:00`));
+      setVersion((v) => v + 1);
+      setModalOpen(false);
+    } catch (e) {
+      setError(e instanceof Error && e.message ? e.message : 'Request failed');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmedTitle = titleInput.trim();
-    const trimmedCompany = companyInput.trim();
-    if (!trimmedTitle || !trimmedCompany) return;
-
-    const [hh, mm] = startInput.split(':').map(Number);
-    const startHour = Math.min(
-      TIMELINE_END - 1,
-      Math.max(TIMELINE_START, (hh || 13) + (mm || 0) / 60)
-    );
-
-    const newEvent: DriveScheduleEvent = {
-      id: `drive-${Date.now()}`,
-      title: trimmedTitle,
-      company: trimmedCompany,
-      location: locationInput.trim() || 'On-campus',
-      startHour,
-      endHour: Math.min(TIMELINE_END, startHour + 1.25),
-      status: 'Upcoming',
-      color: colorInput,
-      dayOffset: dayDiff,
-    };
-
-    setEvents((prev) => [...prev, newEvent]);
-    setTitleInput('');
-    setCompanyInput('');
-    setLocationInput('');
-    setModalOpen(false);
+    void send(editing ? 'PATCH' : 'POST');
   };
 
   const monthHeading = new Intl.DateTimeFormat('en-US', {
@@ -257,7 +298,7 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
       <div className="flex items-center gap-2.5">
         <button
           type="button"
-          onClick={() => setModalOpen(true)}
+          onClick={() => openForm(null)}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--admin-primary-bg)] px-5 text-sm font-medium text-[var(--admin-primary-fg)] transition-opacity duration-150 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B9DB]"
         >
           <Plus className="h-4 w-4" strokeWidth={2} />
@@ -347,15 +388,21 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
               </div>
             ) : (
               dayEvents.map((ev) => {
-                const top = (ev.startHour - TIMELINE_START) * HOUR_HEIGHT;
+                const startHour = Math.min(TIMELINE_END - 1, Math.max(TIMELINE_START, hourOf(ist(ev.startAt).time)));
+                const endHour = Math.min(TIMELINE_END, hourOf(ist(ev.endAt).time));
+                const top = (startHour - TIMELINE_START) * HOUR_HEIGHT;
                 const height = Math.max(
                   58,
-                  (ev.endHour - ev.startHour) * HOUR_HEIGHT - 4
+                  (endHour - startHour) * HOUR_HEIGHT - 4
                 );
 
                 return (
                   <article
                     key={ev.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openForm(ev)}
+                    onKeyDown={(e) => e.key === 'Enter' && openForm(ev)}
                     style={{
                       top,
                       height,
@@ -367,10 +414,10 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
                       {ev.title}
                     </p>
                     <p className="mt-1 truncate text-[11px] font-medium text-[#111111]/75 tabular-nums">
-                      {ev.company} · {formatHour(ev.startHour)}–{formatHour(ev.endHour)}
+                      {ev.company} · {ist(ev.startAt).time}–{ist(ev.endAt).time}
                     </p>
                     <p className="truncate text-[11px] text-[#111111]/65">
-                      {ev.location}
+                      {statusOf(ev)}{ev.location && ` · ${ev.location}`}
                     </p>
                   </article>
                 );
@@ -378,6 +425,8 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
             )}
           </div>
         </div>
+
+        {loadError && <p role="alert" className="text-xs text-red-500">{loadError}</p>}
 
         <button
           type="button"
@@ -411,14 +460,14 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.18, ease: ADMIN_MOTION.easeOut }}
-              className="relative z-10 w-full max-w-md rounded-[18px] bg-[var(--admin-bg)] p-6 text-[var(--admin-text)] border border-[var(--admin-border)]"
+              className="relative z-10 w-full max-h-full max-w-md overflow-y-auto rounded-[18px] bg-[var(--admin-bg)] p-6 text-[var(--admin-text)] border border-[var(--admin-border)]"
             >
               <div className="mb-5 flex items-center justify-between">
                 <h3
                   id="add-event-title"
                   className="font-display text-lg font-semibold"
                 >
-                  Add placement drive
+                  {editing ? 'Edit placement drive' : 'Add placement drive'}
                 </h3>
                 <button
                   type="button"
@@ -430,7 +479,7 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
                 </button>
               </div>
 
-              <form onSubmit={handleAddEvent} className="flex flex-col gap-3.5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
                 <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--admin-muted)]">
                   Drive title
                   <input
@@ -471,14 +520,25 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
                     Start time
                     <input
                       type="time"
-                      min="09:00"
-                      max="15:00"
                       value={startInput}
                       onChange={(e) => setStartInput(e.target.value)}
                       className="h-10 rounded-full bg-[var(--admin-surface)] px-4 text-sm text-[var(--admin-text)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#F5B9DB]"
                     />
                   </label>
                 </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--admin-muted)]">Date<input required type="date" value={dateInput} onChange={(e) => setDateInput(e.target.value)} className="min-h-10 rounded-2xl bg-[var(--admin-surface)] px-4 py-2 text-sm text-[var(--admin-text)]" /></label>
+                  <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--admin-muted)]">End time<input required type="time" value={endInput} onChange={(e) => setEndInput(e.target.value)} className="min-h-10 rounded-2xl bg-[var(--admin-surface)] px-4 py-2 text-sm text-[var(--admin-text)]" /></label>
+                </div>
+                <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--admin-muted)]">Notes<textarea rows={2} value={notesInput} onChange={(e) => setNotesInput(e.target.value)} className="min-h-10 rounded-2xl bg-[var(--admin-surface)] px-4 py-2 text-sm text-[var(--admin-text)]" /></label>
+                {editing && (
+                  <div className="flex items-center justify-between text-xs">
+                    <label className="flex items-center gap-2"><input type="checkbox" checked={cancelledInput} onChange={(e) => setCancelledInput(e.target.checked)} />Cancelled</label>
+                    <button type="button" disabled={saving} onClick={() => window.confirm('Delete this drive?') && void send('DELETE')} className="font-medium text-red-500">Delete drive</button>
+                  </div>
+                )}
+                {error && <p role="alert" className="text-xs text-red-500">{error}</p>}
 
                 <div className="flex items-center justify-between pt-1">
                   <span className="text-xs font-medium text-[var(--admin-muted)]">
@@ -513,9 +573,10 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
                   </button>
                   <button
                     type="submit"
+                    disabled={saving}
                     className="h-10 rounded-full bg-[var(--admin-primary-bg)] px-5 text-sm font-medium text-[var(--admin-primary-fg)] hover:opacity-90"
                   >
-                    Save event
+                    {saving ? 'Saving…' : 'Save drive'}
                   </button>
                 </div>
               </form>
