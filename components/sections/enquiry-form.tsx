@@ -3,7 +3,7 @@
 import { trackEvent } from '@/lib/analytics/track-event'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CheckCircle2, Loader2 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { enquiryCourses } from '@/data/content'
@@ -38,6 +38,7 @@ type EnquiryFormProps = {
 export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = '', idPrefix = '', submitLabel }: EnquiryFormProps) {
   const fieldId = (name: string) => `${idPrefix}${name}`
   const options: readonly string[] = variant === 'contact' ? contactPage.interests : enquiryCourses
+  const trap = useRef<HTMLInputElement>(null)
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
   const {
@@ -52,7 +53,7 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(courseSlug ? { ...values, courseSlug } : values),
+        body: JSON.stringify({ ...values, ...(courseSlug && { courseSlug }), company: trap.current?.value }),
       })
       if (!res.ok) throw new Error()
       trackEvent('course_enquiry', { form_name: variant, ...(courseSlug && { course_slug: courseSlug }) })
@@ -81,6 +82,8 @@ export function EnquiryForm({ variant = 'course', courseSlug, defaultCourse = ''
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} onFocus={(event) => { if (variant !== 'contact' || window.innerWidth >= 1024) return; const target = event.target as HTMLElement; window.setTimeout(() => { const lenis = getLenis(); if (lenis && !lenis.isStopped) lenis.scrollTo(target, { offset: -120 }); else target.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 250) }} noValidate className="grid gap-4 rounded-3xl bg-white p-6 shadow-card md:p-8">
+      {/* Honeypot: people never see it, bots tend to fill it in. */}
+      <input ref={trap} name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="relative">
         <input id={fieldId('name')} placeholder="Name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={fieldId('name-err')} className={field} {...register('name')} />
         <label htmlFor={fieldId('name')} className={label}>Full name</label>

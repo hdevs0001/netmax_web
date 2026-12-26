@@ -53,3 +53,4 @@ next-env.d.ts
 /events-blog.patch
 /enquiry-leads.patch
 /enable-forms.patch
+/form-spam-trap.patch

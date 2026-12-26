@@ -16,6 +16,8 @@ const schema = z.object({
 
 export async function POST(req: Request) {
   const json = await req.json().catch(() => null)
+  // Honeypot: tell bots it worked and drop the data.
+  if (json?.company) return NextResponse.json({ ok: true })
   const parsed = schema.safeParse(json)
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: 'Please check the form fields.' }, { status: 400 })
