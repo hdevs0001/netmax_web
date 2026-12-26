@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DrivesManager } from '@/components/admin/drives/DrivesManager';
 
 export const metadata: Metadata = {
   title: 'Placement Drives — Netmax Admin',
@@ -13,6 +14,7 @@ export default function PlacementDrivesPage() {
       >
         Placement Drives
       </h1>
+      <DrivesManager />
     </section>
   );
 }

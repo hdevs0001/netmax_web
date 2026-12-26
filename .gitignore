@@ -48,3 +48,4 @@ next-env.d.ts
 /netmax-admin-mfa.patch
 /placement-scheduler.patch
 /leads-overview.patch
+/admin-pages.patch

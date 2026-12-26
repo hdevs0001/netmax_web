@@ -43,29 +43,32 @@ function formatHour(hour: number): string {
   return `${String(whole).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
 }
 
-interface Drive {
+export interface Drive {
   id: string; title: string; company: string; location: string; notes: string;
   startAt: string; endAt: string; color: PastelKey; cancelled: boolean;
 }
 
 // All dates and times are shown and entered in India time.
-const ist = (d: Date | string) => {
+export const ist = (d: Date | string) => {
   const t = new Date(new Date(d).getTime() + 19_800_000).toISOString();
   return { date: t.slice(0, 10), time: t.slice(11, 16) };
 };
 const hourOf = (time: string) => Number(time.slice(0, 2)) + Number(time.slice(3)) / 60;
 const dateKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const statusOf = (d: Drive) =>
+export const statusOf = (d: Drive) =>
   d.cancelled ? 'Cancelled'
     : Date.now() < Date.parse(d.startAt) ? 'Upcoming'
     : Date.now() <= Date.parse(d.endAt) ? 'Ongoing' : 'Completed';
 
 interface OverviewRightRailProps {
-  onViewAllDetails: () => void;
+  onViewAllDetails?: () => void;
+  /** A new object opens the form: with a drive to edit it, or null to add one. */
+  editRequest?: { drive: Drive | null };
+  onChanged?: () => void;
 }
 
-export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) {
+export function OverviewRightRail({ onViewAllDetails, editRequest, onChanged }: OverviewRightRailProps) {
   const [today, setToday] = useState<Date>(() => new Date(2026, 11, 22));
   const [nowHours, setNowHours] = useState<number>(11.75);
   const [viewMonth, setViewMonth] = useState<Date>(() => new Date(2026, 11, 1));
@@ -178,6 +181,12 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
     setModalOpen(true);
   };
 
+  useEffect(() => {
+    if (editRequest) openForm(editRequest.drive);
+    // Only a new request should reopen the form.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editRequest]);
+
   const send = async (method: 'POST' | 'PATCH' | 'DELETE') => {
     setSaving(true);
     setError('');
@@ -196,6 +205,7 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
       if (method !== 'DELETE') setSelectedDate(new Date(`${dateInput}T00:00:00`));
       if (method !== 'DELETE') setViewMonth(new Date(`${dateInput.slice(0, 7)}-01T00:00:00`));
       setVersion((v) => v + 1);
+      onChanged?.();
       setModalOpen(false);
     } catch (e) {
       setError(e instanceof Error && e.message ? e.message : 'Request failed');
@@ -428,6 +438,7 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
 
         {loadError && <p role="alert" className="text-xs text-red-500">{loadError}</p>}
 
+        {onViewAllDetails && (
         <button
           type="button"
           onClick={onViewAllDetails}
@@ -435,6 +446,7 @@ export function OverviewRightRail({ onViewAllDetails }: OverviewRightRailProps) 
         >
           View all details
         </button>
+        )}
       </section>
 
       {/* Flat inline Add Event modal */}

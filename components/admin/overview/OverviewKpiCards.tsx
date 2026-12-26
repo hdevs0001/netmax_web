@@ -62,7 +62,7 @@ export function OverviewKpiCards({ activeFilters }: { activeFilters: SearchFilte
     <div className="flex flex-col gap-2">
       {failed && <p role="alert" className="text-xs text-red-500">Could not load the summary. Refresh to try again.</p>}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Card title="Courses" color="#F6D869" dimmed={dim('Courses')} decor={<CrossDecor />}>
+        <Card title="Courses" color="#F6D869" dimmed={dim('Courses')} decor={<CrossDecor />} href="/admin/courses" action="View all courses">
           <Figures items={[['Total', data?.courses.total], ['Published', data?.courses.published], ['Draft', data?.courses.draft]]} />
           <p className="text-xs text-[#111111]/70">
             {data && Object.entries(data.courses.categories).map(([k, v]) => `${k}: ${v}`).join(' · ')}
